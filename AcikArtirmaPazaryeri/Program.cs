@@ -1,4 +1,5 @@
 ﻿using AcikArtirmaPazaryeri.Data;
+using AcikArtirmaPazaryeri.Hubs;
 using AcikArtirmaPazaryeri.Models;
 using AcikArtirmaPazaryeri.Servisler;
 using System.Threading.RateLimiting;
@@ -40,6 +41,9 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddHttpClient<VinServisi>();
 builder.Services.AddScoped<TeklifServisi>();
+
+// SignalR: teklifler sayfa yenilenmeden detay sayfasını izleyen herkese iletilir.
+builder.Services.AddSignalR();
 
 // Teklif uç noktası için rate limiting: aynı kullanıcı 10 saniyede en fazla 3 teklif gönderebilir.
 builder.Services.AddRateLimiter(options =>
@@ -201,5 +205,6 @@ app.UseRateLimiter();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapHub<MuzayedeHub>("/hubs/muzayede");
 
 app.Run();
