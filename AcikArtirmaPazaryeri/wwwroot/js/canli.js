@@ -7,7 +7,7 @@
 
     var sayfa = document.querySelector('[data-muzayede-id]');
     var muzayedeId = sayfa ? parseInt(sayfa.getAttribute('data-muzayede-id'), 10) : null;
-    var girisli = document.body.hasAttribute('data-girisli');
+    var girisli = document.body.getAttribute('data-girisli') === '1';
     if (!muzayedeId && !girisli) return;
 
     var tl = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
