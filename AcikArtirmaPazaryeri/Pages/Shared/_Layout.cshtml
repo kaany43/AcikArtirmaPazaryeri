@@ -14,7 +14,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AcikArtirmaPazaryeri.styles.css" asp-append-version="true" />
 </head>
-<body>
+@* data-sunucu-saati: geri sayım tarayıcı saatine değil sunucu saatine göre işlesin diye (site.js) *@
+<body data-sunucu-saati="@DateTime.UtcNow.ToString("o")" data-girisli="@(User.Identity?.IsAuthenticated == true)">
     @{
         var aktifSayfa = ViewContext.RouteData.Values["page"]?.ToString();
     }
@@ -73,6 +74,8 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/microsoft-signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/canli.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

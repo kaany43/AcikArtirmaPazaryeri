@@ -16,17 +16,7 @@
     var teklifBasarili = TempData["TeklifBasarili"] as bool? == true;
 }
 
-@functions {
-    // Teklif verenin adı gizlenir: "Kaan Yorgun" → "K*** Y."
-    string GizliAd(Kullanici k)
-    {
-        var ad = k.Ad.Length > 0 ? k.Ad.Substring(0, 1) + "***" : "***";
-        var soyad = k.Soyad.Length > 0 ? " " + k.Soyad.Substring(0, 1) + "." : "";
-        return ad + soyad;
-    }
-}
-
-<div class="sayfa sayfa-sik sayfa-detay">
+<div class="sayfa sayfa-sik sayfa-detay" data-muzayede-id="@ilan.MuzayedeId">
     <div class="sayfa-basi">
         <a class="geri-link" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.KategoriId">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
@@ -67,14 +57,15 @@
         <aside class="detay-fis">
             <span class="fis-rozet @(ilan.Durum == MuzayedeDurumu.Aktif ? "fis-aktif" : "fis-onay")"><span class="fis-rozet-uc" aria-hidden="true"></span><span class="fis-rozet-yazi">@(ilan.Durum == MuzayedeDurumu.Aktif ? "Canlı" : ilan.Durum.GorunenAd())</span></span>
             <div class="detay-fiyat-blok">
-                <span class="ust-etiket">@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</span>
-                <span class="detay-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
-                <span class="mono">@(Model.Teklifler.Count == 0 ? "Henüz teklif yok" : $"{Model.Teklifler.Count} teklif") · Minimum artış @ilan.MinimumArtis.ToString("N0", tr) ₺ · @(ilan.RezervFiyati == null ? "Rezervsiz" : "Rezervli")</span>
+                <span class="ust-etiket" id="fiyat-etiket">@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</span>
+                <span class="detay-fiyat" id="guncel-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
+                <span class="mono"><span id="teklif-sayisi">@(Model.Teklifler.Count == 0 ? "Henüz teklif yok" : $"{Model.Teklifler.Count} teklif")</span> · Minimum artış @ilan.MinimumArtis.ToString("N0", tr) ₺ · @(ilan.RezervFiyati == null ? "Rezervsiz" : "Rezervli")</span>
             </div>
             <div class="detay-sure">
                 <span class="ust-etiket">Kalan süre</span>
-                <span class="geri-sayim" data-geri-sayim="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
+                <span class="geri-sayim" id="detay-geri-sayim" data-geri-sayim="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
             </div>
+            <p class="teklif-mesaj teklif-mesaj-canli" id="canli-mesaj" role="status" hidden></p>
             @if (teklifMesaj != null)
             {
                 <p class="teklif-mesaj @(teklifBasarili ? "teklif-mesaj-tamam" : "teklif-mesaj-hata")" role="status">@teklifMesaj</p>
@@ -97,13 +88,13 @@
                             <input id="tutar" name="tutar" type="number" class="girdi" min="@enAz.ToString("0")" step="1" value="@enAz.ToString("0")" required />
                             <button type="submit" class="dugme dugme-sari">Teklif ver</button>
                         </div>
-                        <span class="alan-not">En az @enAz.ToString("N0", tr) ₺</span>
+                        <span class="alan-not" id="en-az-not">En az @enAz.ToString("N0", tr) ₺</span>
                     </form>
                 }
             }
             <dl class="bilgi-listesi">
                 <div class="ozet-satir"><dt>Başlangıç</dt><dd class="deger-mono">@ilan.BaslangicZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
-                <div class="ozet-satir"><dt>Bitiş</dt><dd class="deger-mono">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
+                <div class="ozet-satir"><dt>Bitiş</dt><dd class="deger-mono" id="bitis-zamani">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
                 <div class="ozet-satir"><dt>Satıcı</dt><dd>@satici @if (ilan.Satici.GuvenilirSaticiMi) { <span class="guvenilir-evet">Güvenilir</span> }</dd></div>
                 <div class="ozet-satir"><dt>Şehir</dt><dd>@ilan.Sehir</dd></div>
             </dl>
@@ -115,21 +106,19 @@
             <h2 class="bolum-baslik">Teklif geçmişi</h2>
             @if (Model.Teklifler.Count == 0)
             {
-                <p class="alan-not">Bu ilana henüz teklif verilmedi. İlk teklif en az @ilan.BaslangicFiyati.ToString("N0", tr) ₺ olabilir.</p>
+                <p class="alan-not" id="teklif-yok">Bu ilana henüz teklif verilmedi. İlk teklif en az @ilan.BaslangicFiyati.ToString("N0", tr) ₺ olabilir.</p>
             }
-            else
-            {
-                <ol class="teklif-gecmisi">
-                    @foreach (var teklif in Model.Teklifler)
-                    {
-                        <li class="@(teklif == Model.Teklifler[0] ? "teklif-en-yuksek" : "")">
-                            <span class="teklif-veren">@(teklif.KullaniciId == Model.KullaniciId ? "Sen" : GizliAd(teklif.Kullanici))</span>
-                            <span class="teklif-zaman mono">@teklif.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)</span>
-                            <span class="teklif-tutar">@teklif.Tutar.ToString("N0", tr) ₺</span>
-                        </li>
-                    }
-                </ol>
-            }
+            @* Liste teklif yokken de sayfada durur ki SignalR ile gelen ilk teklif buraya eklenebilsin. *@
+            <ol class="teklif-gecmisi" id="teklif-gecmisi" hidden="@(Model.Teklifler.Count == 0)">
+                @foreach (var teklif in Model.Teklifler)
+                {
+                    <li class="@(teklif == Model.Teklifler[0] ? "teklif-en-yuksek" : "")">
+                        <span class="teklif-veren">@(teklif.KullaniciId == Model.KullaniciId ? "Sen" : AcikArtirmaPazaryeri.Servisler.TeklifServisi.GizliAd(teklif.Kullanici))</span>
+                        <span class="teklif-zaman mono">@teklif.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)</span>
+                        <span class="teklif-tutar">@teklif.Tutar.ToString("N0", tr) ₺</span>
+                    </li>
+                }
+            </ol>
         </section>
 
         @if (arac != null)
