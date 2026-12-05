@@ -46,10 +46,17 @@ document.querySelectorAll('.karsilama-kapat').forEach(function (dugme) {
     });
 });
 
+// Sunucu saati ile tarayıcı saati arasındaki fark (ms). Önce sayfanın geldiği andaki saatten
+// kabaca hesaplanır, SignalR bağlanınca canli.js daha hassas ölçüp günceller.
+var sunucuSaatFarki = 0;
+if (document.body.hasAttribute('data-sunucu-saati')) {
+    sunucuSaatFarki = new Date(document.body.getAttribute('data-sunucu-saati')).getTime() - Date.now();
+}
+
 // İlan kartı ve detay sayfasındaki geri sayım (data-geri-sayim: bitiş zamanı, UTC)
 var geriSayimlar = document.querySelectorAll('[data-geri-sayim]');
 function geriSayimGuncelle() {
-    var simdi = Date.now();
+    var simdi = Date.now() + sunucuSaatFarki;
     geriSayimlar.forEach(function (alan) {
         var bitis = new Date(alan.getAttribute('data-geri-sayim')).getTime();
         var baslangic = alan.hasAttribute('data-baslangic') ? new Date(alan.getAttribute('data-baslangic')).getTime() : 0;
@@ -60,6 +67,7 @@ function geriSayimGuncelle() {
             alan.classList.add('bitti');
             return;
         }
+        alan.classList.remove('bitti'); // son dakika uzatmasıyla süre geri gelebilir
         var gun = Math.floor(kalan / 86400);
         var saat = Math.floor(kalan % 86400 / 3600);
         var dakika = Math.floor(kalan % 3600 / 60);
