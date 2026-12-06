@@ -38,11 +38,22 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
 
         [BindProperty(SupportsGet = true)] public int Sayfa { get; set; } = 1;
 
+        // Görünüm: "katalog" ya da boş (kart). Sıralama: bitis (varsayılan), yeni, artan, azalan.
+        [BindProperty(SupportsGet = true)] public string? Gorunum { get; set; }
+        [BindProperty(SupportsGet = true)] public string? Siralama { get; set; }
+        public bool KatalogMu => Gorunum == "katalog";
+
         public List<IlanKarti> Ilanlar { get; set; } = new();
         public int ToplamIlan { get; set; }
         public int ToplamSayfa { get; set; }
         public Kategori? SeciliKategori { get; set; }
         public bool AracFiltreleriAcik { get; set; }
+        public int AcikMuzayedeSayisi { get; set; }
+
+        // Fiyat histogramı: fiyat filtresi hariç diğer filtrelere uyan ilanların 24 eşit aralıktaki sayıları.
+        public const int HistogramAraligi = 24;
+        public List<int> FiyatDagilimi { get; set; } = new();
+        public decimal HistogramUst { get; set; }
 
         public List<SelectListItem> Kategoriler { get; set; } = new();
         public List<SelectListItem> Sehirler { get; set; } = new();
@@ -65,17 +76,18 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
 
             if (!string.IsNullOrWhiteSpace(Arama))
             {
-                var aranan = $"%{Arama.Trim()}%";
-                sorgu = sorgu.Where(m => EF.Functions.ILike(m.Baslik, aranan) || EF.Functions.ILike(m.Aciklama, aranan));
-            }
-            // Fiyat filtresi güncel fiyata göre, teklif yoksa başlangıç fiyatına göre yapılır.
-            if (MinFiyat != null)
-            {
-                sorgu = sorgu.Where(m => (m.GuncelFiyat ?? m.BaslangicFiyati) >= MinFiyat);
-            }
-            if (MaxFiyat != null)
-            {
-                sorgu = sorgu.Where(m => (m.GuncelFiyat ?? m.BaslangicFiyati) <= MaxFiyat);
+                var metin = Arama.Trim();
+                var aranan = $"%{metin}%";
+                // "42" ya da "LOT 0042" yazılırsa ilan numarası da aranır.
+                var lotMetni = metin.StartsWith("lot", StringComparison.OrdinalIgnoreCase) ? metin[3..].Trim() : metin;
+                if (int.TryParse(lotMetni, out var lotNo))
+                {
+                    sorgu = sorgu.Where(m => m.MuzayedeId == lotNo || EF.Functions.ILike(m.Baslik, aranan) || EF.Functions.ILike(m.Aciklama, aranan));
+                }
+                else
+                {
+                    sorgu = sorgu.Where(m => EF.Functions.ILike(m.Baslik, aranan) || EF.Functions.ILike(m.Aciklama, aranan));
+                }
             }
             if (!string.IsNullOrWhiteSpace(Sehir))
             {
@@ -122,6 +134,30 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
                 }
             }
 
+            // Histogram fiyat filtresinden önce hesaplanır ki tüm fiyat dağılımı görünsün.
+            var fiyatlar = await sorgu.Select(m => m.GuncelFiyat ?? m.BaslangicFiyati).ToListAsync();
+            HistogramUst = Math.Max(100_000, Math.Ceiling((fiyatlar.Count == 0 ? 0 : fiyatlar.Max()) / 100_000m) * 100_000);
+            FiyatDagilimi = new List<int>(new int[HistogramAraligi]);
+            foreach (var fiyat in fiyatlar)
+            {
+                var aralik = (int)(fiyat / HistogramUst * HistogramAraligi);
+                FiyatDagilimi[Math.Clamp(aralik, 0, HistogramAraligi - 1)]++;
+            }
+
+            // Fiyat filtresi güncel fiyata göre, teklif yoksa başlangıç fiyatına göre yapılır.
+            if (MinFiyat != null)
+            {
+                sorgu = sorgu.Where(m => (m.GuncelFiyat ?? m.BaslangicFiyati) >= MinFiyat);
+            }
+            if (MaxFiyat != null)
+            {
+                sorgu = sorgu.Where(m => (m.GuncelFiyat ?? m.BaslangicFiyati) <= MaxFiyat);
+            }
+
+            var simdi = DateTime.UtcNow;
+            AcikMuzayedeSayisi = await _context.Muzayedeler
+                .CountAsync(m => m.Durum == MuzayedeDurumu.Aktif && m.BaslangicZamani <= simdi && m.BitisZamani > simdi);
+
             ToplamIlan = await sorgu.CountAsync();
             ToplamSayfa = Math.Max(1, (int)Math.Ceiling(ToplamIlan / (double)SayfaBoyutu));
             Sayfa = Math.Clamp(Sayfa, 1, ToplamSayfa);
@@ -133,7 +169,7 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
                 .Include(m => m.AracDetaylari)
                     .ThenInclude(a => a!.AracModeli)
                         .ThenInclude(am => am.Marka)
-                .OrderBy(m => m.BitisZamani) // bitişi en yakın olan önce
+                .Sirala(Siralama)
                 .Skip((Sayfa - 1) * SayfaBoyutu)
                 .Take(SayfaBoyutu)
                 .ToListAsync();
@@ -187,5 +223,17 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
                 }
             }
         }
+    }
+
+    public static class MuzayedeSiralama
+    {
+        // Liste sayfasındaki "Sırala" seçimi
+        public static IQueryable<Muzayede> Sirala(this IQueryable<Muzayede> sorgu, string? siralama) => siralama switch
+        {
+            "yeni" => sorgu.OrderByDescending(m => m.OlusturmaZamani),
+            "artan" => sorgu.OrderBy(m => m.GuncelFiyat ?? m.BaslangicFiyati),
+            "azalan" => sorgu.OrderByDescending(m => m.GuncelFiyat ?? m.BaslangicFiyati),
+            _ => sorgu.OrderBy(m => m.BitisZamani) // bitişi en yakın olan önce
+        };
     }
 }
