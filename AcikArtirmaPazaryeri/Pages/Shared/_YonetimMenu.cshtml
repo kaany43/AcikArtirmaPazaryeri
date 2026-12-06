@@ -1,8 +1,12 @@
-﻿@{
+﻿@inject AcikArtirmaPazaryeri.Data.AcikArtirmaPazaryeriDbContext Db
+@using Microsoft.EntityFrameworkCore
+@{
     var sayfa = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
     var kategorilerAktif = sayfa.StartsWith("/Yonetim/Kategoriler");
     var kullanicilarAktif = sayfa.StartsWith("/Yonetim/Kullanicilar");
     var onaylarAktif = sayfa.StartsWith("/Yonetim/Onaylar");
+    // "İlan Onayları" linkinin yanındaki bekleyen sayısı rozeti
+    var bekleyen = await Db.Muzayedeler.CountAsync(m => m.Durum == AcikArtirmaPazaryeri.Models.MuzayedeDurumu.OnayBekliyor);
 }
 
 <div class="alt-menu-bar">
@@ -14,7 +18,13 @@
             <a class="alt-menu-link @(kullanicilarAktif ? "aktif" : "")" asp-page="/Yonetim/Kullanicilar/Index"
                aria-current="@(kullanicilarAktif ? "page" : null)">Kullanıcılar</a>
             <a class="alt-menu-link @(onaylarAktif ? "aktif" : "")" asp-page="/Yonetim/Onaylar/Index"
-               aria-current="@(onaylarAktif ? "page" : null)">İlan Onayları</a>
+               aria-current="@(onaylarAktif ? "page" : null)">
+                İlan Onayları
+                @if (bekleyen > 0)
+                {
+                    <span class="menu-rozet" aria-label="@bekleyen bekleyen">@bekleyen</span>
+                }
+            </a>
         </nav>
     </div>
 </div>

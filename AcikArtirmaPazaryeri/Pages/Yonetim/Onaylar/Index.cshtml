@@ -1,19 +1,28 @@
 ﻿@page
 @model AcikArtirmaPazaryeri.Pages.Yonetim.Onaylar.IndexModel
 @using System.Globalization
+@using AcikArtirmaPazaryeri.Models
+@using static AcikArtirmaPazaryeri.Pages.Yonetim.Onaylar.IndexModel
 @{
-    ViewData["Title"] = "İlan Onayları";
+    ViewData["Title"] = "Onay Masası";
     var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var ilan = Model.Ilan;
+    string Para(decimal d) => d.ToString("N0", tr) + " ₺";
+    var gerekceler = new[] { "VIN geçersiz", "Fotoğraflar yetersiz", "Açıklama eksik", "Fiyat gerçekçi değil", "Yanlış kategori", "Bitiş çok yakın" };
 }
 
 @section AltMenu {
     <partial name="_YonetimMenu" />
 }
 
-<div class="sayfa sayfa-sik">
-    <div class="sayfa-basi">
-        <h1 class="sayfa-baslik">İlan Onayları</h1>
-        <p class="sayfa-aciklama">Satıcıların onaya gönderdiği ilanlar. Onaylanan ilan yayına alınır; reddederken satıcının göreceği bir gerekçe yaz.</p>
+<div class="sayfa onay-masasi">
+    <div class="masa-basi">
+        <h1 class="sayfa-baslik">Onay masası</h1>
+        <dl class="masa-sayilar">
+            <div><dt>BEKLEYEN</dt><dd>@Model.Sira.Count</dd></div>
+            <div><dt>BUGÜN ONAY</dt><dd>@Model.BugunOnay</dd></div>
+            <div><dt>BUGÜN RET</dt><dd>@Model.BugunRet</dd></div>
+        </dl>
     </div>
 
     @if (TempData["Mesaj"] is not null)
@@ -24,69 +33,221 @@
         </div>
     }
 
-    <div class="istatistikler">
-        <div class="istatistik">
-            <span class="istatistik-sayi">@Model.Bekleyenler.Count</span>
-            <span class="istatistik-etiket">Onay bekleyen ilan</span>
-        </div>
-    </div>
-
-    @if (Model.Bekleyenler.Count == 0)
+    @if (ilan == null)
     {
-        <p class="soluk-yazi">Onay bekleyen ilan yok.</p>
+        <div class="masa-bos" style="--centik-renk: var(--zemin)">
+            <partial name="_CentikYuz" model="@("mutlu")" />
+            <h2 class="masa-bos-baslik">Masa temiz</h2>
+            <p>Bekleyen ilan kalmadı. Yeni ilan gelince sayı menüde belirir.</p>
+        </div>
     }
     else
     {
-        <div class="tablo-kap">
-            <table class="veri-tablosu onay-tablosu">
-                <thead>
-                    <tr>
-                        <th>İlan</th>
-                        <th>Satıcı</th>
-                        <th class="sutun-sag" style="width: 170px">Başlangıç fiyatı</th>
-                        <th style="width: 170px; padding-left: 24px">Gönderilme</th>
-                        <th class="sutun-sag" style="width: 330px">İşlem</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var ilan in Model.Bekleyenler)
+        var resimler = ilan.MuzayedeResimleri.OrderByDescending(r => r.KapakMi).ThenBy(r => r.Sira).Take(3).ToList();
+        var arac = ilan.AracDetaylari;
+        var kategori = ilan.Kategori.UstKategori is null ? ilan.Kategori.KategoriAdi : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
+
+        <div class="masa-sira">
+            <span class="masa-sira-etiket">SIRA</span>
+            @foreach (var lotId in Model.Sira.Take(6))
+            {
+                <a class="sira-fis @(lotId == ilan.MuzayedeId ? "acik" : "")" asp-route-id="@lotId" aria-current="@(lotId == ilan.MuzayedeId ? "true" : null)">@lotId.ToString("D4")</a>
+            }
+            @if (Model.Sira.Count > 6)
+            {
+                <span class="sira-fis">+@(Model.Sira.Count - 6)</span>
+            }
+            <span class="masa-kisayol">KISAYOL · A onayla · R reddet · J atla · 1–6 gerekçe</span>
+        </div>
+
+        <div class="masa-duzen">
+            <article class="masa-kart" id="masa-kart">
+                <div class="masa-fotolar">
+                    @for (var i = 0; i < 3; i++)
                     {
-                        var kategori = ilan.Kategori.UstKategori is null
-                            ? ilan.Kategori.KategoriAdi
-                            : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
-                        <tr>
-                            <td>
-                                <a class="hucre-baslik ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
-                                <span class="hucre-kategori">@kategori</span>
-                            </td>
-                            <td>
-                                @ilan.Satici.Ad @ilan.Satici.Soyad
-                                @if (ilan.Satici.GuvenilirSaticiMi)
-                                {
-                                    <span class="guvenilir-evet">Güvenilir</span>
-                                }
-                            </td>
-                            <td class="sutun-sag hucre-mono">@(ilan.BaslangicFiyati.ToString("N2", tr)) ₺</td>
-                            <td class="hucre-mono" style="padding-left: 24px">@ilan.OlusturmaZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
-                            <td class="sutun-sag">
-                                <div class="onay-islemler">
-                                    <form method="post" asp-page-handler="Onayla" asp-route-id="@ilan.MuzayedeId" class="tablo-form">
-                                        <button type="submit" class="tablo-dugme">Onayla</button>
-                                    </form>
-                                    <details class="red-kutu">
-                                        <summary class="tablo-dugme tablo-dugme-sade">Reddet</summary>
-                                        <form method="post" asp-page-handler="Reddet" asp-route-id="@ilan.MuzayedeId" class="red-form">
-                                            <label for="gerekce-@ilan.MuzayedeId" class="alan-etiket">Red gerekçesi</label>
-                                            <textarea id="gerekce-@ilan.MuzayedeId" name="gerekce" class="girdi" rows="3" maxlength="500" required></textarea>
-                                            <button type="submit" class="tablo-dugme tablo-link-kirmizi">Reddet</button>
-                                        </form>
-                                    </details>
-                                </div>
-                            </td>
-                        </tr>
+                        if (i < resimler.Count)
+                        {
+                            <img src="@resimler[i].DosyaYolu" alt="@(i == 0 ? ilan.Baslik : "")" />
+                        }
+                        else
+                        {
+                            <span class="foto-eksik" role="img" aria-label="Fotoğraf eksik"></span>
+                        }
                     }
-                </tbody>
-            </table>
+                </div>
+                <div class="masa-kart-ic">
+                    <div class="masa-kart-ust">
+                        <span>LOT @ilan.MuzayedeId.ToString("D4") · @kategori</span>
+                        <span>Gönderildi @Model.GonderilmeZamani?.ToLocalTime().ToString("HH:mm", tr)</span>
+                    </div>
+                    <h2 class="masa-kart-baslik"><a asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a></h2>
+                    <dl class="masa-bilgi">
+                        @if (arac != null)
+                        {
+                            <div><dt>MARKA</dt><dd>@arac.AracModeli.Marka.MarkaAdi</dd></div>
+                            <div><dt>MODEL</dt><dd>@arac.AracModeli.ModelAdi</dd></div>
+                            <div><dt>YIL</dt><dd>@arac.Yil</dd></div>
+                            <div><dt>KM</dt><dd>@arac.Km.ToString("N0", tr)</dd></div>
+                        }
+                        else
+                        {
+                            <div><dt>KATEGORİ</dt><dd>@ilan.Kategori.KategoriAdi</dd></div>
+                            <div><dt>DURUM</dt><dd>@ilan.UrunDurumu.GorunenAd()</dd></div>
+                            <div><dt>MİN. ARTIŞ</dt><dd>@Para(ilan.MinimumArtis)</dd></div>
+                            <div><dt>REZERV</dt><dd>@(ilan.RezervFiyati == null ? "Yok" : Para(ilan.RezervFiyati.Value))</dd></div>
+                        }
+                        <div><dt>BAŞLANGIÇ</dt><dd>@Para(ilan.BaslangicFiyati)</dd></div>
+                        <div><dt>BİTİŞ</dt><dd>@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
+                        <div><dt>SATICI</dt><dd>@(string.IsNullOrEmpty(ilan.Satici.FirmaAdi) ? $"{ilan.Satici.Ad} {ilan.Satici.Soyad}" : ilan.Satici.FirmaAdi)</dd></div>
+                        <div><dt>ŞEHİR</dt><dd>@ilan.Sehir</dd></div>
+                    </dl>
+                    <p class="masa-aciklama">@ilan.Aciklama</p>
+                </div>
+                <span class="masa-damga" id="masa-damga" aria-hidden="true" hidden></span>
+            </article>
+
+            <div class="masa-panel">
+                <section class="masa-bolum">
+                    <h3 class="masa-bolum-baslik">Otomatik kontrol</h3>
+                    <ul class="kontrol-listesi">
+                        @foreach (var k in Model.Kontroller)
+                        {
+                            var (sinif, isaret, okunan) = k.Durum switch
+                            {
+                                KontrolDurumu.Gecti => ("kontrol-gecti", "✓", "geçti"),
+                                KontrolDurumu.Kaldi => ("kontrol-kaldi", "×", "kaldı"),
+                                _ => ("kontrol-dikkat", "!", "dikkat")
+                            };
+                            <li>
+                                <span class="kontrol-isaret @sinif" role="img" aria-label="@okunan">@isaret</span>
+                                <span class="kontrol-metin"><strong>@k.Ad</strong><span>@k.Not</span></span>
+                            </li>
+                        }
+                    </ul>
+                </section>
+
+                <form method="post" class="masa-bolum karar-form" id="karar-form">
+                    <h3 class="masa-bolum-baslik">Red gerekçesi</h3>
+                    <div class="gerekce-fisleri" role="group" aria-label="Hazır gerekçeler">
+                        @for (var i = 0; i < gerekceler.Length; i++)
+                        {
+                            <button type="button" class="gerekce-fis" data-gerekce="@gerekceler[i]" data-tus="@(i + 1)" aria-pressed="false"><span class="gerekce-tus">@(i + 1)</span>@gerekceler[i]</button>
+                        }
+                    </div>
+                    <label class="alan-etiket" for="gerekce">Satıcıya gidecek not</label>
+                    <textarea id="gerekce" name="gerekce" class="girdi gerekce-kutu" rows="3" maxlength="500"></textarea>
+                    <span class="gerekce-sayac" id="gerekce-sayac">0 / 500</span>
+                    <p class="gerekce-uyari" id="gerekce-uyari" role="alert" hidden>Reddetmek için bir gerekçe seç ya da yaz.</p>
+
+                    <div class="karar-dugmeleri">
+                        <button type="submit" class="karar-onayla" asp-page-handler="Onayla" asp-route-id="@ilan.MuzayedeId" data-karar="ONAYLANDI">Onayla <kbd>A</kbd></button>
+                        <button type="submit" class="karar-reddet" asp-page-handler="Reddet" asp-route-id="@ilan.MuzayedeId" data-karar="REDDEDİLDİ">Reddet <kbd>R</kbd></button>
+                    </div>
+                    @if (Model.SonrakiId != null)
+                    {
+                        <a class="metin-link masa-atla" id="masa-atla" asp-route-id="@Model.SonrakiId">Şimdilik atla (J)</a>
+                    }
+                </form>
+            </div>
         </div>
     }
+
+    <section class="son-kararlar">
+        <div class="son-kararlar-ust">
+            <h2 class="detay-bolum-baslik">Son kararlar</h2>
+            <span class="son-kararlar-not">Hepsi ✓ ve satıcı güvenilirse otomatik onaylanır.</span>
+        </div>
+        @if (Model.SonKararlar.Count == 0)
+        {
+            <p class="soluk-yazi">Henüz karar verilmedi.</p>
+        }
+        else
+        {
+            <ul class="karar-listesi">
+                @foreach (var k in Model.SonKararlar)
+                {
+                    <li>
+                        <span class="karar-lot">@k.MuzayedeId.ToString("D4")</span>
+                        <a class="karar-baslik" asp-page="/Muzayedeler/Detay" asp-route-id="@k.MuzayedeId">@k.Muzayede.Baslik</a>
+                        <span class="karar-sonuc @(k.Sonuc == OnaySonucu.Onaylandi ? "onay" : "ret")">@(k.Sonuc == OnaySonucu.Onaylandi ? "ONAYLANDI" : "REDDEDİLDİ")</span>
+                        <span class="karar-veren">@(k.OtomatikMi ? "otomatik" : k.Yonetici == null ? "—" : $"{k.Yonetici.Ad} {k.Yonetici.Soyad}")</span>
+                        <span class="karar-saat">@k.Tarih.ToLocalTime().ToString("dd.MM HH:mm", tr)</span>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
 </div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var form = document.getElementById("karar-form");
+            if (!form) return;
+            var kutu = document.getElementById("gerekce");
+            var sayac = document.getElementById("gerekce-sayac");
+            var uyari = document.getElementById("gerekce-uyari");
+            var fisler = Array.prototype.slice.call(form.querySelectorAll(".gerekce-fis"));
+            var reddet = form.querySelector(".karar-reddet");
+            var onayla = form.querySelector(".karar-onayla");
+            var hazirlar = fisler.map(function (f) { return f.dataset.gerekce; });
+
+            // Kutudaki metin = seçili gerekçeler ". " ile + yöneticinin elle yazdığı ek
+            function elleYazilan() {
+                var metin = kutu.value;
+                hazirlar.forEach(function (h) { metin = metin.split(h + ". ").join("").split(h).join(""); });
+                return metin.replace(/^[\s.]+/, "").trim();
+            }
+            function durumGuncelle() {
+                sayac.textContent = kutu.value.length + " / 500";
+                reddet.classList.toggle("soluk", kutu.value.trim() === "");
+                if (kutu.value.trim() !== "") uyari.hidden = true;
+            }
+            function fisDegistir(fis) {
+                var ek = elleYazilan();
+                fis.setAttribute("aria-pressed", fis.getAttribute("aria-pressed") === "true" ? "false" : "true");
+                var secili = fisler.filter(function (f) { return f.getAttribute("aria-pressed") === "true"; })
+                    .map(function (f) { return f.dataset.gerekce; });
+                kutu.value = (secili.join(". ") + (secili.length && ek ? ". " : "") + ek).slice(0, 500);
+                durumGuncelle();
+            }
+            fisler.forEach(function (f) { f.addEventListener("click", function () { fisDegistir(f); }); });
+            kutu.addEventListener("input", durumGuncelle);
+            durumGuncelle();
+
+            // Karar: boş gerekçeyle red yok; gönderimden önce kısa bir damga
+            var gonderiliyor = false;
+            form.addEventListener("submit", function (e) {
+                var dugme = e.submitter;
+                if (gonderiliyor || !dugme) return;
+                if (dugme === reddet && kutu.value.trim() === "") {
+                    e.preventDefault();
+                    uyari.hidden = false;
+                    kutu.focus();
+                    return;
+                }
+                e.preventDefault();
+                gonderiliyor = true;
+                var damga = document.getElementById("masa-damga");
+                damga.textContent = dugme.dataset.karar;
+                damga.classList.toggle("ret", dugme === reddet);
+                damga.hidden = false;
+                setTimeout(function () { form.requestSubmit(dugme); }, 200);
+            });
+
+            // Klavye kısayolları (metin kutusundayken çalışmaz)
+            document.addEventListener("keydown", function (e) {
+                var hedef = e.target.tagName;
+                if (hedef === "TEXTAREA" || hedef === "INPUT" || hedef === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+                var tus = e.key.toLowerCase();
+                if (tus === "a") { e.preventDefault(); form.requestSubmit(onayla); }
+                else if (tus === "r") { e.preventDefault(); form.requestSubmit(reddet); }
+                else if (tus === "j") {
+                    var atla = document.getElementById("masa-atla");
+                    if (atla) { e.preventDefault(); atla.click(); }
+                }
+                else if (tus >= "1" && tus <= "6") { e.preventDefault(); fisDegistir(fisler[Number(tus) - 1]); }
+            });
+        })();
+    </script>
+}

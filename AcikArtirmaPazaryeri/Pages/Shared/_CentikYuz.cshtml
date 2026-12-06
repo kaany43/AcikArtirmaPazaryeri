@@ -1,0 +1,22 @@
+﻿@model string
+@* Maskot Çentik, hareketsiz. Model: "mutlu" (onay masası boş) ya da "uzgun" (satıcının ret kartı).
+   Çentik dairelerinin rengi zemine uysun diye --centik-renk ile verilir. *@
+<svg class="centik-yuz" role="img" aria-label="@(Model == "uzgun" ? "Üzgün Çentik" : "Mutlu Çentik")" viewBox="0 0 250 150">
+    <rect x="78" y="108" width="9" height="24" fill="#111111" /><rect x="70" y="128" width="22" height="7" fill="#111111" />
+    <rect x="152" y="108" width="9" height="24" fill="#111111" /><rect x="144" y="128" width="22" height="7" fill="#111111" />
+    <path d="M34 28H236V112H34L20 98V42Z" fill="#ffc400" />
+    <path d="M204 38V102" stroke="#111111" stroke-width="3" stroke-dasharray="6 5" />
+    <circle cx="204" cy="28" r="7" style="fill: var(--centik-renk, #ffffff)" /><circle cx="204" cy="112" r="7" style="fill: var(--centik-renk, #ffffff)" />
+    <circle cx="52" cy="60" r="11" fill="#ffffff" stroke="#111111" stroke-width="3" />
+    @if (Model == "uzgun")
+    {
+        <circle cx="52" cy="64" r="5" fill="#111111" />
+        <path d="M38 42 L64 48" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M30 92 q8 -7 16 0" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+    }
+    else
+    {
+        <circle cx="54" cy="59" r="5" fill="#111111" />
+        <path d="M28 86 q9 9 18 0" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round" />
+    }
+</svg>
