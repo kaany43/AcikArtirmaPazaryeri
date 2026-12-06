@@ -90,6 +90,32 @@
         </div>
     </footer>
 
+    @{
+        // Telefonda alt sekmeler (≤ 768 px). Tekliflerim sayfası 8. haftada; şimdilik profile gider.
+        var anaSekme = aktifSayfa == "/Index";
+        var muzayedeSekme = aktifSayfa?.StartsWith("/Muzayedeler") == true;
+        var profilSekme = aktifSayfa == "/Hesap/Profil";
+    }
+    <nav class="alt-sekmeler" aria-label="Ana menü">
+        <a class="alt-sekme @(anaSekme ? "aktif" : "")" asp-page="/Index" aria-current="@(anaSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9l7-6 7 6v8H3z" /><path d="M8 17v-5h4v5" /></svg></span>
+            Ana sayfa
+        </a>
+        <a class="alt-sekme @(muzayedeSekme ? "aktif" : "")" asp-page="/Muzayedeler/Index" aria-current="@(muzayedeSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h10v16H8l-5-5V7z" /></svg></span>
+            Müzayedeler
+        </a>
+        <a class="alt-sekme" href="@Url.Page("/Hesap/Profil")#tekliflerim">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="12" width="4" height="6" /><rect x="8" y="8" width="4" height="10" /><rect x="14" y="3" width="4" height="15" /></svg></span>
+            Tekliflerim
+            <span class="alt-sekme-rozet" hidden></span>
+        </a>
+        <a class="alt-sekme @(profilSekme ? "aktif" : "")" asp-page="/Hesap/Profil" aria-current="@(profilSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="6.5" r="3.5" /><path d="M3 18c0-4 3-6 7-6s7 2 7 6" /></svg></span>
+            Profil
+        </a>
+    </nav>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
