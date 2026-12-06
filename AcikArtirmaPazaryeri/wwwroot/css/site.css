@@ -3182,3 +3182,11 @@ a.tahta-satir:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3
 @media (prefers-reduced-motion: reduce) {
   .tema-anahtar-top { transition: none; }
 }
+
+/* Hareketi azaltmak isteyenlere hiçbir animasyon ve geçiş yok (tüm yeni tasarım parçaları dahil) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
