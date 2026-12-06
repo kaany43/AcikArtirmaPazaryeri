@@ -44,9 +44,10 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
             {
                 return NotFound();
             }
-            if (muzayede.Durum != MuzayedeDurumu.Taslak)
+            // Reddedilen ilan da (ret kartındaki düğmeyle) yeniden onaya gönderilebilir.
+            if (muzayede.Durum != MuzayedeDurumu.Taslak && muzayede.Durum != MuzayedeDurumu.Reddedildi)
             {
-                TempData["Mesaj"] = "Sadece taslak ilanlar onaya gönderilebilir.";
+                TempData["Mesaj"] = "Sadece taslak ya da reddedilen ilanlar onaya gönderilebilir.";
                 return RedirectToPage();
             }
 

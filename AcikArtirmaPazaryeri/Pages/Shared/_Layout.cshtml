@@ -2,7 +2,18 @@
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script>
+        // Gece modu: sayfa beyaz yanıp sönmesin diye CSS'ten önce ayarlanır. Kayıt yoksa sistem tercihine uyar.
+        (function () {
+            var tema = null;
+            try { tema = localStorage.getItem("tema"); } catch (e) { }
+            if (tema !== "gece" && tema !== "gunduz") {
+                tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "gece" : "gunduz";
+            }
+            document.documentElement.setAttribute("data-tema", tema);
+        })();
+    </script>
     <title>@ViewData["Title"] - Açık Artırma Pazaryeri</title>
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="~/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -14,7 +25,8 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AcikArtirmaPazaryeri.styles.css" asp-append-version="true" />
 </head>
-<body>
+@* data-sunucu: geri sayım tarayıcı saatine değil sunucu saatine göre işlesin diye (site.js) *@
+<body data-sunucu="@DateTime.UtcNow.ToString("o")" data-girisli="@(User.Identity?.IsAuthenticated == true ? "1" : "0")">
     @{
         var aktifSayfa = ViewContext.RouteData.Values["page"]?.ToString();
     }
@@ -25,12 +37,20 @@
                 <span class="logo-govde" aria-hidden="true">Açık Artırma</span>
                 <span class="logo-kocan" aria-hidden="true">Pazaryeri</span>
             </a>
+            <form class="ust-arama" id="ust-arama" method="get" action="@Url.Page("/Muzayedeler/Index")" role="search">
+                <label class="gizli" for="ust-arama-girdi">Ara</label>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" /></svg>
+                <input id="ust-arama-girdi" name="Arama" type="search" placeholder="Marka, model ya da lot no" value="@(aktifSayfa == "/Muzayedeler/Index" ? Context.Request.Query["Arama"].ToString() : "")" />
+                <kbd aria-hidden="true">/</kbd>
+            </form>
+            @await Component.InvokeAsync("AcikMuzayedeSayaci")
+            <button type="button" class="arama-ac" aria-label="Aramayı aç" aria-expanded="false" aria-controls="ust-arama">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" /></svg>
+            </button>
             <button type="button" class="menu-ac" aria-label="Menüyü aç" aria-expanded="false">
                 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
             </button>
-            <nav class="ana-menu" aria-label="Ana menü">
-                <a class="menu-link @(aktifSayfa == "/Index" ? "aktif" : "")" asp-page="/Index"
-                   aria-current="@(aktifSayfa == "/Index" ? "page" : null)">Ana Sayfa</a>
+            <nav class="ana-menu" aria-label="Üst menü">
                 <a class="menu-link @(aktifSayfa?.StartsWith("/Muzayedeler") == true ? "aktif" : "")" asp-page="/Muzayedeler/Index"
                    aria-current="@(aktifSayfa == "/Muzayedeler/Index" ? "page" : null)">Müzayedeler</a>
             </nav>
@@ -70,9 +90,37 @@
         </div>
     </footer>
 
+    @{
+        // Telefonda alt sekmeler (≤ 768 px). Tekliflerim sayfası 8. haftada; şimdilik profile gider.
+        var anaSekme = aktifSayfa == "/Index";
+        var muzayedeSekme = aktifSayfa?.StartsWith("/Muzayedeler") == true;
+        var profilSekme = aktifSayfa == "/Hesap/Profil";
+    }
+    <nav class="alt-sekmeler" aria-label="Ana menü">
+        <a class="alt-sekme @(anaSekme ? "aktif" : "")" asp-page="/Index" aria-current="@(anaSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9l7-6 7 6v8H3z" /><path d="M8 17v-5h4v5" /></svg></span>
+            Ana sayfa
+        </a>
+        <a class="alt-sekme @(muzayedeSekme ? "aktif" : "")" asp-page="/Muzayedeler/Index" aria-current="@(muzayedeSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 2h10v16H8l-5-5V7z" /></svg></span>
+            Müzayedeler
+        </a>
+        <a class="alt-sekme" href="@Url.Page("/Hesap/Profil")#tekliflerim">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="12" width="4" height="6" /><rect x="8" y="8" width="4" height="10" /><rect x="14" y="3" width="4" height="15" /></svg></span>
+            Tekliflerim
+            <span class="alt-sekme-rozet" hidden></span>
+        </a>
+        <a class="alt-sekme @(profilSekme ? "aktif" : "")" asp-page="/Hesap/Profil" aria-current="@(profilSekme ? "page" : null)">
+            <span class="alt-sekme-ikon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="6.5" r="3.5" /><path d="M3 18c0-4 3-6 7-6s7 2 7 6" /></svg></span>
+            Profil
+        </a>
+    </nav>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/microsoft-signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/canli.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

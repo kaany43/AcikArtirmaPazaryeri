@@ -30,6 +30,7 @@
             <a class="menu-link @(saticiAktif ? "aktif" : "")" asp-page="/Satici/Index"
                aria-current="@(saticiAktif ? "page" : null)">Satıcı Paneli</a>
         }
+        <partial name="_TemaDugmesi" />
         <a class="kullanici-link @(profilAktif ? "aktif" : "")" asp-page="/Hesap/Profil" title="Profilim"
            aria-current="@(profilAktif ? "page" : null)">
             <span class="avatar" aria-hidden="true">@basHarfler</span>
@@ -46,6 +47,7 @@
     }
     else
     {
+        <partial name="_TemaDugmesi" />
         <a class="menu-link @(sayfa == "/Hesap/Giris" ? "aktif" : "")" asp-page="/Hesap/Giris">Giriş Yap</a>
         <div class="hesap-dugme-kutu">
             <a class="ust-kayit-dugme" asp-page="/Hesap/Kayit">Kayıt Ol</a>

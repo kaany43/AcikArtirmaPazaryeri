@@ -5,170 +5,288 @@
 @{
     ViewData["Title"] = Model.SeciliKategori?.KategoriAdi ?? "Müzayedeler";
     var tr = CultureInfo.GetCultureInfo("tr-TR");
-    // Sayfa linkleri seçili filtreleri korusun diye adresteki parametreler taşınır.
+    string Para(decimal d) => d.ToString("N0", tr);
+
+    // Sayfa linkleri seçili filtreleri (görünüm ve sıralama dahil) korusun diye adresteki parametreler taşınır.
     var filtreler = Request.Query
         .Where(q => q.Key != "Sayfa" && !string.IsNullOrEmpty(q.Value))
         .ToDictionary(q => q.Key, q => q.Value.ToString());
+
+    // Verilen parametreler çıkarılmış aynı adres (filtre fişindeki × ve görünüm düğmeleri için)
+    string Adres(IEnumerable<string> cikar, string? ekAnahtar = null, string? ekDeger = null)
+    {
+        var kalan = filtreler.Where(f => !cikar.Contains(f.Key) && f.Key != ekAnahtar)
+            .Select(f => new KeyValuePair<string, string?>(f.Key, f.Value)).ToList();
+        if (ekAnahtar != null && ekDeger != null) kalan.Add(new(ekAnahtar, ekDeger));
+        return Url.Page("/Muzayedeler/Index") + Microsoft.AspNetCore.Http.QueryString.Create(kalan).ToUriComponent();
+    }
+
+    string Aralik(int? alt, int? ust, Func<int, string> bicim) =>
+        alt != null && ust != null ? $"{bicim(alt.Value)} – {bicim(ust.Value)}"
+        : alt != null ? $"{bicim(alt.Value)} ve üstü" : $"{bicim(ust!.Value)} ve altı";
+
+    // Etkin filtre fişleri: (etiket, değer, kaldırılınca adresten çıkan parametreler)
+    var aracAnahtarlari = new[] { "MarkaId", "AracModeliId", "MinYil", "MaxYil", "MinKm", "MaxKm", "YakitTuru", "VitesTuru" };
+    var fisler = new List<(string Etiket, string Deger, string[] Anahtarlar)>();
+    if (!string.IsNullOrWhiteSpace(Model.Arama)) fisler.Add(("ARAMA", $"“{Model.Arama.Trim()}”", new[] { "Arama" }));
+    if (Model.SeciliKategori != null) fisler.Add(("KATEGORİ", Model.SeciliKategori.KategoriAdi, new[] { "KategoriId" }.Concat(aracAnahtarlari).ToArray()));
+    if (!string.IsNullOrWhiteSpace(Model.Sehir)) fisler.Add(("ŞEHİR", Model.Sehir, new[] { "Sehir" }));
+    if (Model.AracFiltreleriAcik)
+    {
+        var marka = Model.Markalar.FirstOrDefault(m => m.Value == Model.MarkaId?.ToString());
+        var aracModeli = Model.Modeller.FirstOrDefault(m => m.Value == Model.AracModeliId?.ToString());
+        if (marka != null) fisler.Add(("MARKA", marka.Text, new[] { "MarkaId", "AracModeliId" }));
+        if (aracModeli != null) fisler.Add(("MODEL", aracModeli.Text, new[] { "AracModeliId" }));
+        if (Model.YakitTuru != null) fisler.Add(("YAKIT", Model.YakitTuru.Value.GorunenAd(), new[] { "YakitTuru" }));
+        if (Model.VitesTuru != null) fisler.Add(("VİTES", Model.VitesTuru.Value.GorunenAd(), new[] { "VitesTuru" }));
+        if (Model.MinYil != null || Model.MaxYil != null) fisler.Add(("YIL", Aralik(Model.MinYil, Model.MaxYil, y => y.ToString()), new[] { "MinYil", "MaxYil" }));
+        if (Model.MinKm != null || Model.MaxKm != null) fisler.Add(("KM", Aralik(Model.MinKm, Model.MaxKm, k => k.ToString("N0", tr)), new[] { "MinKm", "MaxKm" }));
+    }
+    if (Model.UrunDurumu != null) fisler.Add(("DURUM", Model.UrunDurumu.Value.GorunenAd(), new[] { "UrunDurumu" }));
+    if (Model.MinFiyat != null || Model.MaxFiyat != null) fisler.Add(("FİYAT", Aralik(Model.MinFiyat, Model.MaxFiyat, f => Para(f)) + " ₺", new[] { "MinFiyat", "MaxFiyat" }));
+
+    // Histogram
+    var enBuyuk = Math.Max(1, Model.FiyatDagilimi.DefaultIfEmpty(0).Max());
+    var adim = Model.HistogramUst / AcikArtirmaPazaryeri.Pages.Muzayedeler.IndexModel.HistogramAraligi;
+    decimal secAlt = Model.MinFiyat ?? 0, secUst = Model.MaxFiyat ?? Model.HistogramUst;
+    string Bin(decimal d) => (d / 1000).ToString("N0", tr);
+
+    // Sayfalama: 1 2 3 … 9
+    var sayfalar = Enumerable.Range(1, Model.ToplamSayfa)
+        .Where(s => s == 1 || s == Model.ToplamSayfa || Math.Abs(s - Model.Sayfa) <= 1).ToList();
+
+    var gorunumler = new[]
+    {
+        (Ad: "Kart", Deger: (string?)null, Ikon: "M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z", Aktif: !Model.KatalogMu),
+        (Ad: "Katalog", Deger: (string?)"katalog", Ikon: "M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z", Aktif: Model.KatalogMu)
+    };
 }
 
-<div class="sayfa sayfa-sik sayfa-liste">
-    <div class="sayfa-basi-satir">
-        <div class="sayfa-basi">
+<div class="sayfa sayfa-liste">
+    <div class="liste-basi">
+        <div class="liste-basi-sol">
+            <span class="canli-sayi"><span class="nabiz" aria-hidden="true"></span>@Model.AcikMuzayedeSayisi AÇIK MÜZAYEDE</span>
             <h1 class="sayfa-baslik">@(Model.SeciliKategori?.KategoriAdi ?? "Müzayedeler")</h1>
-            <p class="sayfa-aciklama">Yayındaki açık artırmalar. Bitişi en yakın olan en üstte.</p>
         </div>
-        <p class="sayfa-ozet mono">@Model.ToplamIlan ilan · sayfa @Model.Sayfa / @Model.ToplamSayfa</p>
+        <div class="gorunum-dugmeleri" role="group" aria-label="Görünüm">
+            @foreach (var g in gorunumler)
+            {
+                <a class="gorunum-dugme @(g.Aktif ? "aktif" : "")" role="button" aria-pressed="@(g.Aktif ? "true" : "false")"
+                   href="@Adres(new[] { "Gorunum" }, "Gorunum", g.Deger)">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="@g.Ikon" /></svg>@g.Ad
+                </a>
+            }
+        </div>
     </div>
 
     <div class="liste-duzen">
-        <form method="get" class="filtre-panel" id="filtre-form">
-            <div class="alan">
-                <label for="arama" class="alan-etiket">Ara</label>
-                <input id="arama" name="Arama" value="@Model.Arama" class="girdi" placeholder="Başlık veya açıklama" />
-            </div>
-
-            <div class="alan">
-                <label for="kategori" class="alan-etiket">Kategori</label>
-                <select id="kategori" name="KategoriId" asp-for="KategoriId" asp-items="Model.Kategoriler" class="girdi" data-otomatik-gonder>
-                    <option value="">Tüm kategoriler</option>
-                </select>
-            </div>
-
-            <div class="alan">
-                <span class="alan-etiket">Fiyat (₺)</span>
-                <div class="alan-ikili">
-                    <input name="MinFiyat" value="@Model.MinFiyat" type="number" min="0" step="1" class="girdi" placeholder="En az" aria-label="En az fiyat" />
-                    <input name="MaxFiyat" value="@Model.MaxFiyat" type="number" min="0" step="1" class="girdi" placeholder="En çok" aria-label="En çok fiyat" />
-                </div>
-            </div>
-
-            <div class="alan">
-                <label for="sehir" class="alan-etiket">Şehir</label>
-                <select id="sehir" name="Sehir" asp-for="Sehir" asp-items="Model.Sehirler" class="girdi">
-                    <option value="">Tüm şehirler</option>
-                </select>
-            </div>
-
-            <div class="alan">
-                <label for="urun-durumu" class="alan-etiket">Ürün durumu</label>
-                <select id="urun-durumu" name="UrunDurumu" asp-for="UrunDurumu" asp-items="Html.GetEnumSelectList<UrunDurumu>()" class="girdi">
-                    <option value="">Hepsi</option>
-                </select>
-            </div>
-
-            @if (Model.AracFiltreleriAcik)
-            {
-                <h2 class="bolum-baslik">Araç</h2>
+        <details class="filtre-kap" open>
+            <summary class="filtre-ac">Filtreler @if (fisler.Count > 0) { <span class="filtre-sayi">@fisler.Count</span> }</summary>
+            <form method="get" class="filtre-panel" id="filtre-form">
+                @if (!string.IsNullOrWhiteSpace(Model.Arama))
+                {
+                    <input type="hidden" name="Arama" value="@Model.Arama" />
+                }
+                @if (Model.KatalogMu)
+                {
+                    <input type="hidden" name="Gorunum" value="katalog" />
+                }
+                @if (!string.IsNullOrEmpty(Model.Siralama))
+                {
+                    <input type="hidden" name="Siralama" value="@Model.Siralama" />
+                }
 
                 <div class="alan">
-                    <label for="marka" class="alan-etiket">Marka</label>
-                    <select id="marka" name="MarkaId" asp-for="MarkaId" asp-items="Model.Markalar" class="girdi" data-otomatik-gonder>
-                        <option value="">Tüm markalar</option>
+                    <label for="kategori" class="alan-etiket">Kategori</label>
+                    <select id="kategori" name="KategoriId" asp-for="KategoriId" asp-items="Model.Kategoriler" class="girdi" data-otomatik-gonder>
+                        <option value="">Tüm kategoriler</option>
                     </select>
                 </div>
 
                 <div class="alan">
-                    <label for="model" class="alan-etiket">Model</label>
-                    <select id="model" name="AracModeliId" asp-for="AracModeliId" asp-items="Model.Modeller" class="girdi" disabled="@(Model.MarkaId == null)">
-                        <option value="">@(Model.MarkaId == null ? "Önce marka seçin" : "Tüm modeller")</option>
+                    <label for="sehir" class="alan-etiket">Şehir</label>
+                    <select id="sehir" name="Sehir" asp-for="Sehir" asp-items="Model.Sehirler" class="girdi">
+                        <option value="">Tüm şehirler</option>
                     </select>
                 </div>
 
-                <div class="alan">
-                    <span class="alan-etiket">Yıl</span>
-                    <div class="alan-ikili">
-                        <input name="MinYil" value="@Model.MinYil" type="number" min="1950" class="girdi" placeholder="En eski" aria-label="En eski yıl" />
-                        <input name="MaxYil" value="@Model.MaxYil" type="number" min="1950" class="girdi" placeholder="En yeni" aria-label="En yeni yıl" />
-                    </div>
-                </div>
-
-                <div class="alan">
-                    <span class="alan-etiket">Kilometre</span>
-                    <div class="alan-ikili">
-                        <input name="MinKm" value="@Model.MinKm" type="number" min="0" step="1000" class="girdi" placeholder="En az" aria-label="En az kilometre" />
-                        <input name="MaxKm" value="@Model.MaxKm" type="number" min="0" step="1000" class="girdi" placeholder="En çok" aria-label="En çok kilometre" />
-                    </div>
-                </div>
-
-                <div class="alan-ikili">
+                @if (Model.AracFiltreleriAcik)
+                {
                     <div class="alan">
-                        <label for="yakit" class="alan-etiket">Yakıt</label>
-                        <select id="yakit" name="YakitTuru" asp-for="YakitTuru" asp-items="Html.GetEnumSelectList<YakitTuru>()" class="girdi">
-                            <option value="">Hepsi</option>
+                        <label for="marka" class="alan-etiket">Marka</label>
+                        <select id="marka" name="MarkaId" asp-for="MarkaId" asp-items="Model.Markalar" class="girdi" data-otomatik-gonder>
+                            <option value="">Tüm markalar</option>
                         </select>
                     </div>
+
                     <div class="alan">
-                        <label for="vites" class="alan-etiket">Vites</label>
-                        <select id="vites" name="VitesTuru" asp-for="VitesTuru" asp-items="Html.GetEnumSelectList<VitesTuru>()" class="girdi">
-                            <option value="">Hepsi</option>
+                        <label for="model" class="alan-etiket">Model</label>
+                        <select id="model" name="AracModeliId" asp-for="AracModeliId" asp-items="Model.Modeller" class="girdi" disabled="@(Model.MarkaId == null)">
+                            <option value="">@(Model.MarkaId == null ? "Önce marka seçin" : "Tüm modeller")</option>
                         </select>
                     </div>
-                </div>
-            }
 
-            <div class="filtre-dugmeler">
-                <button type="submit" class="dugme dugme-sari">Filtrele</button>
-                <a class="metin-link" asp-page="/Muzayedeler/Index">Temizle</a>
-            </div>
-        </form>
+                    <div class="alan-ikili">
+                        <div class="alan">
+                            <label for="yakit" class="alan-etiket">Yakıt türü</label>
+                            <select id="yakit" name="YakitTuru" asp-for="YakitTuru" asp-items="Html.GetEnumSelectList<YakitTuru>()" class="girdi">
+                                <option value="">Hepsi</option>
+                            </select>
+                        </div>
+                        <div class="alan">
+                            <label for="vites" class="alan-etiket">Vites</label>
+                            <select id="vites" name="VitesTuru" asp-for="VitesTuru" asp-items="Html.GetEnumSelectList<VitesTuru>()" class="girdi">
+                                <option value="">Hepsi</option>
+                            </select>
+                        </div>
+                    </div>
+                }
+
+                <div class="alan">
+                    <label for="urun-durumu" class="alan-etiket">Ürün durumu</label>
+                    <select id="urun-durumu" name="UrunDurumu" asp-for="UrunDurumu" asp-items="Html.GetEnumSelectList<UrunDurumu>()" class="girdi">
+                        <option value="">Hepsi</option>
+                    </select>
+                </div>
+
+                @if (Model.AracFiltreleriAcik)
+                {
+                    <div class="alan">
+                        <span class="alan-etiket">Yıl</span>
+                        <div class="alan-ikili">
+                            <input name="MinYil" value="@Model.MinYil" type="number" min="1950" class="girdi" placeholder="En eski" aria-label="En eski yıl" />
+                            <input name="MaxYil" value="@Model.MaxYil" type="number" min="1950" class="girdi" placeholder="En yeni" aria-label="En yeni yıl" />
+                        </div>
+                    </div>
+
+                    <div class="alan">
+                        <span class="alan-etiket">Kilometre</span>
+                        <div class="alan-ikili">
+                            <input name="MinKm" value="@Model.MinKm" type="number" min="0" step="1000" class="girdi" placeholder="En az" aria-label="En az kilometre" />
+                            <input name="MaxKm" value="@Model.MaxKm" type="number" min="0" step="1000" class="girdi" placeholder="En çok" aria-label="En çok kilometre" />
+                        </div>
+                    </div>
+                }
+
+                <div class="alan fiyat-alani" id="fiyat-alani" data-ust="@Model.HistogramUst.ToString("0")">
+                    <span class="alan-etiket">Fiyat aralığı</span>
+                    <div class="histogram">
+                        @for (var i = 0; i < Model.FiyatDagilimi.Count; i++)
+                        {
+                            var alt = adim * i;
+                            var ust = adim * (i + 1);
+                            var sayi = Model.FiyatDagilimi[i];
+                            var secili = ust > secAlt && alt < secUst;
+                            <button type="button" class="histogram-cubuk @(secili ? "secili" : "")" data-alt="@alt.ToString("0")" data-ust="@ust.ToString("0")" data-sayi="@sayi"
+                                    style="height: @(Math.Max(3, (int)Math.Round(sayi * 72.0 / enBuyuk)))px"
+                                    aria-label="@Bin(alt) – @Bin(ust) bin ₺, @sayi ilan"></button>
+                        }
+                    </div>
+                    <div class="histogram-serit" aria-hidden="true">
+                        <span class="histogram-secim" id="histogram-secim" style="left: @((secAlt / Model.HistogramUst * 100).ToString("0.##", CultureInfo.InvariantCulture))%; right: @((100 - Math.Min(secUst, Model.HistogramUst) / Model.HistogramUst * 100).ToString("0.##", CultureInfo.InvariantCulture))%"></span>
+                    </div>
+                    <div class="alan-ikili">
+                        <input id="min-fiyat" name="MinFiyat" value="@Model.MinFiyat" type="number" min="0" step="1" class="girdi girdi-mono" placeholder="En az" aria-label="En az fiyat (₺)" />
+                        <input id="max-fiyat" name="MaxFiyat" value="@Model.MaxFiyat" type="number" min="0" step="1" class="girdi girdi-mono" placeholder="En çok" aria-label="En çok fiyat (₺)" />
+                    </div>
+                    <span class="histogram-sayi" id="histogram-sayi">Bu aralıkta @Model.FiyatDagilimi.Where((s, i) => adim * (i + 1) > secAlt && adim * i < secUst).Sum() ilan</span>
+                </div>
+
+                <button type="submit" class="dugme dugme-sari dugme-tam filtrele-dugme">Filtrele</button>
+            </form>
+        </details>
 
         <div class="liste-sonuc">
+            <div class="sonuc-ust">
+                @if (fisler.Count > 0)
+                {
+                    <ul class="filtre-fisleri" aria-label="Etkin filtreler">
+                        @foreach (var f in fisler)
+                        {
+                            <li class="filtre-fisi">
+                                <span class="filtre-fisi-etiket">@f.Etiket</span>
+                                <span class="filtre-fisi-deger">@f.Deger</span>
+                                <a class="filtre-fisi-kaldir" href="@Adres(f.Anahtarlar)" aria-label="@f.Etiket.ToLower(tr) filtresini kaldır">
+                                    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2" /></svg>
+                                </a>
+                            </li>
+                        }
+                        @if (fisler.Count >= 2)
+                        {
+                            <li><a class="metin-link" href="@Adres(fisler.SelectMany(f => f.Anahtarlar))">Hepsini temizle</a></li>
+                        }
+                    </ul>
+                }
+                <form method="get" class="siralama">
+                    @foreach (var f in filtreler.Where(f => f.Key != "Siralama"))
+                    {
+                        <input type="hidden" name="@f.Key" value="@f.Value" />
+                    }
+                    <span class="sonuc-sayi">@Model.ToplamIlan MÜZAYEDE</span>
+                    <label class="gizli" for="siralama">Sırala</label>
+                    <select id="siralama" name="Siralama" class="girdi siralama-secim" data-otomatik-gonder>
+                        <option value="" selected="@(string.IsNullOrEmpty(Model.Siralama))">Bitişi yakın olan</option>
+                        <option value="yeni" selected="@(Model.Siralama == "yeni")">En yeni</option>
+                        <option value="artan" selected="@(Model.Siralama == "artan")">Fiyat artan</option>
+                        <option value="azalan" selected="@(Model.Siralama == "azalan")">Fiyat azalan</option>
+                    </select>
+                </form>
+            </div>
+
             @if (Model.Ilanlar.Count == 0)
             {
                 <div class="liste-bos">
                     <h2 class="bos-ilan-baslik">İlan bulunamadı</h2>
                     <p>Filtreleri değiştirip tekrar deneyin.</p>
+                    <a class="metin-link" asp-page="/Muzayedeler/Index">Filtreleri temizle</a>
                 </div>
             }
             else
             {
-                <div class="ilan-kartlari">
-                    @foreach (var ilan in Model.Ilanlar)
+                <div class="ilan-kartlari @(Model.KatalogMu ? "katalog-yedek" : "")">
+                    @foreach (var kart in Model.Ilanlar)
                     {
-                        var kapak = ilan.MuzayedeResimleri.OrderByDescending(r => r.KapakMi).ThenBy(r => r.Sira).FirstOrDefault();
-                        var kategori = ilan.Kategori.UstKategori is null
-                            ? ilan.Kategori.KategoriAdi
-                            : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
-                        var arac = ilan.AracDetaylari;
-                        <a class="ilan-kart" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
-                            <span class="ilan-kart-resim">
-                                @if (kapak != null)
-                                {
-                                    <img src="@kapak.DosyaYolu" alt="" loading="lazy" />
-                                }
-                            </span>
-                            <span class="ilan-kart-bilgi">
-                                <span class="ilan-kart-kategori mono">@kategori</span>
-                                <span class="ilan-kart-baslik">@ilan.Baslik</span>
-                                @if (arac != null)
-                                {
-                                    <span class="ilan-kart-arac">@arac.Yil · @arac.Km.ToString("N0", tr) km · @arac.YakitTuru.GorunenAd() · @arac.VitesTuru.GorunenAd()</span>
-                                }
-                                <span class="ilan-kart-alt">
-                                    <span class="ilan-kart-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
-                                    <span class="ilan-kart-sehir mono">@ilan.Sehir</span>
-                                </span>
-                                <span class="ilan-kart-sure mono" data-geri-sayim="@ilan.BitisZamani.ToString("o")">Bitiş @ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</span>
-                            </span>
-                        </a>
+                        <partial name="_IlanKart" model="kart" />
                     }
                 </div>
+
+                @if (Model.KatalogMu)
+                {
+                    <div class="katalog" role="table" aria-label="Müzayede kataloğu">
+                        @foreach (var kart in Model.Ilanlar)
+                        {
+                            var ilan = kart.Ilan;
+                            <div class="katalog-satir" role="row" data-sayac-kart>
+                                <span class="katalog-lot" role="cell">@kart.Lot</span>
+                                <span class="katalog-baslik" role="cell">
+                                    <a asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
+                                    <span class="katalog-arac">@kart.AltSatir</span>
+                                </span>
+                                <span class="katalog-sehir" role="cell">@ilan.Sehir</span>
+                                <span class="katalog-fiyat" role="cell">
+                                    <strong>@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
+                                    <span>@kart.TeklifSayisi teklif</span>
+                                </span>
+                                <span class="katalog-sure" role="cell">
+                                    <span class="geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
+                                </span>
+                            </div>
+                        }
+                    </div>
+                }
 
                 @if (Model.ToplamSayfa > 1)
                 {
                     <nav class="sayfalama" aria-label="Sayfalar">
-                        @if (Model.Sayfa > 1)
+                        @for (var i = 0; i < sayfalar.Count; i++)
                         {
-                            <a class="sayfa-link" asp-page="/Muzayedeler/Index" asp-all-route-data="filtreler" asp-route-Sayfa="@(Model.Sayfa - 1)">‹ Önceki</a>
-                        }
-                        @for (var s = 1; s <= Model.ToplamSayfa; s++)
-                        {
+                            var s = sayfalar[i];
+                            if (i > 0 && s - sayfalar[i - 1] > 1)
+                            {
+                                <span class="sayfa-bosluk" aria-hidden="true">…</span>
+                            }
                             <a class="sayfa-link @(s == Model.Sayfa ? "aktif" : "")" asp-page="/Muzayedeler/Index" asp-all-route-data="filtreler" asp-route-Sayfa="@s"
-                               aria-current="@(s == Model.Sayfa ? "page" : null)">@s</a>
-                        }
-                        @if (Model.Sayfa < Model.ToplamSayfa)
-                        {
-                            <a class="sayfa-link" asp-page="/Muzayedeler/Index" asp-all-route-data="filtreler" asp-route-Sayfa="@(Model.Sayfa + 1)">Sonraki ›</a>
+                               aria-current="@(s == Model.Sayfa ? "page" : null)" aria-label="Sayfa @s">@s</a>
                         }
                     </nav>
                 }
@@ -179,7 +297,7 @@
 
 @section Scripts {
     <script>
-        // Kategori veya marka değişince form gönderilir; araç filtreleri ve model listesi sunucudan gelir.
+        // Kategori, marka ya da sıralama değişince form gönderilir; araç filtreleri ve model listesi sunucudan gelir.
         document.querySelectorAll("[data-otomatik-gonder]").forEach(function (secim) {
             secim.addEventListener("change", function () {
                 if (secim.id === "kategori" || secim.id === "marka") {
@@ -189,5 +307,49 @@
                 secim.form.submit();
             });
         });
+
+        // Dar ekranda filtre paneli kapalı başlar.
+        (function () {
+            var kap = document.querySelector(".filtre-kap");
+            if (kap && window.matchMedia("(max-width: 900px)").matches) kap.open = false;
+        })();
+
+        // Fiyat histogramı: çubuğa basınca yakın olan sınır o çubuğun kenarına taşınır. Form gönderilmez.
+        (function () {
+            var alan = document.getElementById("fiyat-alani");
+            if (!alan) return;
+            var ust = Number(alan.dataset.ust);
+            var minGirdi = document.getElementById("min-fiyat");
+            var maxGirdi = document.getElementById("max-fiyat");
+            var cubuklar = alan.querySelectorAll(".histogram-cubuk");
+            var secim = document.getElementById("histogram-secim");
+            var sayiYazi = document.getElementById("histogram-sayi");
+
+            function aralik() {
+                return [Number(minGirdi.value) || 0, maxGirdi.value === "" ? ust : Number(maxGirdi.value)];
+            }
+            function guncelle() {
+                var a = aralik(), toplam = 0;
+                cubuklar.forEach(function (c) {
+                    var secili = Number(c.dataset.ust) > a[0] && Number(c.dataset.alt) < a[1];
+                    c.classList.toggle("secili", secili);
+                    if (secili) toplam += Number(c.dataset.sayi);
+                });
+                secim.style.left = Math.min(100, a[0] / ust * 100) + "%";
+                secim.style.right = Math.max(0, 100 - Math.min(a[1], ust) / ust * 100) + "%";
+                sayiYazi.textContent = "Bu aralıkta " + toplam + " ilan";
+            }
+            cubuklar.forEach(function (c) {
+                c.addEventListener("click", function () {
+                    var a = aralik();
+                    var orta = (Number(c.dataset.alt) + Number(c.dataset.ust)) / 2;
+                    if (orta < (a[0] + a[1]) / 2) minGirdi.value = c.dataset.alt;
+                    else maxGirdi.value = c.dataset.ust;
+                    guncelle();
+                });
+            });
+            minGirdi.addEventListener("input", guncelle);
+            maxGirdi.addEventListener("input", guncelle);
+        })();
     </script>
 }
