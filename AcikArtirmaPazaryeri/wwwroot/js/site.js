@@ -8,6 +8,42 @@ document.querySelectorAll('.menu-ac').forEach(function (dugme) {
     });
 });
 
+// Gece modu: header düğmesi ve profildeki anahtar aynı işi yapar. Seçim localStorage'da hatırlanır.
+function temaGuncelle() {
+    var gece = document.documentElement.getAttribute('data-tema') === 'gece';
+    document.querySelectorAll('[data-tema-dugme]').forEach(function (d) {
+        d.setAttribute(d.getAttribute('role') === 'switch' ? 'aria-checked' : 'aria-pressed', gece ? 'true' : 'false');
+    });
+}
+document.querySelectorAll('[data-tema-dugme]').forEach(function (dugme) {
+    dugme.addEventListener('click', function () {
+        var yeni = document.documentElement.getAttribute('data-tema') === 'gece' ? 'gunduz' : 'gece';
+        document.documentElement.setAttribute('data-tema', yeni);
+        try { localStorage.setItem('tema', yeni); } catch (e) { }
+        temaGuncelle();
+    });
+});
+temaGuncelle();
+
+// Üst arama: "/" tuşu arama kutusuna götürür; dar ekranda büyüteç düğmesi kutuyu açar.
+document.addEventListener('keydown', function (e) {
+    var hedef = e.target.tagName;
+    if (e.key !== '/' || hedef === 'INPUT' || hedef === 'TEXTAREA' || hedef === 'SELECT' || e.target.isContentEditable) return;
+    var girdi = document.getElementById('ust-arama-girdi');
+    if (!girdi) return;
+    e.preventDefault();
+    document.querySelector('.site-header').classList.add('arama-acik');
+    girdi.focus();
+});
+document.querySelectorAll('.arama-ac').forEach(function (dugme) {
+    dugme.addEventListener('click', function () {
+        var header = dugme.closest('.site-header');
+        var acik = header.classList.toggle('arama-acik');
+        dugme.setAttribute('aria-expanded', acik ? 'true' : 'false');
+        if (acik) document.getElementById('ust-arama-girdi').focus();
+    });
+});
+
 // Sifre alanindaki "Goster / Gizle" dugmesi
 document.querySelectorAll('[data-sifre-goster]').forEach(function (dugme) {
     var girdi = document.getElementById(dugme.getAttribute('data-sifre-goster'));

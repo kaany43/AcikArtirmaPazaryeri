@@ -13,6 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+// Header'daki açık müzayede sayacı için (AcikMuzayedeSayaci)
+builder.Services.AddMemoryCache();
 
 builder.Services.AddDbContext<AcikArtirmaPazaryeriDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.")));
