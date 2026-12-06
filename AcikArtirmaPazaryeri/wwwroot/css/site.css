@@ -2024,6 +2024,37 @@ a:hover { color: #000000; }
   color: var(--kirmizi-koyu);
 }
 
+/* İlanlarım: ret kartı */
+@keyframes ret-belir { from { opacity: 0; } to { opacity: 1; } }
+.ret-karti {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px 30px;
+  background: var(--gri-zemin);
+  box-shadow: inset 0 4px 0 var(--kirmizi);
+  animation: ret-belir .45s ease-out;
+}
+.ret-karti .centik-yuz { width: 100%; height: auto; }
+.ret-karti-metin { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.ret-karti-ust { font-family: var(--mono-font); font-size: 12px; font-weight: 700; color: var(--kirmizi-koyu); }
+.ret-karti-baslik { margin: 0; font-family: var(--baslik-font); font-weight: 700; font-size: 40px; line-height: .95; text-transform: uppercase; }
+.ret-karti-alinti { margin: 0; align-self: stretch; padding: 14px 18px; background: var(--zemin); box-shadow: inset 4px 0 0 var(--yazi); }
+.ret-karti-alinti p { margin: 0 0 6px; font-size: 17px; }
+.ret-karti-alinti footer { font-family: var(--mono-font); font-size: 12px; color: var(--gri-yazi); }
+.ret-karti-not { margin: 0; color: var(--gri-yazi); }
+.satir-red td { background: var(--kirmizi-zemin); }
+.ret-rozet { padding: 2px 8px; background: var(--kirmizi); color: #ffffff; font-family: var(--mono-font); font-size: 11px; font-weight: 700; }
+.red-neden-ozet { margin-left: 8px; font-size: 14px; color: var(--kirmizi-koyu); text-decoration: underline; cursor: pointer; }
+.red-neden summary { list-style: none; display: inline; margin-left: 0; }
+.red-neden summary::-webkit-details-marker { display: none; }
+@media (max-width: 700px) {
+  .ret-karti { grid-template-columns: minmax(0, 1fr); padding: 22px 18px; }
+  .ret-karti .centik-yuz { width: 160px; }
+  .ret-karti-baslik { font-size: 30px; }
+}
+
 /* Yönetim menüsündeki bekleyen ilan rozeti */
 .menu-rozet {
   margin-left: 8px;

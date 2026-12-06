@@ -6,6 +6,15 @@
     ViewData["Title"] = "İlanlarım";
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     var mesaj = TempData["Mesaj"] as string;
+
+    // Ret kartı: son 14 günde reddedilmiş ve hâlâ Reddedildi durumundaki en son ilan
+    OnayKaydi? RetKaydi(Muzayede m) => m.OnayKayitlari.Where(o => o.Sonuc == OnaySonucu.Reddedildi).OrderByDescending(o => o.Tarih).FirstOrDefault();
+    var retIlani = Model.Ilanlar
+        .Where(m => m.Durum == MuzayedeDurumu.Reddedildi)
+        .Select(m => (Ilan: m, Kayit: RetKaydi(m)))
+        .Where(x => x.Kayit != null && x.Kayit.Tarih >= DateTime.UtcNow.AddDays(-14))
+        .OrderByDescending(x => x.Kayit!.Tarih)
+        .FirstOrDefault();
 }
 
 <div class="sayfa sayfa-sik sayfa-ilanlar">
@@ -27,6 +36,26 @@
             </svg>
             <span><strong>@mesaj</strong> <span class="fis-bildirim-not">@(mesaj.StartsWith("İlan taslak") ? "Hazır olunca onaya gönderebilirsin." : "Yönetici onaylayınca ilan yayına alınır.")</span></span>
         </div>
+    }
+
+    @if (retIlani.Ilan != null)
+    {
+        var kayit = retIlani.Kayit!;
+        <section class="ret-karti" id="ret-karti" role="status" style="--centik-renk: var(--gri-zemin)">
+            <partial name="_CentikYuz" model="@("uzgun")" />
+            <div class="ret-karti-metin">
+                <span class="ret-karti-ust">@(kayit.OtomatikMi ? "OTOMATİK KONTROL DURDURDU" : "İLAN REDDEDİLDİ") · @kayit.Tarih.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</span>
+                <h2 class="ret-karti-baslik">@retIlani.Ilan.Baslik yayına çıkmadı</h2>
+                <blockquote class="ret-karti-alinti">
+                    <p>@kayit.Gerekce</p>
+                    <footer>@(kayit.OtomatikMi ? "Otomatik kontrol" : "Yönetici notu")</footer>
+                </blockquote>
+                <p class="ret-karti-not">Düzeltip yeniden gönderirsen ilan sıraya geri girer. Önceki not kayıtlarda kalır.</p>
+                <form method="post" asp-page-handler="OnayaGonder" asp-route-id="@retIlani.Ilan.MuzayedeId">
+                    <button type="submit" class="dugme dugme-sari">Düzenle ve yeniden gönder</button>
+                </form>
+            </div>
+        </section>
     }
 
     @if (Model.Ilanlar.Count == 0)
@@ -84,18 +113,34 @@
                         var kategori = ilan.Kategori.UstKategori is null
                             ? ilan.Kategori.KategoriAdi
                             : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
-                        <tr class="@(mesaj is not null && i == 0 ? "yeni-satir" : null)">
+                        <tr class="@(mesaj is not null && i == 0 ? "yeni-satir" : null) @(ilan.Durum == MuzayedeDurumu.Reddedildi ? "satir-red" : null)">
                             <td class="hucre-baslik">
                                 <a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
-                                @if (redGerekcesi is not null)
+                                @if (redGerekcesi is not null && ilan != retIlani.Ilan)
                                 {
-                                    <span class="red-gerekce">Red gerekçesi: @redGerekcesi</span>
+                                    <details class="red-neden" id="neden-@ilan.MuzayedeId">
+                                        <summary class="red-neden-ozet">Neden?</summary>
+                                        <span class="red-gerekce">@redGerekcesi</span>
+                                    </details>
                                 }
                             </td>
                             <td class="hucre-kategori">@kategori</td>
                             <td class="sutun-sag hucre-mono">@(ilan.BaslangicFiyati.ToString("N2", tr)) ₺</td>
                             <td class="hucre-mono">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
-                            <td><span class="fis-rozet @durumSinif"><span class="fis-rozet-uc" aria-hidden="true"></span><span class="fis-rozet-yazi">@durumYazi</span></span></td>
+                            <td>
+                                @if (ilan.Durum == MuzayedeDurumu.Reddedildi)
+                                {
+                                    <span class="ret-rozet">REDDEDİLDİ</span>
+                                    @if (ilan == retIlani.Ilan)
+                                    {
+                                        <a class="red-neden-ozet" href="#ret-karti">Neden?</a>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="fis-rozet @durumSinif"><span class="fis-rozet-uc" aria-hidden="true"></span><span class="fis-rozet-yazi">@durumYazi</span></span>
+                                }
+                            </td>
                             <td class="sutun-sag">
                                 @if (ilan.Durum == MuzayedeDurumu.Taslak)
                                 {
