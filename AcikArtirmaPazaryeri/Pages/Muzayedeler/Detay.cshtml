@@ -2,29 +2,65 @@
 @model AcikArtirmaPazaryeri.Pages.Muzayedeler.DetayModel
 @using System.Globalization
 @using AcikArtirmaPazaryeri.Models
+@using AcikArtirmaPazaryeri.Servisler
 @{
     var ilan = Model.Ilan;
     ViewData["Title"] = ilan.Baslik;
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     var arac = ilan.AracDetaylari;
+    var lot = ilan.MuzayedeId.ToString("D4");
     var kapak = Model.Resimler.FirstOrDefault(r => r.KapakMi) ?? Model.Resimler.FirstOrDefault();
+    var kapakSira = kapak == null ? 0 : Model.Resimler.IndexOf(kapak);
     var satici = string.IsNullOrEmpty(ilan.Satici.FirmaAdi) ? $"{ilan.Satici.Ad} {ilan.Satici.Soyad}" : ilan.Satici.FirmaAdi;
     var simdi = DateTime.UtcNow;
-    var teklifAcik = ilan.Durum == MuzayedeDurumu.Aktif && simdi >= ilan.BaslangicZamani && simdi < ilan.BitisZamani;
-    var enAz = AcikArtirmaPazaryeri.Servisler.TeklifServisi.EnAzTeklif(ilan);
+    var aktif = ilan.Durum == MuzayedeDurumu.Aktif;
+    var basladi = simdi >= ilan.BaslangicZamani;
+    var bitti = simdi >= ilan.BitisZamani;
+    var teklifAcik = aktif && basladi && !bitti;
+    var enAz = TeklifServisi.EnAzTeklif(ilan);
+    var artis = ilan.MinimumArtis;
     var teklifMesaj = TempData["TeklifMesaj"] as string;
     var teklifBasarili = TempData["TeklifBasarili"] as bool? == true;
+    var benEnYuksekte = Model.Teklifler.Count > 0 && Model.Teklifler[0].KullaniciId == Model.KullaniciId;
+    string Para(decimal d) => d.ToString("N0", tr);
+
+    // Ekspertiz: parça adı → durum (Satici/Ekle'deki Parcalar dizisiyle aynı adlar)
+    var ekspertiz = arac?.EkspertizKalemleri.ToDictionary(k => k.Parca, k => k.Durum) ?? new Dictionary<string, ParcaDurumu>();
+    string ParcaSinifi(string parca) => ekspertiz.TryGetValue(parca, out var d)
+        ? "ekspertiz-parca ekspertiz-" + d.ToString().ToLowerInvariant()
+        : "ekspertiz-parca ekspertiz-yok";
+    var ozetSirasi = new[] { (ParcaDurumu.Boyali, "BOYALI"), (ParcaDurumu.LokalBoyali, "LOKAL"), (ParcaDurumu.Degisen, "DEĞİŞEN"), (ParcaDurumu.Orijinal, "ORİJİNAL") };
+    var ekspertizOzeti = string.Join(" · ", ozetSirasi
+        .Select(o => (Sayi: ekspertiz.Values.Count(v => v == o.Item1), Ad: o.Item2))
+        .Where(o => o.Sayi > 0)
+        .Select(o => $"{o.Sayi} {o.Ad}"));
+
+    // "4 dk önce" gibi kısa zaman
+    string ZamanOnce(DateTime t)
+    {
+        var fark = simdi - t;
+        if (fark.TotalMinutes < 1) return "az önce";
+        if (fark.TotalHours < 1) return $"{(int)fark.TotalMinutes} dk önce";
+        if (fark.TotalDays < 1) return $"{(int)fark.TotalHours} sa önce";
+        return t.ToLocalTime().ToString("dd.MM HH:mm", tr);
+    }
+
+    // VIN'in yalnızca ilk 6 ve son 4 hanesi gösterilir
+    string GizliVin(string? vin) => string.IsNullOrEmpty(vin) || vin.Length < 10 ? (vin ?? "—") : $"{vin[..6]}…{vin[^4..]}";
 }
 
-<div class="sayfa sayfa-sik sayfa-detay" data-muzayede-id="@ilan.MuzayedeId">
-    <div class="sayfa-basi">
-        <a class="geri-link" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.KategoriId">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5" /><path d="M11 6l-6 6 6 6" /></svg>
-            @(ilan.Kategori.UstKategori is null ? ilan.Kategori.KategoriAdi : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}")
-        </a>
+<div class="sayfa sayfa-detay" data-muzayede-id="@ilan.MuzayedeId">
+    <div class="detay-basi">
+        <nav class="detay-kirinti" aria-label="Konum">
+            <a asp-page="/Muzayedeler/Index">Müzayedeler</a>
+            @if (ilan.Kategori.UstKategori != null)
+            {
+                <text> › </text><a asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.Kategori.UstKategoriId">@ilan.Kategori.UstKategori.KategoriAdi</a>
+            }
+            › <a asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.KategoriId">@ilan.Kategori.KategoriAdi</a> · LOT @lot
+        </nav>
         <h1 class="detay-baslik">@ilan.Baslik</h1>
-        <p class="sayfa-ozet mono">İlan no @ilan.MuzayedeId · @ilan.Sehir · @ilan.UrunDurumu.GorunenAd()</p>
-        @if (ilan.Durum != MuzayedeDurumu.Aktif)
+        @if (!aktif)
         {
             <div class="bildirim" role="status">
                 <span>Bu ilan yayında değil (@ilan.Durum.GorunenAd()). Sadece sen görebiliyorsun.</span>
@@ -33,153 +69,299 @@
     </div>
 
     <div class="detay-duzen">
-        <section class="galeri" aria-label="Fotoğraflar">
-            <div class="galeri-ana">
-                @if (kapak != null)
-                {
-                    <img id="galeri-buyuk" src="@kapak.DosyaYolu" alt="@ilan.Baslik" />
-                }
-            </div>
-            @if (Model.Resimler.Count > 1)
-            {
-                <div class="galeri-kucukler">
-                    @foreach (var resim in Model.Resimler)
+        <div class="detay-sol">
+            <section class="galeri" aria-label="Fotoğraflar">
+                <div class="galeri-ana">
+                    @if (kapak != null)
                     {
-                        <button type="button" class="galeri-kucuk @(resim == kapak ? "secili" : "")" data-resim="@resim.DosyaYolu"
-                                aria-label="Fotoğraf @(resim.Sira + 1)" aria-pressed="@(resim == kapak ? "true" : "false")">
-                            <img src="@resim.DosyaYolu" alt="" loading="lazy" />
-                        </button>
+                        <img id="galeri-buyuk" src="@kapak.DosyaYolu" alt="@ilan.Baslik" />
+                        <span class="galeri-sayac" id="galeri-sayac">@(kapakSira + 1) / @Model.Resimler.Count</span>
                     }
                 </div>
-            }
-        </section>
+                @if (Model.Resimler.Count > 1)
+                {
+                    <div class="galeri-kucukler">
+                        @for (var i = 0; i < Model.Resimler.Count && i < 6; i++)
+                        {
+                            var resim = Model.Resimler[i];
+                            var fazla = i == 5 ? Model.Resimler.Count - 6 : 0;
+                            <button type="button" class="galeri-kucuk @(resim == kapak ? "secili" : "")" data-resim="@resim.DosyaYolu" data-sira="@(i + 1)"
+                                    aria-label="Fotoğraf @(i + 1)" aria-pressed="@(resim == kapak ? "true" : "false")">
+                                <img src="@resim.DosyaYolu" alt="" loading="lazy" />
+                                @if (fazla > 0)
+                                {
+                                    <span class="galeri-fazla">+@fazla</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                }
+            </section>
 
-        <aside class="detay-fis">
-            <span class="fis-rozet @(ilan.Durum == MuzayedeDurumu.Aktif ? "fis-aktif" : "fis-onay")"><span class="fis-rozet-uc" aria-hidden="true"></span><span class="fis-rozet-yazi">@(ilan.Durum == MuzayedeDurumu.Aktif ? "Canlı" : ilan.Durum.GorunenAd())</span></span>
-            <div class="detay-fiyat-blok">
-                <span class="ust-etiket" id="fiyat-etiket">@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</span>
-                <span class="detay-fiyat" id="guncel-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
-                <span class="mono"><span id="teklif-sayisi">@(Model.Teklifler.Count == 0 ? "Henüz teklif yok" : $"{Model.Teklifler.Count} teklif")</span> · Minimum artış @ilan.MinimumArtis.ToString("N0", tr) ₺ · @(ilan.RezervFiyati == null ? "Rezervsiz" : "Rezervli")</span>
+            @if (arac != null)
+            {
+                <section class="detay-bolum">
+                    <h2 class="detay-bolum-baslik">Araç bilgileri</h2>
+                    <dl class="arac-bilgileri">
+                        <div><dt>Marka</dt><dd>@arac.AracModeli.Marka.MarkaAdi</dd></div>
+                        <div><dt>Model</dt><dd>@arac.AracModeli.ModelAdi @arac.Paket</dd></div>
+                        <div><dt>Yıl</dt><dd>@arac.Yil</dd></div>
+                        <div><dt>Kilometre</dt><dd>@arac.Km.ToString("N0", tr) km</dd></div>
+                        <div><dt>Yakıt</dt><dd>@arac.YakitTuru.GorunenAd()</dd></div>
+                        <div><dt>Vites</dt><dd>@arac.VitesTuru.GorunenAd()</dd></div>
+                        <div><dt>Renk</dt><dd>@arac.Renk</dd></div>
+                        <div><dt>VIN</dt><dd class="deger-mono">@GizliVin(arac.SasiNo)</dd></div>
+                    </dl>
+                </section>
+
+                @if (arac.EkspertizKalemleri.Count > 0)
+                {
+                    <section class="detay-bolum">
+                        <div class="detay-bolum-ust">
+                            <h2 class="detay-bolum-baslik">Ekspertiz</h2>
+                            <span class="ekspertiz-ozet">@ekspertizOzeti</span>
+                        </div>
+                        <div class="ekspertiz-duzen">
+                            <div class="ekspertiz-sema-kap">
+                                <svg class="ekspertiz-sema" role="img" aria-label="Aracın üstten görünüşü; parçalar ekspertiz durumuna göre renkli" viewBox="40 0 470 240">
+                                    <rect x="380" y="16" width="58" height="10" fill="#111" /><rect x="100" y="16" width="58" height="10" fill="#111" />
+                                    <rect x="380" y="214" width="58" height="10" fill="#111" /><rect x="100" y="214" width="58" height="10" fill="#111" />
+                                    <rect class="@ParcaSinifi("Ön tampon")" data-parca="Ön tampon" x="468" y="50" width="28" height="140" rx="12" />
+                                    <rect class="@ParcaSinifi("Kaput")" data-parca="Kaput" x="370" y="60" width="96" height="120" />
+                                    <rect class="@ParcaSinifi("Tavan")" data-parca="Tavan" x="200" y="72" width="148" height="96" />
+                                    <rect class="@ParcaSinifi("Bagaj")" data-parca="Bagaj" x="86" y="60" width="90" height="120" />
+                                    <rect class="@ParcaSinifi("Arka tampon")" data-parca="Arka tampon" x="56" y="50" width="28" height="140" rx="12" />
+                                    <rect class="@ParcaSinifi("Sol ön çamurluk")" data-parca="Sol ön çamurluk" x="370" y="28" width="96" height="30" />
+                                    <rect class="@ParcaSinifi("Sol ön kapı")" data-parca="Sol ön kapı" x="264" y="28" width="104" height="42" />
+                                    <rect class="@ParcaSinifi("Sol arka kapı")" data-parca="Sol arka kapı" x="178" y="28" width="84" height="42" />
+                                    <rect class="@ParcaSinifi("Sol arka çamurluk")" data-parca="Sol arka çamurluk" x="86" y="28" width="90" height="30" />
+                                    <rect class="@ParcaSinifi("Sağ ön çamurluk")" data-parca="Sağ ön çamurluk" x="370" y="182" width="96" height="30" />
+                                    <rect class="@ParcaSinifi("Sağ ön kapı")" data-parca="Sağ ön kapı" x="264" y="170" width="104" height="42" />
+                                    <rect class="@ParcaSinifi("Sağ arka kapı")" data-parca="Sağ arka kapı" x="178" y="170" width="84" height="42" />
+                                    <rect class="@ParcaSinifi("Sağ arka çamurluk")" data-parca="Sağ arka çamurluk" x="86" y="182" width="90" height="30" />
+                                    <rect x="350" y="72" width="18" height="96" rx="3" fill="#4a4a4a" /><rect x="178" y="76" width="20" height="88" rx="3" fill="#4a4a4a" />
+                                    <text x="500" y="236" text-anchor="end" class="ekspertiz-on">ÖN →</text>
+                                </svg>
+                                <ul class="ekspertiz-lejant" aria-label="Renklerin anlamı">
+                                    @foreach (var durum in Enum.GetValues<ParcaDurumu>())
+                                    {
+                                        <li><span class="ekspertiz-renk ekspertiz-@durum.ToString().ToLowerInvariant()" aria-hidden="true"></span>@durum.GorunenAd().ToUpper(tr)</li>
+                                    }
+                                </ul>
+                            </div>
+                            <ul class="ekspertiz-listesi">
+                                @foreach (var kalem in arac.EkspertizKalemleri.OrderBy(k => k.EkspertizKalemiId))
+                                {
+                                    <li class="ekspertiz-kalem ekspertiz-@kalem.Durum.ToString().ToLowerInvariant()" data-parca="@kalem.Parca" tabindex="0">
+                                        <span class="ekspertiz-kalem-ad">@kalem.Parca</span>
+                                        <span class="ekspertiz-durum">@kalem.Durum.GorunenAd()</span>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </section>
+                }
+            }
+
+            <section class="detay-bolum">
+                <h2 class="detay-bolum-baslik">Açıklama</h2>
+                <p class="detay-aciklama">@ilan.Aciklama</p>
+            </section>
+
+            <section class="detay-bolum">
+                <h2 class="detay-bolum-baslik">Teklif geçmişi</h2>
+                @if (Model.Teklifler.Count == 0)
+                {
+                    <p class="alan-not" id="teklif-yok">Bu ilana henüz teklif verilmedi. İlk teklif en az @Para(ilan.BaslangicFiyati) ₺ olabilir.</p>
+                }
+                @* Liste teklif yokken de sayfada durur ki SignalR ile gelen ilk teklif buraya eklenebilsin. *@
+                <ol class="teklif-gecmisi" id="teklif-gecmisi" hidden="@(Model.Teklifler.Count == 0)">
+                    @for (var i = 0; i < Model.Teklifler.Count; i++)
+                    {
+                        var teklif = Model.Teklifler[i];
+                        var enYuksek = i == 0;
+                        <li class="@(enYuksek ? "teklif-en-yuksek" : "") @(enYuksek && teklifBasarili && benEnYuksekte ? "teklif-yeni" : "")">
+                            <span class="teklif-no">@(i + 1)</span>
+                            <span class="teklif-veren">@(teklif.KullaniciId == Model.KullaniciId ? "Sen" : TeklifServisi.GizliAd(teklif.Kullanici))@if (enYuksek)
+                                {
+                                    <span class="teklif-rozet">EN YÜKSEK</span>
+                                }</span>
+                            <span class="teklif-tutar">@Para(teklif.Tutar) ₺</span>
+                            <span class="teklif-zaman" title="@teklif.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)">@ZamanOnce(teklif.Zaman)</span>
+                        </li>
+                    }
+                </ol>
+            </section>
+        </div>
+
+        <aside class="detay-sag">
+            <div class="detay-fis">
+                <div class="fis-ust">
+                    <div class="fis-ust-satir">
+                        <span>LOT @lot</span>
+                        <span class="fis-durum" id="fis-durum">@(aktif ? (bitti ? "SONA ERDİ" : !basladi ? "BAŞLAMADI" : "AÇIK") : ilan.Durum.GorunenAd().ToUpper(tr))</span>
+                    </div>
+                    <span class="fis-etiket" id="fiyat-etiket">@(ilan.GuncelFiyat == null ? "BAŞLANGIÇ FİYATI" : "GÜNCEL TEKLİF")</span>
+                    <strong class="detay-fiyat @(teklifBasarili ? "fiyat-parla" : "")" id="guncel-fiyat">@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
+                    <span class="fis-alt-bilgi"><span id="teklif-sayisi">@Model.Teklifler.Count teklif</span> · en az artış @Para(artis) ₺</span>
+                    <div class="geri-sayim fis-sayac" id="detay-geri-sayim" role="timer" aria-label="Kalan süre"
+                         data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")"
+                         data-durum-hedef="@(aktif ? "fis-durum" : null)" data-durum-metinleri="AÇIK|2 SAATTEN AZ|BAŞLAMADI|SONA ERDİ">
+                        <span class="sayac-kutu" data-sayac-kutu><span class="sayac-sayi">00</span><span class="sayac-etiket">SAAT</span></span>
+                        <span class="sayac-kutu" data-sayac-kutu><span class="sayac-sayi">00</span><span class="sayac-etiket">DAKİKA</span></span>
+                        <span class="sayac-kutu" data-sayac-kutu><span class="sayac-sayi">00</span><span class="sayac-etiket">SANİYE</span></span>
+                    </div>
+                    <span class="fis-bitis">Bitiş <span id="fis-bitis">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</span> · sunucu saati</span>
+                </div>
+                <div class="fis-delik" aria-hidden="true"></div>
+                <div class="fis-kocan">
+                    @if (teklifAcik && Model.KullaniciId == null)
+                    {
+                        <span class="fis-baslik">TEKLİF VER</span>
+                        <p class="fis-metin">Teklif vermek için giriş yapman gerekiyor.</p>
+                        <a class="fis-siyah-dugme" asp-page="/Hesap/Giris" asp-route-ReturnUrl="@Url.Page("/Muzayedeler/Detay", new { id = ilan.MuzayedeId })">Giriş yap</a>
+                    }
+                    else if (teklifAcik && Model.KullaniciId == ilan.SaticiId)
+                    {
+                        <span class="fis-baslik">SENİN İLANIN</span>
+                        <p class="fis-metin">Kendi ilanına teklif veremezsin. Teklifler geldikçe burada izlersin.</p>
+                    }
+                    else if (teklifAcik)
+                    {
+                        <form method="post" asp-page="/Muzayedeler/TeklifVer" asp-route-id="@ilan.MuzayedeId" class="teklif-form" id="teklif-form"
+                              data-en-az="@enAz.ToString("0")" data-artis="@artis.ToString("0")">
+                            <span class="fis-baslik">TEKLİF VER</span>
+                            <div class="hizli-artis" role="group" aria-label="Hızlı artış">
+                                @foreach (var k in new[] { 1, 2, 5 })
+                                {
+                                    var tutar = enAz + (k - 1) * artis;
+                                    <button type="button" class="hizli-dugme @(k == 1 ? "secili" : "")" data-k="@k" aria-pressed="@(k == 1 ? "true" : "false")">
+                                        <strong>@(k == 1 && ilan.GuncelFiyat == null ? "Başlangıç" : "+" + Para(k * artis))</strong>
+                                        <span>@k× en az artış</span>
+                                    </button>
+                                }
+                            </div>
+                            <label class="teklif-etiket" for="tutar-yazi">Teklifin (₺)</label>
+                            <input id="tutar-yazi" class="teklif-girdi" inputmode="numeric" autocomplete="off" value="@Para(enAz)" aria-describedby="en-az-not" />
+                            <input type="hidden" id="tutar" name="tutar" value="@enAz.ToString("0")" />
+                            <button type="submit" class="teklif-gonder">Teklif ver · <span id="gonder-tutar">@Para(enAz)</span> ₺</button>
+                            <span class="teklif-not" id="en-az-not">En az @Para(enAz) ₺ · Teklif geri alınamaz.</span>
+                        </form>
+                    }
+                    else
+                    {
+                        <p class="fis-metin">@(!aktif ? "Bu ilan teklife açık değil." : !basladi ? "Müzayede henüz başlamadı." : "Müzayede sona erdi.")</p>
+                    }
+                </div>
             </div>
-            <div class="detay-sure">
-                <span class="ust-etiket">Kalan süre</span>
-                <span class="geri-sayim" id="detay-geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
-            </div>
+
             <p class="teklif-mesaj teklif-mesaj-canli" id="canli-mesaj" role="status" hidden></p>
             @if (teklifMesaj != null)
             {
-                <p class="teklif-mesaj @(teklifBasarili ? "teklif-mesaj-tamam" : "teklif-mesaj-hata")" role="status">@teklifMesaj</p>
-            }
-            @if (teklifAcik)
-            {
-                if (Model.KullaniciId == null)
+                if (teklifBasarili)
                 {
-                    <a class="dugme dugme-sari dugme-tam" asp-page="/Hesap/Giris" asp-route-ReturnUrl="@Url.Page("/Muzayedeler/Detay", new { id = ilan.MuzayedeId })">Teklif vermek için giriş yap</a>
-                }
-                else if (Model.KullaniciId == ilan.SaticiId)
-                {
-                    <p class="alan-not">Bu senin ilanın, kendi ilanına teklif veremezsin.</p>
+                    <div class="teklif-mesaj teklif-mesaj-tamam" role="status">
+                        <span class="teklif-mesaj-ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#111111" stroke-width="2.5" /></svg></span>
+                        <span><strong>Teklifin alındı.</strong> En yüksek teklif şu an sende. Geçilirsen haber veririz.@(teklifMesaj.Contains("uzadı") ? " Son dakikada geldiği için süre 2 dakika uzadı." : "")</span>
+                    </div>
                 }
                 else
                 {
-                    <form method="post" asp-page="/Muzayedeler/TeklifVer" asp-route-id="@ilan.MuzayedeId" class="teklif-form">
-                        <label class="alan-etiket" for="tutar">Teklifin (₺)</label>
-                        <div class="teklif-satir">
-                            <input id="tutar" name="tutar" type="number" class="girdi" min="@enAz.ToString("0")" step="1" value="@enAz.ToString("0")" required />
-                            <button type="submit" class="dugme dugme-sari">Teklif ver</button>
-                        </div>
-                        <span class="alan-not" id="en-az-not">En az @enAz.ToString("N0", tr) ₺</span>
-                    </form>
+                    <div class="teklif-mesaj teklif-mesaj-hata" role="alert">@teklifMesaj</div>
                 }
             }
-            <dl class="bilgi-listesi">
+
+            <dl class="bilgi-listesi detay-bilgi">
+                <div class="ozet-satir"><dt>Başlangıç fiyatı</dt><dd>@Para(ilan.BaslangicFiyati) ₺</dd></div>
                 <div class="ozet-satir"><dt>Başlangıç</dt><dd class="deger-mono">@ilan.BaslangicZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
                 <div class="ozet-satir"><dt>Bitiş</dt><dd class="deger-mono" id="bitis-zamani">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</dd></div>
-                <div class="ozet-satir"><dt>Satıcı</dt><dd>@satici @if (ilan.Satici.GuvenilirSaticiMi) { <span class="guvenilir-evet">Güvenilir</span> }</dd></div>
+                <div class="ozet-satir"><dt>Satıcı</dt><dd>@satici @if (ilan.Satici.GuvenilirSaticiMi) { <span class="guvenilir-rozet">GÜVENİLİR</span> }</dd></div>
                 <div class="ozet-satir"><dt>Şehir</dt><dd>@ilan.Sehir</dd></div>
             </dl>
         </aside>
-    </div>
-
-    <div class="detay-bolumler">
-        <section>
-            <h2 class="bolum-baslik">Teklif geçmişi</h2>
-            @if (Model.Teklifler.Count == 0)
-            {
-                <p class="alan-not" id="teklif-yok">Bu ilana henüz teklif verilmedi. İlk teklif en az @ilan.BaslangicFiyati.ToString("N0", tr) ₺ olabilir.</p>
-            }
-            @* Liste teklif yokken de sayfada durur ki SignalR ile gelen ilk teklif buraya eklenebilsin. *@
-            <ol class="teklif-gecmisi" id="teklif-gecmisi" hidden="@(Model.Teklifler.Count == 0)">
-                @foreach (var teklif in Model.Teklifler)
-                {
-                    <li class="@(teklif == Model.Teklifler[0] ? "teklif-en-yuksek" : "")">
-                        <span class="teklif-veren">@(teklif.KullaniciId == Model.KullaniciId ? "Sen" : AcikArtirmaPazaryeri.Servisler.TeklifServisi.GizliAd(teklif.Kullanici))</span>
-                        <span class="teklif-zaman mono">@teklif.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)</span>
-                        <span class="teklif-tutar">@teklif.Tutar.ToString("N0", tr) ₺</span>
-                    </li>
-                }
-            </ol>
-        </section>
-
-        @if (arac != null)
-        {
-            <section>
-                <h2 class="bolum-baslik">Araç bilgileri</h2>
-                <dl class="bilgi-listesi arac-bilgileri">
-                    <div class="bilgi-satir"><dt>Marka</dt><dd>@arac.AracModeli.Marka.MarkaAdi</dd></div>
-                    <div class="bilgi-satir"><dt>Model</dt><dd>@arac.AracModeli.ModelAdi @arac.Paket</dd></div>
-                    <div class="bilgi-satir"><dt>Yıl</dt><dd>@arac.Yil</dd></div>
-                    <div class="bilgi-satir"><dt>Kilometre</dt><dd>@arac.Km.ToString("N0", tr) km</dd></div>
-                    <div class="bilgi-satir"><dt>Yakıt</dt><dd>@arac.YakitTuru.GorunenAd()</dd></div>
-                    <div class="bilgi-satir"><dt>Vites</dt><dd>@arac.VitesTuru.GorunenAd()</dd></div>
-                    <div class="bilgi-satir"><dt>Kasa tipi</dt><dd>@arac.KasaTipi.GorunenAd()</dd></div>
-                    <div class="bilgi-satir"><dt>Renk</dt><dd>@arac.Renk</dd></div>
-                    <div class="bilgi-satir"><dt>Şasi no</dt><dd class="deger-mono">@arac.SasiNo</dd></div>
-                </dl>
-            </section>
-
-            @if (arac.EkspertizKalemleri.Count > 0)
-            {
-            <section>
-                <h2 class="bolum-baslik">Ekspertiz</h2>
-                <ul class="ekspertiz-lejant" aria-label="Renklerin anlamı">
-                    @foreach (var durum in Enum.GetValues<ParcaDurumu>())
-                    {
-                        <li><span class="ekspertiz-renk ekspertiz-@durum.ToString().ToLowerInvariant()" aria-hidden="true"></span>@durum.GorunenAd()</li>
-                    }
-                </ul>
-                <ul class="ekspertiz-listesi">
-                    @foreach (var kalem in arac.EkspertizKalemleri.OrderBy(k => k.EkspertizKalemiId))
-                    {
-                        <li class="ekspertiz-kalem ekspertiz-@kalem.Durum.ToString().ToLowerInvariant()">
-                            <span class="ekspertiz-parca">@kalem.Parca</span>
-                            <span class="ekspertiz-durum">@kalem.Durum.GorunenAd()</span>
-                        </li>
-                    }
-                </ul>
-            </section>
-            }
-        }
-
-        <section>
-            <h2 class="bolum-baslik">Açıklama</h2>
-            <p class="detay-aciklama">@ilan.Aciklama</p>
-        </section>
     </div>
 </div>
 
 @section Scripts {
     <script>
-        // Galeri: küçük fotoğrafa tıklayınca büyük fotoğraf değişir.
-        var buyuk = document.getElementById("galeri-buyuk");
-        document.querySelectorAll(".galeri-kucuk").forEach(function (dugme) {
-            dugme.addEventListener("click", function () {
-                buyuk.src = dugme.dataset.resim;
-                document.querySelectorAll(".galeri-kucuk").forEach(function (d) {
+        // Galeri: küçük fotoğrafa tıklayınca büyük fotoğraf ve "1 / 8" sayacı değişir.
+        (function () {
+            var buyuk = document.getElementById("galeri-buyuk");
+            var sayac = document.getElementById("galeri-sayac");
+            document.querySelectorAll(".galeri-kucuk").forEach(function (dugme) {
+                dugme.addEventListener("click", function () {
+                    buyuk.src = dugme.dataset.resim;
+                    if (sayac) sayac.textContent = dugme.dataset.sira + " / " + sayac.textContent.split("/")[1].trim();
+                    document.querySelectorAll(".galeri-kucuk").forEach(function (d) {
+                        d.classList.toggle("secili", d === dugme);
+                        d.setAttribute("aria-pressed", d === dugme ? "true" : "false");
+                    });
+                });
+            });
+        })();
+
+        // Teklif formu: hızlı artış düğmeleri, binlik ayıraçlı girdi, çift tıklama engeli.
+        // Görünen girdi "1.260.000" gösterir, sunucuya giden gizli "tutar" alanı yalnızca rakamdır.
+        (function () {
+            var form = document.getElementById("teklif-form");
+            if (!form) return;
+            var yazi = document.getElementById("tutar-yazi");
+            var gizli = document.getElementById("tutar");
+            var gonderTutar = document.getElementById("gonder-tutar");
+            var dugmeler = form.querySelectorAll(".hizli-dugme");
+            var tl = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+
+            function tutarYaz(sayi, dugme) {
+                gizli.value = sayi > 0 ? String(sayi) : "";
+                yazi.value = sayi > 0 ? tl.format(sayi) : "";
+                gonderTutar.textContent = sayi > 0 ? tl.format(sayi) : "—";
+                dugmeler.forEach(function (d) {
                     d.classList.toggle("secili", d === dugme);
                     d.setAttribute("aria-pressed", d === dugme ? "true" : "false");
                 });
+            }
+            function hizliTutar(k) {
+                return Number(form.dataset.enAz) + (k - 1) * Number(form.dataset.artis);
+            }
+
+            dugmeler.forEach(function (d) {
+                d.addEventListener("click", function () { tutarYaz(hizliTutar(Number(d.dataset.k)), d); });
             });
-        });
+            yazi.addEventListener("input", function () {
+                var sayi = Number(yazi.value.replace(/\D/g, "")) || 0;
+                var eslesen = null;
+                dugmeler.forEach(function (d) { if (hizliTutar(Number(d.dataset.k)) === sayi) eslesen = d; });
+                tutarYaz(sayi, eslesen);
+            });
+            form.addEventListener("submit", function () {
+                form.querySelector(".teklif-gonder").disabled = true;
+            });
+
+            // SignalR ile yeni teklif gelince (canli.js) en az tutar güncellenir.
+            window.teklifFormuEnAz = function (enAz) {
+                form.dataset.enAz = enAz;
+                dugmeler.forEach(function (d) {
+                    d.querySelector("strong").textContent = "+" + tl.format(Number(d.dataset.k) * Number(form.dataset.artis));
+                });
+                if ((Number(gizli.value) || 0) < enAz) tutarYaz(enAz, dugmeler[0]);
+            };
+        })();
+
+        // Ekspertiz: şemadaki parça ile listedeki satır birlikte vurgulanır.
+        (function () {
+            var ogeler = document.querySelectorAll(".ekspertiz-sema [data-parca], .ekspertiz-listesi [data-parca]");
+            function vurgula(parca, acik) {
+                ogeler.forEach(function (o) {
+                    if (o.getAttribute("data-parca") === parca) o.classList.toggle("vurgulu", acik);
+                });
+            }
+            ogeler.forEach(function (o) {
+                var parca = o.getAttribute("data-parca");
+                o.addEventListener("mouseenter", function () { vurgula(parca, true); });
+                o.addEventListener("mouseleave", function () { vurgula(parca, false); });
+                o.addEventListener("focus", function () { vurgula(parca, true); });
+                o.addEventListener("blur", function () { vurgula(parca, false); });
+            });
+        })();
     </script>
 }

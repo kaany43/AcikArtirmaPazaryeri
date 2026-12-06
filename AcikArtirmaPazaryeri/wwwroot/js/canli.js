@@ -41,24 +41,22 @@
     baglanti.on('YeniTeklif', function (t) {
         if (t.muzayedeId !== muzayedeId) return;
 
-        yaz('fiyat-etiket', 'Güncel teklif');
+        yaz('fiyat-etiket', 'GÜNCEL TEKLİF');
         yaz('guncel-fiyat', para(t.tutar));
         yaz('teklif-sayisi', t.teklifSayisi + ' teklif');
-        yaz('en-az-not', 'En az ' + para(t.enAzTeklif));
+        yaz('en-az-not', 'En az ' + para(t.enAzTeklif) + ' · Teklif geri alınamaz.');
         yaz('bitis-zamani', tarih(t.bitisZamani));
+        yaz('fis-bitis', tarih(t.bitisZamani));
 
         var fiyat = document.getElementById('guncel-fiyat');
         if (fiyat) {
-            fiyat.classList.remove('canli-parla');
+            fiyat.classList.remove('fiyat-parla');
             void fiyat.offsetWidth; // animasyonu baştan başlatmak için
-            fiyat.classList.add('canli-parla');
+            fiyat.classList.add('fiyat-parla');
         }
 
-        var girdi = document.getElementById('tutar');
-        if (girdi) {
-            girdi.min = t.enAzTeklif;
-            if (Number(girdi.value) < t.enAzTeklif) girdi.value = t.enAzTeklif;
-        }
+        // Teklif formundaki en az tutar ve hızlı artış düğmeleri (Detay.cshtml)
+        if (window.teklifFormuEnAz) window.teklifFormuEnAz(t.enAzTeklif);
 
         var sayac = document.getElementById('detay-geri-sayim');
         if (sayac) {
@@ -68,17 +66,27 @@
 
         var liste = document.getElementById('teklif-gecmisi');
         if (liste) {
-            liste.querySelectorAll('.teklif-en-yuksek').forEach(function (li) { li.classList.remove('teklif-en-yuksek'); });
+            liste.querySelectorAll('.teklif-en-yuksek').forEach(function (li) { li.classList.remove('teklif-en-yuksek', 'teklif-yeni'); });
+            liste.querySelectorAll('.teklif-rozet').forEach(function (r) { r.remove(); });
             var li = document.createElement('li');
-            li.className = 'teklif-en-yuksek canli-parla';
-            [['teklif-veren', t.teklifVeren], ['teklif-zaman mono', tarih(t.zaman, true)], ['teklif-tutar', para(t.tutar)]]
-                .forEach(function (h) {
-                    var span = document.createElement('span');
-                    span.className = h[0];
-                    span.textContent = h[1];
-                    li.appendChild(span);
-                });
+            li.className = 'teklif-en-yuksek teklif-yeni';
+            function hucre(sinif, metin) {
+                var span = document.createElement('span');
+                span.className = sinif;
+                span.textContent = metin;
+                li.appendChild(span);
+                return span;
+            }
+            hucre('teklif-no', '1');
+            var veren = hucre('teklif-veren', t.teklifVeren);
+            var rozet = document.createElement('span');
+            rozet.className = 'teklif-rozet';
+            rozet.textContent = 'EN YÜKSEK';
+            veren.appendChild(rozet);
+            hucre('teklif-tutar', para(t.tutar));
+            hucre('teklif-zaman', 'az önce').title = tarih(t.zaman, true);
             liste.prepend(li);
+            liste.querySelectorAll('.teklif-no').forEach(function (no, i) { no.textContent = i + 1; });
             liste.hidden = false;
             var bos = document.getElementById('teklif-yok');
             if (bos) bos.remove();
