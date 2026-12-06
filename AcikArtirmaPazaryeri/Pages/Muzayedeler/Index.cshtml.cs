@@ -38,7 +38,7 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
 
         [BindProperty(SupportsGet = true)] public int Sayfa { get; set; } = 1;
 
-        public List<Muzayede> Ilanlar { get; set; } = new();
+        public List<IlanKarti> Ilanlar { get; set; } = new();
         public int ToplamIlan { get; set; }
         public int ToplamSayfa { get; set; }
         public Kategori? SeciliKategori { get; set; }
@@ -126,7 +126,7 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
             ToplamSayfa = Math.Max(1, (int)Math.Ceiling(ToplamIlan / (double)SayfaBoyutu));
             Sayfa = Math.Clamp(Sayfa, 1, ToplamSayfa);
 
-            Ilanlar = await sorgu
+            var ilanlar = await sorgu
                 .Include(m => m.Kategori)
                     .ThenInclude(k => k.UstKategori)
                 .Include(m => m.MuzayedeResimleri)
@@ -137,6 +137,12 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
                 .Skip((Sayfa - 1) * SayfaBoyutu)
                 .Take(SayfaBoyutu)
                 .ToListAsync();
+            var idler = ilanlar.Select(m => m.MuzayedeId).ToList();
+            var teklifSayilari = await _context.Teklifler
+                .Where(t => idler.Contains(t.MuzayedeId))
+                .GroupBy(t => t.MuzayedeId)
+                .ToDictionaryAsync(g => g.Key, g => g.Count());
+            Ilanlar = ilanlar.Select(m => new IlanKarti(m, teklifSayilari.GetValueOrDefault(m.MuzayedeId))).ToList();
 
             await ListeleriDoldurAsync();
         }

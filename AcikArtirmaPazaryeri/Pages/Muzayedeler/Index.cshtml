@@ -123,34 +123,9 @@
             else
             {
                 <div class="ilan-kartlari">
-                    @foreach (var ilan in Model.Ilanlar)
+                    @foreach (var kart in Model.Ilanlar)
                     {
-                        var kapak = ilan.MuzayedeResimleri.OrderByDescending(r => r.KapakMi).ThenBy(r => r.Sira).FirstOrDefault();
-                        var kategori = ilan.Kategori.UstKategori is null
-                            ? ilan.Kategori.KategoriAdi
-                            : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
-                        var arac = ilan.AracDetaylari;
-                        <a class="ilan-kart" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
-                            <span class="ilan-kart-resim">
-                                @if (kapak != null)
-                                {
-                                    <img src="@kapak.DosyaYolu" alt="" loading="lazy" />
-                                }
-                            </span>
-                            <span class="ilan-kart-bilgi">
-                                <span class="ilan-kart-kategori mono">@kategori</span>
-                                <span class="ilan-kart-baslik">@ilan.Baslik</span>
-                                @if (arac != null)
-                                {
-                                    <span class="ilan-kart-arac">@arac.Yil · @arac.Km.ToString("N0", tr) km · @arac.YakitTuru.GorunenAd() · @arac.VitesTuru.GorunenAd()</span>
-                                }
-                                <span class="ilan-kart-alt">
-                                    <span class="ilan-kart-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
-                                    <span class="ilan-kart-sehir mono">@ilan.Sehir</span>
-                                </span>
-                                <span class="ilan-kart-sure mono" data-geri-sayim="@ilan.BitisZamani.ToString("o")">Bitiş @ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</span>
-                            </span>
-                        </a>
+                        <partial name="_IlanKart" model="kart" />
                     }
                 </div>
 

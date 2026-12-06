@@ -46,39 +46,76 @@ document.querySelectorAll('.karsilama-kapat').forEach(function (dugme) {
     });
 });
 
-// Sunucu saati ile tarayıcı saati arasındaki fark (ms). Önce sayfanın geldiği andaki saatten
-// kabaca hesaplanır, SignalR bağlanınca canli.js daha hassas ölçüp günceller.
+// Sunucu saati ile tarayıcı saati arasındaki fark (ms). data-sunucu, sayfanın üretildiği andaki
+// sunucu saatidir (body'de ve sayaçlarda). SignalR bağlanınca canli.js farkı daha hassas ölçer.
 var sunucuSaatFarki = 0;
-if (document.body.hasAttribute('data-sunucu-saati')) {
-    sunucuSaatFarki = new Date(document.body.getAttribute('data-sunucu-saati')).getTime() - Date.now();
-}
+(function () {
+    var kaynak = document.querySelector('[data-sunucu]');
+    if (kaynak) sunucuSaatFarki = new Date(kaynak.getAttribute('data-sunucu')).getTime() - Date.now();
+})();
 
-// İlan kartı ve detay sayfasındaki geri sayım (data-geri-sayim: bitiş zamanı, UTC)
-var geriSayimlar = document.querySelectorAll('[data-geri-sayim]');
+// Ortak geri sayım: liste kartı, katalog satırı, detay paneli ve ana sayfa tahtası.
+// <span class="geri-sayim" data-bitis="..." [data-baslangic="..."]>
+// İçinde [data-sayac-kutu] varsa (detay paneli) 3 kutuya yazılır.
+// data-durum-hedef="id" verilmişse o öğeye durum metni yazılır (data-durum-metinleri: açık|son 2 saat|başlamadı|bitti).
+var SON_SAATLER = 2 * 3600;
+function iki(n) { return String(n).padStart(2, '0'); }
+function sureYazisi(kalan) {
+    if (kalan >= 86400) {
+        return Math.floor(kalan / 86400) + ' gün ' + Math.floor(kalan % 86400 / 3600) + ' sa';
+    }
+    return iki(Math.floor(kalan / 3600)) + ':' + iki(Math.floor(kalan % 3600 / 60)) + ':' + iki(kalan % 60);
+}
+function kutulariYaz(alan, kalan) {
+    var kutular = alan.querySelectorAll('[data-sayac-kutu]');
+    if (kutular.length !== 3) return false;
+    var parcalar = kalan >= 86400
+        ? [[Math.floor(kalan / 86400), 'GÜN'], [Math.floor(kalan % 86400 / 3600), 'SAAT'], [Math.floor(kalan % 3600 / 60), 'DAKİKA']]
+        : [[Math.floor(kalan / 3600), 'SAAT'], [Math.floor(kalan % 3600 / 60), 'DAKİKA'], [kalan % 60, 'SANİYE']];
+    kutular.forEach(function (kutu, i) {
+        kutu.querySelector('.sayac-sayi').textContent = iki(Math.max(0, parcalar[i][0]));
+        kutu.querySelector('.sayac-etiket').textContent = parcalar[i][1];
+    });
+    return true;
+}
 function geriSayimGuncelle() {
     var simdi = Date.now() + sunucuSaatFarki;
-    geriSayimlar.forEach(function (alan) {
-        var bitis = new Date(alan.getAttribute('data-geri-sayim')).getTime();
+    document.querySelectorAll('[data-bitis]').forEach(function (alan) {
+        var bitis = new Date(alan.getAttribute('data-bitis')).getTime();
         var baslangic = alan.hasAttribute('data-baslangic') ? new Date(alan.getAttribute('data-baslangic')).getTime() : 0;
-        var hedef = simdi < baslangic ? baslangic : bitis;
-        var kalan = Math.floor((hedef - simdi) / 1000);
-        if (kalan <= 0) {
-            alan.textContent = 'Süre doldu';
-            alan.classList.add('bitti');
-            return;
+        var durum; // 0 açık, 1 son 2 saat, 2 başlamadı, 3 bitti
+        var kalan;
+        if (simdi < baslangic) {
+            durum = 2;
+            kalan = Math.floor((baslangic - simdi) / 1000);
+        } else {
+            kalan = Math.floor((bitis - simdi) / 1000);
+            durum = kalan <= 0 ? 3 : (kalan < SON_SAATLER ? 1 : 0);
         }
-        alan.classList.remove('bitti'); // son dakika uzatmasıyla süre geri gelebilir
-        var gun = Math.floor(kalan / 86400);
-        var saat = Math.floor(kalan % 86400 / 3600);
-        var dakika = Math.floor(kalan % 3600 / 60);
-        var saniye = kalan % 60;
-        var yazi = (gun > 0 ? gun + 'g ' : '') + String(saat).padStart(2, '0') + ':' +
-            String(dakika).padStart(2, '0') + ':' + String(saniye).padStart(2, '0');
-        alan.textContent = (simdi < baslangic ? 'Başlamasına ' : '') + yazi;
-        alan.classList.toggle('son-dakikalar', simdi >= baslangic && kalan <= 120);
+
+        if (!kutulariYaz(alan, Math.max(0, kalan))) {
+            alan.textContent = durum === 3 ? 'Sona erdi' : (durum === 2 ? 'Başlamasına ' : '') + sureYazisi(kalan);
+        }
+        alan.classList.toggle('bitti', durum === 3);
+        alan.classList.toggle('son-saatler', durum === 1);
+        var kart = alan.closest('[data-sayac-kart]');
+        if (kart) kart.classList.toggle('son-saatler', durum === 1);
+
+        var hedef = alan.hasAttribute('data-durum-hedef') && document.getElementById(alan.getAttribute('data-durum-hedef'));
+        if (hedef) {
+            var metinler = (alan.getAttribute('data-durum-metinleri') || 'AÇIK|SON 2 SAAT|BAŞLAMADI|SONA ERDİ').split('|');
+            hedef.textContent = metinler[durum];
+            hedef.classList.toggle('son-saatler', durum === 1);
+        }
+    });
+
+    // Sunucu saatini gösteren alanlar (ana sayfa tahtası)
+    document.querySelectorAll('[data-sunucu-saat]').forEach(function (alan) {
+        var t = new Date(simdi);
+        alan.textContent = iki(t.getHours()) + ':' + iki(t.getMinutes()) + ':' + iki(t.getSeconds());
     });
 }
-if (geriSayimlar.length > 0) {
+if (document.querySelector('[data-bitis], [data-sunucu-saat]')) {
     geriSayimGuncelle();
     setInterval(geriSayimGuncelle, 1000);
 }

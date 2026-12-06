@@ -1,0 +1,36 @@
+﻿@model AcikArtirmaPazaryeri.Models.IlanKarti
+@using System.Globalization
+@{
+    // Liste sayfası (kart görünümü) ve ana sayfadaki "Öne çıkan" ortak kartı
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    var ilan = Model.Ilan;
+    var kapak = Model.Kapak;
+}
+<a class="ilan-kart" data-sayac-kart asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
+    <span class="ilan-kart-resim">
+        @if (kapak != null)
+        {
+            <img src="@kapak.DosyaYolu" alt="" loading="lazy" />
+        }
+        else
+        {
+            <svg class="ilan-kart-siluet" aria-hidden="true" viewBox="0 0 200 80"><path d="M10 58L14 44Q18 38 30 36L62 32L86 16Q92 12 104 12H140Q150 12 158 20L172 34Q190 36 192 46V58Z" /><circle cx="48" cy="58" r="13" /><circle cx="156" cy="58" r="13" /></svg>
+        }
+        <span class="ilan-kart-lot">LOT @Model.Lot</span>
+    </span>
+    <span class="ilan-kart-bilgi">
+        <span class="ilan-kart-baslik">@ilan.Baslik</span>
+        <span class="ilan-kart-arac">@Model.AltSatir</span>
+        <span class="ilan-kart-sehir">@ilan.Sehir</span>
+        <span class="ilan-kart-alt">
+            <span class="ilan-kart-fiyat-blok">
+                <span class="ilan-kart-etiket">@(ilan.GuncelFiyat == null ? "BAŞLANGIÇ" : "GÜNCEL") · @Model.TeklifSayisi TEKLİF</span>
+                <span class="ilan-kart-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
+            </span>
+            <span class="ilan-kart-sure-blok">
+                <span class="ilan-kart-etiket">KALAN</span>
+                <span class="geri-sayim ilan-kart-sure" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM HH:mm", tr)</span>
+            </span>
+        </span>
+    </span>
+</a>

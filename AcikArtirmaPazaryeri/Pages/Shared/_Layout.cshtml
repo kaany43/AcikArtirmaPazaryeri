@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="~/AcikArtirmaPazaryeri.styles.css" asp-append-version="true" />
 </head>
 @* data-sunucu-saati: geri sayım tarayıcı saatine değil sunucu saatine göre işlesin diye (site.js) *@
-<body data-sunucu-saati="@DateTime.UtcNow.ToString("o")" data-girisli="@(User.Identity?.IsAuthenticated == true ? "1" : "0")">
+<body data-sunucu="@DateTime.UtcNow.ToString("o")" data-girisli="@(User.Identity?.IsAuthenticated == true ? "1" : "0")">
     @{
         var aktifSayfa = ViewContext.RouteData.Values["page"]?.ToString();
     }

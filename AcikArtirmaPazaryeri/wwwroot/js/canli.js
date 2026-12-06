@@ -62,7 +62,7 @@
 
         var sayac = document.getElementById('detay-geri-sayim');
         if (sayac) {
-            sayac.setAttribute('data-geri-sayim', t.bitisZamani);
+            sayac.setAttribute('data-bitis', t.bitisZamani);
             geriSayimGuncelle();
         }
 
