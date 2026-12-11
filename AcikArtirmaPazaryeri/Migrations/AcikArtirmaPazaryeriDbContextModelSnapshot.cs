@@ -296,6 +296,9 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.Property<int>("KategoriId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("KazananId")
+                        .HasColumnType("text");
+
                     b.Property<decimal>("MinimumArtis")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
@@ -329,6 +332,8 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.HasKey("MuzayedeId");
 
                     b.HasIndex("KategoriId");
+
+                    b.HasIndex("KazananId");
 
                     b.HasIndex("SaticiId");
 
@@ -622,6 +627,11 @@ namespace AcikArtirmaPazaryeri.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("AcikArtirmaPazaryeri.Models.Kullanici", "Kazanan")
+                        .WithMany()
+                        .HasForeignKey("KazananId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("AcikArtirmaPazaryeri.Models.Kullanici", "Satici")
                         .WithMany()
                         .HasForeignKey("SaticiId")
@@ -629,6 +639,8 @@ namespace AcikArtirmaPazaryeri.Migrations
                         .IsRequired();
 
                     b.Navigation("Kategori");
+
+                    b.Navigation("Kazanan");
 
                     b.Navigation("Satici");
                 });

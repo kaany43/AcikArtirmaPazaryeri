@@ -30,6 +30,11 @@ namespace AcikArtirmaPazaryeri.Data
                 .WithMany().HasForeignKey(m => m.SaticiId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            builder.Entity<Muzayede>()
+                .HasOne(m => m.Kazanan)
+                .WithMany().HasForeignKey(m => m.KazananId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             builder.Entity<AracDetaylari>()
                 .HasOne(a => a.AracModeli)
                 .WithMany().HasForeignKey(a => a.AracModeliId)
