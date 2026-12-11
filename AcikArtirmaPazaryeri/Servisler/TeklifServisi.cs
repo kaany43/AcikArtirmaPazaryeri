@@ -153,7 +153,9 @@ namespace AcikArtirmaPazaryeri.Servisler
                 teklifVeren = teklifVeren == null ? "***" : GizliAd(teklifVeren),
                 zaman = teklif.Zaman,
                 bitisZamani = muzayede.BitisZamani,
-                uzatildi
+                uzatildi,
+                // Rezerv tutarı gönderilmez; sadece karşılanıp karşılanmadığı (rezerv yoksa null).
+                rezervKarsilandi = muzayede.RezervFiyati == null ? (bool?)null : MuzayedeKapatmaServisi.RezervKarsilandi(muzayede)
             });
 
             if (oncekiEnYuksek != null && oncekiEnYuksek != teklif.KullaniciId)

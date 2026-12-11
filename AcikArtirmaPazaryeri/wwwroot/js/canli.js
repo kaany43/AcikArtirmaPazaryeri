@@ -2,6 +2,8 @@
 // - Detay sayfası açıkken o müzayedenin grubuna katılır, yeni teklifi sayfa yenilenmeden gösterir.
 // - Giriş yapmış kullanıcıya, teklifi geçildiğinde hangi sayfada olursa olsun bildirim çıkar.
 // - Geri sayım için sunucu saatiyle tarayıcı saati arasındaki fark ölçülür (site.js: sunucuSaatFarki).
+// 7. hafta: rezerv göstergesi canlı güncellenir; müzayede kapanınca (MuzayedeKapatmaServisi) sayfa sonucu gösterir,
+// kazanana da hangi sayfada olursa olsun bildirim çıkar.
 (function () {
     if (typeof signalR === 'undefined') return;
 
@@ -58,6 +60,19 @@
         // Teklif formundaki en az tutar ve hızlı artış düğmeleri (Detay.cshtml)
         if (window.teklifFormuEnAz) window.teklifFormuEnAz(t.enAzTeklif);
 
+        // Rezerv göstergesi (rezervsiz ilanda null gelir, gösterge değişmez)
+        var rezerv = document.getElementById('rezerv-durum');
+        if (rezerv && t.rezervKarsilandi !== null && t.rezervKarsilandi !== undefined) {
+            var yeniDurum = t.rezervKarsilandi ? 'karsilandi' : 'karsilanmadi';
+            if (rezerv.getAttribute('data-durum') !== yeniDurum) {
+                rezerv.setAttribute('data-durum', yeniDurum);
+                rezerv.textContent = t.rezervKarsilandi ? 'REZERV KARŞILANDI' : 'REZERV KARŞILANMADI';
+                rezerv.classList.remove('degisti');
+                void rezerv.offsetWidth;
+                rezerv.classList.add('degisti');
+            }
+        }
+
         var sayac = document.getElementById('detay-geri-sayim');
         if (sayac) {
             sayac.setAttribute('data-bitis', t.bitisZamani);
@@ -97,22 +112,17 @@
             : 'Yeni teklif: ' + para(t.tutar));
     });
 
-    // Sadece teklifi geçilen kullanıcıya gelir
-    baglanti.on('TeklifinizGecildi', function (b) {
-        var metin = '"' + b.baslik + '" için teklifiniz geçildi. Yeni teklif: ' + para(b.yeniTutar);
-        if (b.muzayedeId === muzayedeId) {
-            canliMesaj(metin);
-        }
-
+    // Sağ altta birkaç saniye kalan bildirim; başka bir ilan içinse "İlana git" bağlantısı eklenir.
+    function bildirimGoster(metin, ilanId) {
         var kutu = document.createElement('div');
         kutu.className = 'canli-bildirim';
         kutu.setAttribute('role', 'alert');
         var yazi = document.createElement('span');
         yazi.textContent = metin;
         kutu.appendChild(yazi);
-        if (b.muzayedeId !== muzayedeId) {
+        if (ilanId !== muzayedeId) {
             var link = document.createElement('a');
-            link.href = '/Muzayedeler/Detay/' + b.muzayedeId;
+            link.href = '/Muzayedeler/Detay/' + ilanId;
             link.textContent = 'İlana git';
             kutu.appendChild(link);
         }
@@ -124,6 +134,26 @@
         kutu.appendChild(kapat);
         document.body.appendChild(kutu);
         setTimeout(function () { kutu.remove(); }, 10000);
+    }
+
+    // Sadece teklifi geçilen kullanıcıya gelir
+    baglanti.on('TeklifinizGecildi', function (b) {
+        var metin = '"' + b.baslik + '" için teklifiniz geçildi. Yeni teklif: ' + para(b.yeniTutar);
+        if (b.muzayedeId === muzayedeId) {
+            canliMesaj(metin);
+        }
+        bildirimGoster(metin, b.muzayedeId);
+    });
+
+    // Süre dolup müzayede kapanınca izleyen herkese gelir: sonuç (Satıldı / Satılmadı) sayfada gösterilsin.
+    baglanti.on('MuzayedeKapandi', function (k) {
+        if (k.muzayedeId !== muzayedeId) return;
+        window.location.reload();
+    });
+
+    // Sadece kazanan kullanıcıya gelir
+    baglanti.on('MuzayedeyiKazandiniz', function (k) {
+        bildirimGoster('Tebrikler! "' + k.baslik + '" müzayedesini ' + para(k.tutar) + ' ile kazandınız.', k.muzayedeId);
     });
 
     // Sunucu saatini sorar, gidiş-dönüş süresinin yarısını ağ gecikmesi sayarak farkı hesaplar.
