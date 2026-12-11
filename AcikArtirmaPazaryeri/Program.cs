@@ -2,6 +2,8 @@
 using AcikArtirmaPazaryeri.Hubs;
 using AcikArtirmaPazaryeri.Models;
 using AcikArtirmaPazaryeri.Servisler;
+using System.Reflection;
+using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
@@ -13,6 +15,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+// Web API (Api/MuzayedelerController). Enum'lar JSON'da sayı yerine adıyla yazılır/okunur ("Aktif", "IkinciEl").
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+// Swagger: API'nin belgesi /swagger/v1/swagger.json, deneme arayüzü /swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(o =>
+{
+    o.SwaggerDoc("v1", new() { Title = "Açık Artırma Pazaryeri API", Version = "v1" });
+    o.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml"));
+});
 // Header'daki açık müzayede sayacı için (AcikMuzayedeSayaci)
 builder.Services.AddMemoryCache();
 
@@ -39,10 +51,33 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/ErisimEngellendi";
+    // API isteklerinde giriş sayfasına yönlendirmek yerine 401 / 403 döndürülür.
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        }
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        }
+        context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
 });
 
 builder.Services.AddHttpClient<VinServisi>();
 builder.Services.AddScoped<TeklifServisi>();
+// Süresi dolan müzayedeleri arka planda kapatır (Satildi / Satilmadi, kazanan).
+builder.Services.AddHostedService<MuzayedeKapatmaServisi>();
 
 // SignalR: teklifler sayfa yenilenmeden detay sayfasını izleyen herkese iletilir.
 builder.Services.AddSignalR();
@@ -186,7 +221,12 @@ foreach (var k in context.Kategoriler.ToList())
 
 
 // Configure the HTTP request pipeline.
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+else
 {
     app.UseExceptionHandler("/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
@@ -196,7 +236,9 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 // Olmayan bir adrese gidilince tasarımdaki 404 sayfası gösterilir.
-app.UseStatusCodePagesWithReExecute("/Bulunamadi");
+// API istekleri hariç: onlar HTML sayfa değil, JSON hata (ProblemDetails) ya da boş 401/403 alır.
+app.UseWhen(context => !context.Request.Path.StartsWithSegments("/api"),
+    sayfalar => sayfalar.UseStatusCodePagesWithReExecute("/Bulunamadi"));
 
 app.UseRouting();
 
@@ -208,5 +250,6 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 app.MapHub<MuzayedeHub>("/hubs/muzayede");
+app.MapControllers();
 
 app.Run();
