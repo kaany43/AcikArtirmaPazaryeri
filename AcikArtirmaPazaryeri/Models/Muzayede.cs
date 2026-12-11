@@ -39,6 +39,10 @@ namespace AcikArtirmaPazaryeri.Models
 
         public DateTime OlusturmaZamani { get; set; } = DateTime.UtcNow;
 
+        // Müzayede kapanınca (Satildi) en yüksek teklifi veren kullanıcı; satılmadıysa null.
+        public string? KazananId { get; set; }
+        public Kullanici? Kazanan { get; set; }
+
         public UrunDurumu UrunDurumu { get; set; }
 
         [Required, StringLength(100)]

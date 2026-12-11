@@ -12,7 +12,7 @@ namespace AcikArtirmaPazaryeri.Data
     // Uygulama her açıldığında:
     //  1) Örnek satıcı hesapları yoksa oluşturulur (şifresiz olduğu için bu hesaplarla giriş yapılamaz).
     //  2) JSON'daki ilan listesi veritabanındakinden farklıysa örnek ilanlar silinip baştan eklenir.
-    //  3) Süresi dolmuş örnek ilanların süresi yeniden başlatılır, böylece site hep canlı görünür.
+    //  3) Süresi dolmuş ya da kapanmış örnek ilanlar yeniden başlatılır, böylece site hep canlı görünür.
     public static class OrnekIlanSeed
     {
         private static readonly JsonSerializerOptions JsonAyarlari = new()
@@ -138,13 +138,16 @@ namespace AcikArtirmaPazaryeri.Data
                 return;
             }
 
-            // 3) Süresi dolanları yeniden başlat
+            // 3) Süresi dolanları ve arka plan servisinin kapattıklarını (Satildi / Satilmadi) yeniden başlat
             var tanimlar = hazirIlanlar.ToDictionary(i => i.Baslik);
-            foreach (var m in mevcutlar.Where(m => m.BitisZamani <= simdi))
+            foreach (var m in mevcutlar.Where(m => m.BitisZamani <= simdi
+                || m.Durum == MuzayedeDurumu.Satildi || m.Durum == MuzayedeDurumu.Satilmadi))
             {
                 var t = tanimlar[m.Baslik];
                 m.BaslangicZamani = simdi.AddHours(-t.BaslayaliSaat);
                 m.BitisZamani = simdi.AddHours(t.KalanSaat);
+                m.Durum = MuzayedeDurumu.Aktif;
+                m.KazananId = null;
             }
             await context.SaveChangesAsync();
         }

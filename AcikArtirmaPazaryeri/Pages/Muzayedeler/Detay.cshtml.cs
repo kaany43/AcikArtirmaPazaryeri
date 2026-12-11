@@ -29,6 +29,7 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
                 .Include(m => m.Kategori)
                     .ThenInclude(k => k.UstKategori)
                 .Include(m => m.Satici)
+                .Include(m => m.Kazanan)
                 .Include(m => m.MuzayedeResimleri)
                 .Include(m => m.AracDetaylari)
                     .ThenInclude(a => a!.AracModeli)
@@ -46,7 +47,8 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
             KullaniciId = _userManager.GetUserId(User);
 
             // Yayında olmayan ilanı sadece sahibi ve yönetici görebilir (onaydan önce kontrol için).
-            if (ilan.Durum != MuzayedeDurumu.Aktif
+            // Kapanmış (Satıldı / Satılmadı) ilanın sonucu herkese açıktır.
+            if (ilan.Durum is not (MuzayedeDurumu.Aktif or MuzayedeDurumu.Satildi or MuzayedeDurumu.Satilmadi)
                 && ilan.SaticiId != KullaniciId
                 && !User.IsInRole("Yonetici"))
             {

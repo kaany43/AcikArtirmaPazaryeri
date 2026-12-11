@@ -14,6 +14,10 @@
     var satici = string.IsNullOrEmpty(ilan.Satici.FirmaAdi) ? $"{ilan.Satici.Ad} {ilan.Satici.Soyad}" : ilan.Satici.FirmaAdi;
     var simdi = DateTime.UtcNow;
     var aktif = ilan.Durum == MuzayedeDurumu.Aktif;
+    var kapandi = ilan.Durum is MuzayedeDurumu.Satildi or MuzayedeDurumu.Satilmadi;
+    // Rezerv göstergesi: rakam hiç yazılmaz, sadece karşılanıp karşılanmadığı görünür.
+    var rezervDurumu = ilan.RezervFiyati == null ? "yok" : MuzayedeKapatmaServisi.RezervKarsilandi(ilan) ? "karsilandi" : "karsilanmadi";
+    var rezervMetni = rezervDurumu switch { "yok" => "REZERVSİZ", "karsilandi" => "REZERV KARŞILANDI", _ => "REZERV KARŞILANMADI" };
     var basladi = simdi >= ilan.BaslangicZamani;
     var bitti = simdi >= ilan.BitisZamani;
     var teklifAcik = aktif && basladi && !bitti;
@@ -60,7 +64,7 @@
             › <a asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.KategoriId">@ilan.Kategori.KategoriAdi</a> · LOT @lot
         </nav>
         <h1 class="detay-baslik">@ilan.Baslik</h1>
-        @if (!aktif)
+        @if (!aktif && !kapandi)
         {
             <div class="bildirim" role="status">
                 <span>Bu ilan yayında değil (@ilan.Durum.GorunenAd()). Sadece sen görebiliyorsun.</span>
@@ -201,9 +205,11 @@
                         <span>LOT @lot</span>
                         <span class="fis-durum" id="fis-durum">@(aktif ? (bitti ? "SONA ERDİ" : !basladi ? "BAŞLAMADI" : "AÇIK") : ilan.Durum.GorunenAd().ToUpper(tr))</span>
                     </div>
-                    <span class="fis-etiket" id="fiyat-etiket">@(ilan.GuncelFiyat == null ? "BAŞLANGIÇ FİYATI" : "GÜNCEL TEKLİF")</span>
+                    <span class="fis-etiket" id="fiyat-etiket">@(ilan.GuncelFiyat == null ? "BAŞLANGIÇ FİYATI" : ilan.Durum == MuzayedeDurumu.Satildi ? "KAZANAN TEKLİF" : kapandi ? "SON TEKLİF" : "GÜNCEL TEKLİF")</span>
                     <strong class="detay-fiyat @(teklifBasarili ? "fiyat-parla" : "")" id="guncel-fiyat">@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
                     <span class="fis-alt-bilgi"><span id="teklif-sayisi">@Model.Teklifler.Count teklif</span> · en az artış @Para(artis) ₺</span>
+                    <span class="fis-rezerv-durum" id="rezerv-durum" data-durum="@rezervDurumu"
+                          title="@(rezervDurumu == "yok" ? "Satıcı rezerv fiyatı koymadı; en yüksek teklif kazanır." : "Rezerv, satıcının kabul edeceği en düşük fiyattır. Tutarı gizlidir.")">@rezervMetni</span>
                     <div class="geri-sayim fis-sayac" id="detay-geri-sayim" role="timer" aria-label="Kalan süre"
                          data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")"
                          data-durum-hedef="@(aktif ? "fis-durum" : null)" data-durum-metinleri="AÇIK|2 SAATTEN AZ|BAŞLAMADI|SONA ERDİ">
@@ -248,9 +254,30 @@
                             <span class="teklif-not" id="en-az-not">En az @Para(enAz) ₺ · Teklif geri alınamaz.</span>
                         </form>
                     }
+                    else if (kapandi)
+                    {
+                        <span class="fis-baslik">MÜZAYEDE KAPANDI</span>
+                        @if (ilan.Durum == MuzayedeDurumu.Satildi)
+                        {
+                            <strong class="fis-sonuc">SATILDI · @Para(ilan.GuncelFiyat ?? 0) ₺</strong>
+                            @if (ilan.KazananId == Model.KullaniciId)
+                            {
+                                <p class="fis-metin">Tebrikler, bu müzayedeyi sen kazandın.</p>
+                            }
+                            else
+                            {
+                                <p class="fis-metin">Kazanan: @(ilan.Kazanan == null ? "***" : TeklifServisi.GizliAd(ilan.Kazanan))</p>
+                            }
+                        }
+                        else
+                        {
+                            <strong class="fis-sonuc">SATILMADI</strong>
+                            <p class="fis-metin">@(Model.Teklifler.Count == 0 ? "Süre içinde hiç teklif gelmedi." : "En yüksek teklif rezerv fiyatına ulaşmadı.")</p>
+                        }
+                    }
                     else
                     {
-                        <p class="fis-metin">@(!aktif ? "Bu ilan teklife açık değil." : !basladi ? "Müzayede henüz başlamadı." : "Müzayede sona erdi.")</p>
+                        <p class="fis-metin">@(!aktif ? "Bu ilan teklife açık değil." : !basladi ? "Müzayede henüz başlamadı." : "Müzayede sona erdi. Sonuç birkaç saniye içinde açıklanacak.")</p>
                     }
                 </div>
             </div>

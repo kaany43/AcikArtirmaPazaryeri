@@ -2366,6 +2366,22 @@ a:hover { color: var(--yazi); }
   white-space: nowrap;
 }
 .fis-alt-bilgi { font-size: 15px; }
+/* 7. hafta: rezerv göstergesi (tutar yazılmaz) */
+.fis-rezerv-durum {
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border: 2px solid var(--siyah);
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 700;
+}
+.fis-rezerv-durum[data-durum="karsilanmadi"] { border-style: dashed; }
+.fis-rezerv-durum[data-durum="karsilanmadi"]::before { content: "○ "; }
+.fis-rezerv-durum[data-durum="karsilandi"] { background: var(--siyah); color: var(--vurgu); }
+.fis-rezerv-durum[data-durum="karsilandi"]::before { content: "● "; }
+.fis-rezerv-durum.degisti { animation: isaret 1.2s ease-out; }
+.fis-sonuc { font-family: var(--baslik-font); font-size: 34px; font-weight: 800; line-height: 1; }
 .fis-sayac { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
 .sayac-kutu {
   display: flex;
