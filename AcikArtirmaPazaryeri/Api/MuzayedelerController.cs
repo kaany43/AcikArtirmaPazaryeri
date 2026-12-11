@@ -43,7 +43,8 @@ namespace AcikArtirmaPazaryeri.Api
             string? arama, int? kategoriId, decimal? minFiyat, decimal? maxFiyat, string? sehir, UrunDurumu? urunDurumu,
             int sayfa = 1, int boyut = 12)
         {
-            sayfa = Math.Max(1, sayfa);
+            // Çok büyük sayfa numarasında (sayfa - 1) * boyut taşıp eksi olmasın diye üst sınır var.
+            sayfa = Math.Clamp(sayfa, 1, 100_000);
             boyut = Math.Clamp(boyut, 1, EnBuyukSayfaBoyutu);
 
             var sorgu = _context.Muzayedeler.Where(m => m.Durum == MuzayedeDurumu.Aktif);
