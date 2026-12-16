@@ -34,5 +34,22 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
             TempData["TeklifBasarili"] = sonuc.Basarili;
             return RedirectToPage("/Muzayedeler/Detay", new { id });
         }
+
+        // 8. hafta: otomatik (proxy) teklif. Aynı rate limiting kuralı burada da geçerli.
+        public async Task<IActionResult> OnPostOtomatikAsync(int id, int ustSinir)
+        {
+            var sonuc = await _teklifServisi.OtomatikTeklifKurAsync(id, _userManager.GetUserId(User), ustSinir);
+            TempData["TeklifMesaj"] = sonuc.Mesaj;
+            TempData["TeklifBasarili"] = sonuc.Basarili;
+            return RedirectToPage("/Muzayedeler/Detay", new { id });
+        }
+
+        public async Task<IActionResult> OnPostOtomatikIptalAsync(int id)
+        {
+            await _teklifServisi.OtomatikTeklifIptalAsync(id, _userManager.GetUserId(User));
+            TempData["TeklifMesaj"] = "Otomatik teklifiniz kapatıldı. Verilmiş teklifler geçerli kalır.";
+            TempData["TeklifBasarili"] = true;
+            return RedirectToPage("/Muzayedeler/Detay", new { id });
+        }
     }
 }
