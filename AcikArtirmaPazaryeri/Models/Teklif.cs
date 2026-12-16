@@ -16,5 +16,8 @@ namespace AcikArtirmaPazaryeri.Models
         public decimal Tutar { get; set; }
 
         public DateTime Zaman { get; set; } = DateTime.UtcNow;
+
+        // Teklifi kullanıcı değil, onun otomatik teklifi (proxy) verdiyse true.
+        public bool OtomatikMi { get; set; }
     }
 }

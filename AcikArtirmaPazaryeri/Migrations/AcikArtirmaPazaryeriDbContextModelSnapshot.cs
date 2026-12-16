@@ -131,6 +131,24 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.ToTable("EkspertizKalemleri");
                 });
 
+            modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Favori", b =>
+                {
+                    b.Property<string>("KullaniciId")
+                        .HasColumnType("text");
+
+                    b.Property<int>("MuzayedeId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("EklenmeZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("KullaniciId", "MuzayedeId");
+
+                    b.HasIndex("MuzayedeId");
+
+                    b.ToTable("Favoriler");
+                });
+
             modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Kategori", b =>
                 {
                     b.Property<int>("KategoriId")
@@ -406,6 +424,38 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.ToTable("OnayKayitlari");
                 });
 
+            modelBuilder.Entity("AcikArtirmaPazaryeri.Models.OtomatikTeklif", b =>
+                {
+                    b.Property<int>("OtomatikTeklifId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("OtomatikTeklifId"));
+
+                    b.Property<string>("KullaniciId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("MuzayedeId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("OlusturmaZamani")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("UstSinir")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("numeric(18,2)");
+
+                    b.HasKey("OtomatikTeklifId");
+
+                    b.HasIndex("KullaniciId");
+
+                    b.HasIndex("MuzayedeId", "KullaniciId")
+                        .IsUnique();
+
+                    b.ToTable("OtomatikTeklifler");
+                });
+
             modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Teklif", b =>
                 {
                     b.Property<int>("TeklifId")
@@ -420,6 +470,9 @@ namespace AcikArtirmaPazaryeri.Migrations
 
                     b.Property<int>("MuzayedeId")
                         .HasColumnType("integer");
+
+                    b.Property<bool>("OtomatikMi")
+                        .HasColumnType("boolean");
 
                     b.Property<decimal>("Tutar")
                         .HasPrecision(18, 2)
@@ -610,6 +663,25 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.Navigation("AracDetaylari");
                 });
 
+            modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Favori", b =>
+                {
+                    b.HasOne("AcikArtirmaPazaryeri.Models.Kullanici", "Kullanici")
+                        .WithMany()
+                        .HasForeignKey("KullaniciId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AcikArtirmaPazaryeri.Models.Muzayede", "Muzayede")
+                        .WithMany()
+                        .HasForeignKey("MuzayedeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Kullanici");
+
+                    b.Navigation("Muzayede");
+                });
+
             modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Kategori", b =>
                 {
                     b.HasOne("AcikArtirmaPazaryeri.Models.Kategori", "UstKategori")
@@ -672,6 +744,25 @@ namespace AcikArtirmaPazaryeri.Migrations
                     b.Navigation("Muzayede");
 
                     b.Navigation("Yonetici");
+                });
+
+            modelBuilder.Entity("AcikArtirmaPazaryeri.Models.OtomatikTeklif", b =>
+                {
+                    b.HasOne("AcikArtirmaPazaryeri.Models.Kullanici", "Kullanici")
+                        .WithMany()
+                        .HasForeignKey("KullaniciId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("AcikArtirmaPazaryeri.Models.Muzayede", "Muzayede")
+                        .WithMany()
+                        .HasForeignKey("MuzayedeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Kullanici");
+
+                    b.Navigation("Muzayede");
                 });
 
             modelBuilder.Entity("AcikArtirmaPazaryeri.Models.Teklif", b =>
