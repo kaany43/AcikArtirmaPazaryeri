@@ -23,6 +23,12 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
         }
 
         public List<Muzayede> Ilanlar { get; set; } = new();
+        // 8. hafta: ilan başına teklif sayısı ve kapanan müzayedeler (sonuçlar)
+        public Dictionary<int, int> TeklifSayilari { get; set; } = new();
+        public List<Muzayede> Sonuclar => Ilanlar
+            .Where(m => m.Durum is MuzayedeDurumu.Satildi or MuzayedeDurumu.Satilmadi)
+            .OrderByDescending(m => m.BitisZamani)
+            .ToList();
         public async Task OnGetAsync()
         {
             var saticiId = _userManager.GetUserId(User);
@@ -31,8 +37,13 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
                 .Include(m => m.Kategori)
                     .ThenInclude(k => k.UstKategori) // tasarımda "Vasıta › Otomobil" gibi gösteriliyor
                 .Include(m => m.OnayKayitlari) // reddedilen ilanın gerekçesi için
+                .Include(m => m.Kazanan) // sonuçlar: satıcı alıcıyı tanımalı
                 .OrderByDescending(m => m.OlusturmaZamani)
                 .ToListAsync();
+            TeklifSayilari = await _context.Teklifler
+                .Where(t => t.Muzayede.SaticiId == saticiId)
+                .GroupBy(t => t.MuzayedeId)
+                .ToDictionaryAsync(g => g.Key, g => g.Count());
         }
 
         // Taslak → OnayBekliyor: ilan yöneticinin onay kuyruğuna düşer.
