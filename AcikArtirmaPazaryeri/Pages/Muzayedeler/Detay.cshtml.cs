@@ -22,6 +22,9 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
         public List<MuzayedeResmi> Resimler { get; set; } = new();
         public List<Teklif> Teklifler { get; set; } = new();
         public string? KullaniciId { get; set; }
+        // Giriş yapan kullanıcının bu ilandaki otomatik teklif üst sınırı (yoksa null)
+        public decimal? OtomatikUstSinir { get; set; }
+        public bool FavorideMi { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
@@ -58,6 +61,15 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
             Ilan = ilan;
             Resimler = ilan.MuzayedeResimleri.OrderBy(r => r.Sira).ToList();
             Teklifler = ilan.Teklifler.OrderByDescending(t => t.Tutar).ToList();
+
+            if (KullaniciId != null)
+            {
+                OtomatikUstSinir = await _context.OtomatikTeklifler
+                    .Where(o => o.MuzayedeId == id && o.KullaniciId == KullaniciId)
+                    .Select(o => (decimal?)o.UstSinir)
+                    .FirstOrDefaultAsync();
+                FavorideMi = await _context.Favoriler.AnyAsync(f => f.MuzayedeId == id && f.KullaniciId == KullaniciId);
+            }
             return Page();
         }
     }
