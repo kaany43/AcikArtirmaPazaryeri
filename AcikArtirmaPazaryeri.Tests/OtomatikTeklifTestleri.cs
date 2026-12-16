@@ -72,14 +72,14 @@ namespace AcikArtirmaPazaryeri.Tests
             var otomatikler = new[] { Otomatik("ayse", 20000), Otomatik("mehmet", 15000) };
             var hamleler = TeklifServisi.ProxyHesapla(OrnekIlan(12000), "ali", otomatikler);
 
-            // Önce Mehmet kendi sınırıyla girer, sonra Ayşe onu 500 ₺ geçer.
-            Assert.Equal(new[] { new OtomatikHamle("mehmet", 15000), new OtomatikHamle("ayse", 15500) }, hamleler);
+            // Ayşe, Mehmet'in sınırını 500 ₺ geçer; Mehmet'in sınırı (15.000) teklif olarak yazılmaz, gizli kalır.
+            Assert.Equal(new OtomatikHamle("ayse", 15500), Assert.Single(hamleler));
         }
 
         [Fact]
         public void IkinciSinirYakinsa_BirinciKendiUstSinirindaKalir()
         {
-            // 19.800 + 500 = 20.300 > 20.000: Ayşe 20.000'de durur, Mehmet'in ayrı teklifi yazılmaz.
+            // 19.800 + 500 = 20.300 > 20.000: Ayşe kendi sınırı olan 20.000'de durur.
             var otomatikler = new[] { Otomatik("ayse", 20000), Otomatik("mehmet", 19800) };
             var hamleler = TeklifServisi.ProxyHesapla(OrnekIlan(12000), "ali", otomatikler);
             Assert.Equal(new OtomatikHamle("ayse", 20000), Assert.Single(hamleler));
@@ -106,7 +106,7 @@ namespace AcikArtirmaPazaryeri.Tests
             // Ayşe 12.500 ile önde (sınırı 20.000). Mehmet 15.000 sınırla katılınca fiyat 15.500 olur, Ayşe önde kalır.
             var otomatikler = new[] { Otomatik("ayse", 20000), Otomatik("mehmet", 15000, dakikaOnce: 1) };
             var hamleler = TeklifServisi.ProxyHesapla(OrnekIlan(12500), "ayse", otomatikler);
-            Assert.Equal(new[] { new OtomatikHamle("mehmet", 15000), new OtomatikHamle("ayse", 15500) }, hamleler);
+            Assert.Equal(new OtomatikHamle("ayse", 15500), Assert.Single(hamleler));
         }
 
         [Fact]

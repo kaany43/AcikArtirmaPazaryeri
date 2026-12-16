@@ -90,7 +90,7 @@ namespace AcikArtirmaPazaryeri.Servisler
         // Proxy teklif algoritması. Fiyat, en yüksek iki üst sınıra göre belirlenir:
         // en yüksek üst sınırı olan kazanır ve rakibini (ikinci üst sınır ya da şu anki teklif) en az artış kadar geçer,
         // ama kendi üst sınırını aşmaz. Eşit üst sınırda önce kuran kazanır.
-        // Rakip otomatik teklif de gösterilir: önce rakip kendi üst sınırıyla teklif verir, sonra kazanan onu geçer.
+        // Kaybeden tarafın üst sınırı teklif olarak yazılmaz; sınırlar kimseye gösterilmez.
         public static List<OtomatikHamle> ProxyHesapla(Muzayede muzayede, string? liderId, IEnumerable<OtomatikTeklif> otomatikler)
         {
             var hamleler = new List<OtomatikHamle>();
@@ -132,10 +132,6 @@ namespace AcikArtirmaPazaryeri.Servisler
                 return hamleler;
             }
 
-            if (ikinci != null && ikinci.UstSinir >= EnAzTeklif(muzayede) && hedef >= ikinci.UstSinir + muzayede.MinimumArtis)
-            {
-                hamleler.Add(new OtomatikHamle(ikinci.KullaniciId, ikinci.UstSinir));
-            }
             hamleler.Add(new OtomatikHamle(birinci.KullaniciId, hedef));
             return hamleler;
         }
