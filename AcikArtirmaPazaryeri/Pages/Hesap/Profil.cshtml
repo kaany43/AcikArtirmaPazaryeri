@@ -1,8 +1,33 @@
 ﻿@page
 @model AcikArtirmaPazaryeri.Pages.Hesap.ProfilModel
+@using System.Globalization
+@using AcikArtirmaPazaryeri.Models
 @{
     ViewData["Title"] = "Profilim";
     var yoneticiMi = User.IsInRole("Yonetici");
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    string Para(decimal d) => d.ToString("N0", tr) + " ₺";
+    string Tarih(DateTime t) => t.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr);
+    var benimId = Model.AktifKullanici.Id;
+    var benimEnYuksek = Model.Tekliflerim.ToDictionary(t => t.Ilan.MuzayedeId, t => t.BenimEnYuksek);
+
+    // Bir ilandaki durumum: kapanmışsa sonuç, açıksa en yüksek teklif bende mi?
+    (string Yazi, string Sinif) Durumum(Muzayede m)
+    {
+        if (m.Durum == MuzayedeDurumu.Satildi) return m.KazananId == benimId ? ("KAZANDIN", "durum-kazandin") : ("KAYBETTİN", "durum-kaybettin");
+        if (m.Durum == MuzayedeDurumu.Satilmadi) return ("SATILMADI", "durum-notr");
+        if (benimEnYuksek.TryGetValue(m.MuzayedeId, out var benim) && m.GuncelFiyat == benim) return ("ÖNDESİN", "durum-onde");
+        return benimEnYuksek.ContainsKey(m.MuzayedeId) ? ("GEÇİLDİN", "durum-gecildin") : ("HENÜZ TEKLİF YOK", "durum-notr");
+    }
+
+    var sekmeler = new[]
+    {
+        ("teklifler", "Tekliflerim", Model.Tekliflerim.Count),
+        ("kazandiklarim", "Kazandıklarım", Model.Kazandiklarim.Count),
+        ("otomatik", "Otomatik tekliflerim", Model.OtomatikTekliflerim.Count),
+        ("favoriler", "Takip listem", Model.Favorilerim.Count)
+    };
+    var sekme = sekmeler.Any(x => x.Item1 == Model.Sekme) ? Model.Sekme : "teklifler";
 }
 
 <div class="sayfa">
@@ -58,7 +83,7 @@
             @if (Model.SaticiMi)
             {
                 <h2 class="yan-baslik" id="satici-baslik">Satıcı hesabın aktif</h2>
-                <p class="yan-metin">Müzayede açma özelliği eklendiğinde buradan ilan verebileceksin. Alıcı hesabın da açık kalır.</p>
+                <p class="yan-metin">İlanlarını ve kapanan müzayedelerin sonuçlarını <a class="metin-link" asp-page="/Satici/Index">Satıcı Paneli</a>'nden izlersin. Alıcı hesabın da açık kalır.</p>
                 @if (Model.AktifKullanici.GuvenilirSaticiMi)
                 {
                     <div>
@@ -82,4 +107,128 @@
             }
         </section>
     </div>
+
+    @* 8. hafta: alıcı olarak hareketlerim *@
+    <section class="hareketler" aria-labelledby="hareketler-baslik">
+        <h2 class="bolum-baslik" id="hareketler-baslik">Hareketlerim</h2>
+        <nav class="sekmeler" aria-label="Hareketlerim">
+            @foreach (var (anahtar, ad, sayi) in sekmeler)
+            {
+                <a class="sekme @(anahtar == sekme ? "secili" : "")" asp-page="/Hesap/Profil" asp-route-sekme="@anahtar" aria-current="@(anahtar == sekme ? "page" : null)">
+                    @ad <span class="sekme-sayi">@sayi</span>
+                </a>
+            }
+        </nav>
+
+        @if (sekme == "teklifler")
+        {
+            if (Model.Tekliflerim.Count == 0)
+            {
+                <p class="hareket-bos">Henüz hiçbir ilana teklif vermedin. <a class="metin-link" asp-page="/Muzayedeler/Index">Müzayedelere göz at</a></p>
+            }
+            else
+            {
+                <div class="tablo-kap">
+                    <table class="hareket-tablosu">
+                        <thead><tr><th>İlan</th><th class="sutun-sag">Benim en yüksek</th><th class="sutun-sag">Güncel</th><th>Bitiş</th><th>Durum</th></tr></thead>
+                        <tbody>
+                            @foreach (var satir in Model.Tekliflerim)
+                            {
+                                var (yazi, sinif) = Durumum(satir.Ilan);
+                                <tr>
+                                    <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@satir.Ilan.MuzayedeId">@satir.Ilan.Baslik</a> <span class="hucre-not">@satir.TeklifSayim teklif</span></td>
+                                    <td class="sutun-sag hucre-mono">@Para(satir.BenimEnYuksek)</td>
+                                    <td class="sutun-sag hucre-mono">@Para(satir.Ilan.GuncelFiyat ?? satir.Ilan.BaslangicFiyati)</td>
+                                    <td class="hucre-mono">@Tarih(satir.Ilan.BitisZamani)</td>
+                                    <td><span class="durum-rozet @sinif">@yazi</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+        else if (sekme == "kazandiklarim")
+        {
+            if (Model.Kazandiklarim.Count == 0)
+            {
+                <p class="hareket-bos">Henüz kazandığın bir müzayede yok.</p>
+            }
+            else
+            {
+                <div class="tablo-kap">
+                    <table class="hareket-tablosu">
+                        <thead><tr><th>İlan</th><th class="sutun-sag">Kazanılan fiyat</th><th>Bitiş</th><th>Satıcı</th></tr></thead>
+                        <tbody>
+                            @foreach (var m in Model.Kazandiklarim)
+                            {
+                                <tr>
+                                    <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@m.MuzayedeId">@m.Baslik</a> <span class="durum-rozet durum-kazandin">KAZANDIN</span></td>
+                                    <td class="sutun-sag hucre-mono">@Para(m.GuncelFiyat ?? 0)</td>
+                                    <td class="hucre-mono">@Tarih(m.BitisZamani)</td>
+                                    <td>@(string.IsNullOrEmpty(m.Satici.FirmaAdi) ? $"{m.Satici.Ad} {m.Satici.Soyad}" : m.Satici.FirmaAdi)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+        else if (sekme == "otomatik")
+        {
+            if (Model.OtomatikTekliflerim.Count == 0)
+            {
+                <p class="hareket-bos">Kurulu otomatik teklifin yok. İlan sayfasındaki fişte "Otomatik teklif" bölümünden kurabilirsin.</p>
+            }
+            else
+            {
+                <div class="tablo-kap">
+                    <table class="hareket-tablosu">
+                        <thead><tr><th>İlan</th><th class="sutun-sag">Üst sınırım</th><th class="sutun-sag">Güncel</th><th>Bitiş</th><th>Durum</th></tr></thead>
+                        <tbody>
+                            @foreach (var o in Model.OtomatikTekliflerim)
+                            {
+                                var (yazi, sinif) = Durumum(o.Muzayede);
+                                var guncel = o.Muzayede.GuncelFiyat ?? o.Muzayede.BaslangicFiyati;
+                                <tr>
+                                    <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@o.MuzayedeId">@o.Muzayede.Baslik</a></td>
+                                    <td class="sutun-sag hucre-mono">@Para(o.UstSinir)</td>
+                                    <td class="sutun-sag hucre-mono">@Para(guncel)</td>
+                                    <td class="hucre-mono">@Tarih(o.Muzayede.BitisZamani)</td>
+                                    <td>
+                                        <span class="durum-rozet @sinif">@yazi</span>
+                                        @if (sinif == "durum-gecildin" && o.Muzayede.Durum == MuzayedeDurumu.Aktif)
+                                        {
+                                            <span class="hucre-not">Sınırın aşıldı</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        }
+        else
+        {
+            if (Model.Favorilerim.Count == 0)
+            {
+                <p class="hareket-bos">Takip listen boş. İlan sayfasındaki "Takibe al" düğmesiyle ekleyebilirsin.</p>
+            }
+            else
+            {
+                <div class="ilan-kartlari">
+                    @foreach (var kart in Model.Favorilerim)
+                    {
+                        <div class="favori-kart">
+                            <partial name="_IlanKart" model="kart" />
+                            <form method="post" asp-page="/Muzayedeler/Favori" asp-route-id="@kart.Ilan.MuzayedeId" asp-route-returnUrl="@Url.Page("/Hesap/Profil", new { sekme = "favoriler" })">
+                                <button type="submit" class="favori-cikar">Takipten çıkar</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </section>
 </div>

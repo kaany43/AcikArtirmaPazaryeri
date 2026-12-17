@@ -4,6 +4,7 @@
 @using AcikArtirmaPazaryeri.Models
 @{
     ViewData["Title"] = "İlanlarım";
+    var satilanlar = Model.Ilanlar.Where(m => m.Durum == MuzayedeDurumu.Satildi).ToList();
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     var mesaj = TempData["Mesaj"] as string;
 
@@ -154,5 +155,52 @@
                 </tbody>
             </table>
         </div>
+
+        @* 8. hafta: sonuçlar. Kapanan müzayedelerin özeti; satıcı alıcının adını tam görür. *@
+        <section class="satici-sonuclar" aria-labelledby="sonuclar-baslik">
+            <h2 class="bolum-baslik" id="sonuclar-baslik">Sonuçlar</h2>
+            <dl class="sonuc-ozet">
+                <div><dt>Yayında</dt><dd>@Model.Ilanlar.Count(m => m.Durum == MuzayedeDurumu.Aktif)</dd></div>
+                <div><dt>Satıldı</dt><dd>@satilanlar.Count</dd></div>
+                <div><dt>Satılmadı</dt><dd>@Model.Ilanlar.Count(m => m.Durum == MuzayedeDurumu.Satilmadi)</dd></div>
+                <div class="sonuc-ozet-toplam"><dt>Toplam satış</dt><dd>@satilanlar.Sum(m => m.GuncelFiyat ?? 0).ToString("N0", tr) ₺</dd></div>
+            </dl>
+            @if (Model.Sonuclar.Count == 0)
+            {
+                <p class="hareket-bos">Henüz kapanan müzayeden yok. Süresi dolan ilanların sonucu burada görünür.</p>
+            }
+            else
+            {
+                <div class="tablo-kap">
+                    <table class="hareket-tablosu">
+                        <thead><tr><th>İlan</th><th>Sonuç</th><th class="sutun-sag">Son teklif</th><th class="sutun-sag">Teklif</th><th>Alıcı</th><th>Bitiş</th></tr></thead>
+                        <tbody>
+                            @foreach (var m in Model.Sonuclar)
+                            {
+                                var satildi = m.Durum == MuzayedeDurumu.Satildi;
+                                var teklifSayisi = Model.TeklifSayilari.GetValueOrDefault(m.MuzayedeId);
+                                <tr>
+                                    <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@m.MuzayedeId">@m.Baslik</a></td>
+                                    <td><span class="durum-rozet @(satildi ? "durum-kazandin" : "durum-notr")">@(satildi ? "SATILDI" : "SATILMADI")</span></td>
+                                    <td class="sutun-sag hucre-mono">@(m.GuncelFiyat == null ? "—" : m.GuncelFiyat.Value.ToString("N0", tr) + " ₺")</td>
+                                    <td class="sutun-sag hucre-mono">@teklifSayisi</td>
+                                    <td>
+                                        @if (satildi && m.Kazanan != null)
+                                        {
+                                            @($"{m.Kazanan.Ad} {m.Kazanan.Soyad}")
+                                        }
+                                        else
+                                        {
+                                            <span class="hucre-not">@(teklifSayisi == 0 ? "Teklif gelmedi" : "Rezerv karşılanmadı")</span>
+                                        }
+                                    </td>
+                                    <td class="hucre-mono">@m.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
     }
 </div>

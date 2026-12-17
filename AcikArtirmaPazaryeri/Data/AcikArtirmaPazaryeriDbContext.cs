@@ -54,6 +54,24 @@ namespace AcikArtirmaPazaryeri.Data
                 .HasOne(t => t.Kullanici)
                 .WithMany().HasForeignKey(t => t.KullaniciId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<OtomatikTeklif>()
+                .HasOne(o => o.Kullanici)
+                .WithMany().HasForeignKey(o => o.KullaniciId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Bir kullanıcının bir müzayedede tek otomatik teklifi olur.
+            builder.Entity<OtomatikTeklif>()
+                .HasIndex(o => new { o.MuzayedeId, o.KullaniciId })
+                .IsUnique();
+
+            builder.Entity<Favori>()
+                .HasKey(f => new { f.KullaniciId, f.MuzayedeId });
+
+            builder.Entity<Favori>()
+                .HasOne(f => f.Kullanici)
+                .WithMany().HasForeignKey(f => f.KullaniciId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
         protected override void ConfigureConventions(ModelConfigurationBuilder b)
         {
@@ -69,5 +87,7 @@ namespace AcikArtirmaPazaryeri.Data
         public DbSet<MuzayedeResmi> MuzayedeResimleri { get; set; }
         public DbSet<OnayKaydi> OnayKayitlari { get; set; }
         public DbSet<Teklif> Teklifler { get; set; }
+        public DbSet<OtomatikTeklif> OtomatikTeklifler { get; set; }
+        public DbSet<Favori> Favoriler { get; set; }
     }
 }

@@ -98,6 +98,12 @@
             rozet.className = 'teklif-rozet';
             rozet.textContent = 'EN YÜKSEK';
             veren.appendChild(rozet);
+            if (t.otomatik) {
+                var oto = document.createElement('span');
+                oto.className = 'teklif-oto';
+                oto.textContent = 'OTOMATİK';
+                veren.appendChild(oto);
+            }
             hucre('teklif-tutar', para(t.tutar));
             hucre('teklif-zaman', 'az önce').title = tarih(t.zaman, true);
             liste.prepend(li);

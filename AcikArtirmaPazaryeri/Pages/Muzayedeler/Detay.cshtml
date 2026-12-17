@@ -64,6 +64,22 @@
             › <a asp-page="/Muzayedeler/Index" asp-route-KategoriId="@ilan.KategoriId">@ilan.Kategori.KategoriAdi</a> · LOT @lot
         </nav>
         <h1 class="detay-baslik">@ilan.Baslik</h1>
+        @if (Model.KullaniciId == null)
+        {
+            <a class="favori-dugme" asp-page="/Hesap/Giris" asp-route-ReturnUrl="@Url.Page("/Muzayedeler/Detay", new { id = ilan.MuzayedeId })">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-6 3.3 1.4-6.6-4.9-4.6 6.6-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+                Takibe al
+            </a>
+        }
+        else
+        {
+            <form method="post" asp-page="/Muzayedeler/Favori" asp-route-id="@ilan.MuzayedeId" class="favori-form">
+                <button type="submit" class="favori-dugme @(Model.FavorideMi ? "takipte" : "")" aria-pressed="@(Model.FavorideMi ? "true" : "false")">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-4.9 4.6 1.4 6.6L12 17.3l-6 3.3 1.4-6.6-4.9-4.6 6.6-.7z" fill="@(Model.FavorideMi ? "currentColor" : "none")" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>
+                    @(Model.FavorideMi ? "Takip ediliyor" : "Takibe al")
+                </button>
+            </form>
+        }
         @if (!aktif && !kapandi)
         {
             <div class="bildirim" role="status">
@@ -189,6 +205,9 @@
                             <span class="teklif-veren">@(teklif.KullaniciId == Model.KullaniciId ? "Sen" : TeklifServisi.GizliAd(teklif.Kullanici))@if (enYuksek)
                                 {
                                     <span class="teklif-rozet">EN YÜKSEK</span>
+                                }@if (teklif.OtomatikMi)
+                                {
+                                    <span class="teklif-oto" title="Otomatik teklif: sistem, alıcının belirlediği üst sınıra kadar onun adına verdi.">OTOMATİK</span>
                                 }</span>
                             <span class="teklif-tutar">@Para(teklif.Tutar) ₺</span>
                             <span class="teklif-zaman" title="@teklif.Zaman.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss", tr)">@ZamanOnce(teklif.Zaman)</span>
@@ -253,6 +272,40 @@
                             <button type="submit" class="teklif-gonder">Teklif ver · <span id="gonder-tutar">@Para(enAz)</span> ₺</button>
                             <span class="teklif-not" id="en-az-not">En az @Para(enAz) ₺ · Teklif geri alınamaz.</span>
                         </form>
+
+                        @* 8. hafta: otomatik (proxy) teklif. Üst sınır kimseye gösterilmez. *@
+                        <details class="otomatik-kutu" open="@(Model.OtomatikUstSinir != null)">
+                            <summary class="otomatik-ozet">
+                                <span class="fis-baslik">OTOMATİK TEKLİF</span>
+                                @if (Model.OtomatikUstSinir != null)
+                                {
+                                    <span class="otomatik-durum @(benEnYuksekte ? "onde" : "geride")">@(benEnYuksekte ? "ÖNDESİN" : "GEÇİLDİN")</span>
+                                }
+                            </summary>
+                            @if (Model.OtomatikUstSinir != null)
+                            {
+                                <p class="fis-metin otomatik-bilgi">Üst sınırın <strong>@Para(Model.OtomatikUstSinir.Value) ₺</strong>. Biri seni geçtikçe sistem bu tutara kadar en az artışla senin yerine teklif verir.</p>
+                            }
+                            else
+                            {
+                                <p class="fis-metin otomatik-bilgi">Ödemeye razı olduğun en yüksek tutarı yaz. Biri seni geçtikçe sistem en az artışla senin yerine teklif verir, sınırını aşmaz. Sınırını kimse görmez.</p>
+                            }
+                            <form method="post" asp-page="/Muzayedeler/TeklifVer" asp-page-handler="Otomatik" asp-route-id="@ilan.MuzayedeId" class="otomatik-form">
+                                <label class="teklif-etiket" for="ust-sinir-yazi">@(Model.OtomatikUstSinir != null ? "Yeni üst sınır (₺)" : "Üst sınırın (₺)")</label>
+                                <div class="otomatik-satir">
+                                    <input id="ust-sinir-yazi" class="teklif-girdi otomatik-girdi" inputmode="numeric" autocomplete="off"
+                                           value="@(Model.OtomatikUstSinir != null ? Para(Model.OtomatikUstSinir.Value) : "")" placeholder="@Para(enAz + 4 * artis)" />
+                                    <input type="hidden" id="ust-sinir" name="ustSinir" value="@(Model.OtomatikUstSinir?.ToString("0"))" />
+                                    <button type="submit" class="otomatik-gonder">@(Model.OtomatikUstSinir != null ? "Güncelle" : "Kur")</button>
+                                </div>
+                            </form>
+                            @if (Model.OtomatikUstSinir != null)
+                            {
+                                <form method="post" asp-page="/Muzayedeler/TeklifVer" asp-page-handler="OtomatikIptal" asp-route-id="@ilan.MuzayedeId">
+                                    <button type="submit" class="otomatik-iptal">Otomatik teklifi kapat</button>
+                                </form>
+                            }
+                        </details>
                     }
                     else if (kapandi)
                     {
@@ -289,7 +342,18 @@
                 {
                     <div class="teklif-mesaj teklif-mesaj-tamam" role="status">
                         <span class="teklif-mesaj-ikon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 8.5l4 4 8-9" fill="none" stroke="#111111" stroke-width="2.5" /></svg></span>
-                        <span><strong>Teklifin alındı.</strong> En yüksek teklif şu an sende. Geçilirsen haber veririz.@(teklifMesaj.Contains("uzadı") ? " Son dakikada geldiği için süre 2 dakika uzadı." : "")</span>
+                        @if (teklifMesaj.StartsWith("Otomatik"))
+                        {
+                            <span>@teklifMesaj</span>
+                        }
+                        else if (benEnYuksekte)
+                        {
+                            <span><strong>Teklifin alındı.</strong> En yüksek teklif şu an sende. Geçilirsen haber veririz.@(teklifMesaj.Contains("uzadı") ? " Son dakikada geldiği için süre 2 dakika uzadı." : "")</span>
+                        }
+                        else
+                        {
+                            <span><strong>Teklifin alındı</strong> ama başka bir alıcının otomatik teklifi seni hemen geçti. Güncel teklif @Para(ilan.GuncelFiyat ?? 0) ₺.</span>
+                        }
                     </div>
                 }
                 else
@@ -372,6 +436,19 @@
                 });
                 if ((Number(gizli.value) || 0) < enAz) tutarYaz(enAz, dugmeler[0]);
             };
+        })();
+
+        // Otomatik teklif üst sınırı: aynı binlik ayıraçlı girdi, gizli alana yalnızca rakam gider.
+        (function () {
+            var yazi = document.getElementById("ust-sinir-yazi");
+            if (!yazi) return;
+            var gizli = document.getElementById("ust-sinir");
+            var tl = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+            yazi.addEventListener("input", function () {
+                var sayi = Number(yazi.value.replace(/\D/g, "")) || 0;
+                gizli.value = sayi > 0 ? String(sayi) : "";
+                yazi.value = sayi > 0 ? tl.format(sayi) : "";
+            });
         })();
 
         // Ekspertiz: şemadaki parça ile listedeki satır birlikte vurgulanır.
