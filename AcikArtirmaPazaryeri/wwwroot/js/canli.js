@@ -158,6 +158,17 @@
         bildirimGoster(metin, b.muzayedeId);
     });
 
+    // Sadece otomatik teklifi az önce verilen kullanıcıya gelir (geçildikten hemen sonra öne geçtiyse)
+    baglanti.on('OtomatikTeklifinizOnde', function (b) {
+        if (b.muzayedeId !== muzayedeId) return;
+        var oto = document.querySelector('.otomatik-durum');
+        if (oto) {
+            oto.classList.remove('geride');
+            oto.classList.add('onde');
+            oto.textContent = 'ÖNDESİN';
+        }
+    });
+
     // Süre dolup müzayede kapanınca izleyen herkese gelir: sonuç (Satıldı / Satılmadı) sayfada gösterilsin.
     baglanti.on('MuzayedeKapandi', function (k) {
         if (k.muzayedeId !== muzayedeId) return;
