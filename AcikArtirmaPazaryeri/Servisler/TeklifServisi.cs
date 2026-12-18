@@ -345,6 +345,15 @@ namespace AcikArtirmaPazaryeri.Servisler
                     yeniTutar = teklif.Tutar
                 });
             }
+
+            // Otomatik teklif sahibini yeniden öne geçirdiyse sayfasındaki rozet "ÖNDESİN"e dönsün.
+            if (teklif.OtomatikMi)
+            {
+                await _hub.Clients.User(teklif.KullaniciId).SendAsync("OtomatikTeklifinizOnde", new
+                {
+                    muzayedeId = muzayede.MuzayedeId
+                });
+            }
         }
     }
 }

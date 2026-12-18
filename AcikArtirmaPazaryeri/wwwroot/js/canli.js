@@ -147,8 +147,26 @@
         var metin = '"' + b.baslik + '" için teklifiniz geçildi. Yeni teklif: ' + para(b.yeniTutar);
         if (b.muzayedeId === muzayedeId) {
             canliMesaj(metin);
+            // 8. hafta: otomatik teklif kutusundaki "ÖNDESİN" rozeti de sayfa yenilenmeden değişir
+            var oto = document.querySelector('.otomatik-durum');
+            if (oto) {
+                oto.classList.remove('onde');
+                oto.classList.add('geride');
+                oto.textContent = 'GEÇİLDİN';
+            }
         }
         bildirimGoster(metin, b.muzayedeId);
+    });
+
+    // Sadece otomatik teklifi az önce verilen kullanıcıya gelir (geçildikten hemen sonra öne geçtiyse)
+    baglanti.on('OtomatikTeklifinizOnde', function (b) {
+        if (b.muzayedeId !== muzayedeId) return;
+        var oto = document.querySelector('.otomatik-durum');
+        if (oto) {
+            oto.classList.remove('geride');
+            oto.classList.add('onde');
+            oto.textContent = 'ÖNDESİN';
+        }
     });
 
     // Süre dolup müzayede kapanınca izleyen herkese gelir: sonuç (Satıldı / Satılmadı) sayfada gösterilsin.
