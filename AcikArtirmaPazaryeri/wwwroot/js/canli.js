@@ -147,6 +147,13 @@
         var metin = '"' + b.baslik + '" için teklifiniz geçildi. Yeni teklif: ' + para(b.yeniTutar);
         if (b.muzayedeId === muzayedeId) {
             canliMesaj(metin);
+            // 8. hafta: otomatik teklif kutusundaki "ÖNDESİN" rozeti de sayfa yenilenmeden değişir
+            var oto = document.querySelector('.otomatik-durum');
+            if (oto) {
+                oto.classList.remove('onde');
+                oto.classList.add('geride');
+                oto.textContent = 'GEÇİLDİN';
+            }
         }
         bildirimGoster(metin, b.muzayedeId);
     });
