@@ -90,7 +90,7 @@ var sunucuSaatFarki = 0;
     if (kaynak) sunucuSaatFarki = new Date(kaynak.getAttribute('data-sunucu')).getTime() - Date.now();
 })();
 
-// Ortak geri sayım: liste kartı, katalog satırı, detay paneli ve ana sayfa tahtası.
+// Ortak geri sayım: liste kartı, katalog satırı, detay paneli ve ana sayfa.
 // <span class="geri-sayim" data-bitis="..." [data-baslangic="..."]>
 // İçinde [data-sayac-kutu] varsa (detay paneli) 3 kutuya yazılır.
 // data-durum-hedef="id" verilmişse o öğeye durum metni yazılır (data-durum-metinleri: açık|son 2 saat|başlamadı|bitti).
@@ -98,7 +98,7 @@ var SON_SAATLER = 2 * 3600;
 function iki(n) { return String(n).padStart(2, '0'); }
 function sureYazisi(kalan) {
     if (kalan >= 86400) {
-        return Math.floor(kalan / 86400) + ' gün ' + Math.floor(kalan % 86400 / 3600) + ' sa';
+        return Math.floor(kalan / 86400) + ' gün ' + Math.floor(kalan % 86400 / 3600) + ' saat';
     }
     return iki(Math.floor(kalan / 3600)) + ':' + iki(Math.floor(kalan % 3600 / 60)) + ':' + iki(kalan % 60);
 }
@@ -144,14 +144,8 @@ function geriSayimGuncelle() {
             hedef.classList.toggle('son-saatler', durum === 1);
         }
     });
-
-    // Sunucu saatini gösteren alanlar (ana sayfa tahtası)
-    document.querySelectorAll('[data-sunucu-saat]').forEach(function (alan) {
-        var t = new Date(simdi);
-        alan.textContent = iki(t.getHours()) + ':' + iki(t.getMinutes()) + ':' + iki(t.getSeconds());
-    });
 }
-if (document.querySelector('[data-bitis], [data-sunucu-saat]')) {
+if (document.querySelector('[data-bitis]')) {
     geriSayimGuncelle();
     setInterval(geriSayimGuncelle, 1000);
 }

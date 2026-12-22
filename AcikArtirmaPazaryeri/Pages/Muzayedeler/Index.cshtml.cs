@@ -228,12 +228,13 @@ namespace AcikArtirmaPazaryeri.Pages.Muzayedeler
     public static class MuzayedeSiralama
     {
         // Liste sayfasındaki "Sırala" seçimi
+        // Eşitlikte MuzayedeId de sıralamaya girer; yoksa aynı ilan iki sayfada çıkıp bir başkası hiç görünmeyebilir.
         public static IQueryable<Muzayede> Sirala(this IQueryable<Muzayede> sorgu, string? siralama) => siralama switch
         {
-            "yeni" => sorgu.OrderByDescending(m => m.OlusturmaZamani),
-            "artan" => sorgu.OrderBy(m => m.GuncelFiyat ?? m.BaslangicFiyati),
-            "azalan" => sorgu.OrderByDescending(m => m.GuncelFiyat ?? m.BaslangicFiyati),
-            _ => sorgu.OrderBy(m => m.BitisZamani) // bitişi en yakın olan önce
+            "yeni" => sorgu.OrderByDescending(m => m.OlusturmaZamani).ThenByDescending(m => m.MuzayedeId),
+            "artan" => sorgu.OrderBy(m => m.GuncelFiyat ?? m.BaslangicFiyati).ThenBy(m => m.MuzayedeId),
+            "azalan" => sorgu.OrderByDescending(m => m.GuncelFiyat ?? m.BaslangicFiyati).ThenBy(m => m.MuzayedeId),
+            _ => sorgu.OrderBy(m => m.BitisZamani).ThenBy(m => m.MuzayedeId) // bitişi en yakın olan önce
         };
     }
 }

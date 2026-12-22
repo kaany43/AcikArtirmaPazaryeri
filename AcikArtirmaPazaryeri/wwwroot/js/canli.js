@@ -4,13 +4,15 @@
 // - Geri sayım için sunucu saatiyle tarayıcı saati arasındaki fark ölçülür (site.js: sunucuSaatFarki).
 // 7. hafta: rezerv göstergesi canlı güncellenir; müzayede kapanınca (MuzayedeKapatmaServisi) sayfa sonucu gösterir,
 // kazanana da hangi sayfada olursa olsun bildirim çıkar.
+// Ana sayfa, liste ve takip listesi: [data-ilan] taşıyan kart ve satırlarda fiyat ile teklif sayısı canlı değişir.
 (function () {
     if (typeof signalR === 'undefined') return;
 
     var sayfa = document.querySelector('[data-muzayede-id]');
     var muzayedeId = sayfa ? parseInt(sayfa.getAttribute('data-muzayede-id'), 10) : null;
     var girisli = document.body.getAttribute('data-girisli') === '1';
-    if (!muzayedeId && !girisli) return;
+    var ilanlarVar = document.querySelector('[data-ilan], [data-canli-bolum]') !== null;
+    if (!muzayedeId && !girisli && !ilanlarVar) return;
 
     var tl = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 });
     function para(tutar) { return tl.format(tutar) + ' ₺'; }
@@ -169,9 +171,65 @@
         }
     });
 
+    // "Son teklif" satırındaki zaman: az önce, 4 dk önce, 2 saat önce
+    function sonTeklifZamani() {
+        var satir = document.getElementById('son-teklif');
+        if (!satir || satir.hidden) return;
+        var dakika = Math.floor((Date.now() + sunucuSaatFarki - new Date(satir.getAttribute('data-zaman')).getTime()) / 60000);
+        yaz('son-teklif-zaman', dakika < 1 ? 'az önce' : dakika < 60 ? dakika + ' dk önce' : Math.floor(dakika / 60) + ' saat önce');
+    }
+    sonTeklifZamani();
+    setInterval(sonTeklifZamani, 30000);
+
+    // Herhangi bir ilana gelen teklif: o ilanın bu sayfadaki kartı ya da satırı güncellenir.
+    baglanti.on('GenelTeklif', function (t) {
+        document.querySelectorAll('[data-ilan="' + t.muzayedeId + '"]').forEach(function (kart) {
+            var fiyat = kart.querySelector('[data-ilan-fiyat]');
+            fiyat.textContent = para(t.tutar);
+            fiyat.classList.remove('fiyat-degisti');
+            void fiyat.offsetWidth; // animasyonu baştan başlatmak için
+            fiyat.classList.add('fiyat-degisti');
+            var sayi = kart.querySelector('[data-ilan-teklif]');
+            if (sayi) sayi.textContent = t.teklifSayisi + ' teklif';
+            var etiket = kart.querySelector('[data-ilan-etiket]');
+            if (etiket) etiket.textContent = 'Güncel teklif';
+            kart.querySelector('[data-bitis]').setAttribute('data-bitis', t.bitisZamani);
+        });
+
+        var satir = document.getElementById('son-teklif');
+        if (satir) {
+            satir.setAttribute('data-zaman', t.zaman);
+            satir.hidden = false;
+            yaz('son-teklif-ilan', t.baslik);
+            yaz('son-teklif-tutar', para(t.tutar));
+            sonTeklifZamani();
+        }
+    });
+
+    // Ana sayfadaki ve listedeki bölümleri sunucudan yeniden alır (kapanan ilanın yerine sıradaki gelsin).
+    function bolumleriYenile() {
+        var bolumler = document.querySelectorAll('[data-canli-bolum]');
+        if (bolumler.length === 0) return;
+        fetch(window.location.href).then(function (y) {
+            if (!y.ok) throw new Error('HTTP ' + y.status);
+            return y.text();
+        }).then(function (html) {
+            var yeni = new DOMParser().parseFromString(html, 'text/html');
+            bolumler.forEach(function (bolum) {
+                var karsilik = yeni.getElementById(bolum.id);
+                if (karsilik) bolum.replaceWith(karsilik); else bolum.remove();
+            });
+            geriSayimGuncelle();
+            sonTeklifZamani();
+        }).catch(function (hata) { console.error('İlanlar yenilenemedi', hata); });
+    }
+
     // Süre dolup müzayede kapanınca izleyen herkese gelir: sonuç (Satıldı / Satılmadı) sayfada gösterilsin.
     baglanti.on('MuzayedeKapandi', function (k) {
-        if (k.muzayedeId !== muzayedeId) return;
+        if (k.muzayedeId !== muzayedeId) {
+            if (document.querySelector('[data-ilan="' + k.muzayedeId + '"]')) bolumleriYenile();
+            return;
+        }
         window.location.reload();
     });
 
@@ -193,9 +251,13 @@
     function hazirla() {
         var isler = [saatEsitle()];
         if (muzayedeId) isler.push(baglanti.invoke('MuzayedeyeKatil', muzayedeId));
+        if (ilanlarVar) isler.push(baglanti.invoke('GeneleKatil'));
         return Promise.all(isler);
     }
 
-    baglanti.onreconnected(hazirla);
+    baglanti.onreconnected(function () {
+        bolumleriYenile(); // bağlantı koptuğunda kaçan teklifler
+        return hazirla();
+    });
     baglanti.start().then(hazirla).catch(function (hata) { console.error('SignalR bağlantısı kurulamadı', hata); });
 })();

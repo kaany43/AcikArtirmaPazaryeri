@@ -40,6 +40,11 @@ namespace AcikArtirmaPazaryeri.Data
                 new AracModeli { ModelAdi = "Seal U" }
             }},
 
+            new Marka { MarkaAdi = "Can-Am", Modeller =
+            {
+                new AracModeli { ModelAdi = "Maverick X3" }
+            }},
+
             new Marka { MarkaAdi = "CFMoto", Modeller =
             {
                 new AracModeli { ModelAdi = "CForce 450" },
@@ -92,6 +97,7 @@ namespace AcikArtirmaPazaryeri.Data
                 new AracModeli { ModelAdi = "Focus" },
                 new AracModeli { ModelAdi = "Kuga" },
                 new AracModeli { ModelAdi = "Mondeo" },
+                new AracModeli { ModelAdi = "Mustang" },
                 new AracModeli { ModelAdi = "Puma" },
                 new AracModeli { ModelAdi = "Ranger" },
                 new AracModeli { ModelAdi = "Transit" },
@@ -147,6 +153,11 @@ namespace AcikArtirmaPazaryeri.Data
                 new AracModeli { ModelAdi = "S Serisi" },
                 new AracModeli { ModelAdi = "Vito" },
                 new AracModeli { ModelAdi = "W123" }
+            }},
+
+            new Marka { MarkaAdi = "Mini", Modeller =
+            {
+                new AracModeli { ModelAdi = "Cooper" }
             }},
 
             new Marka { MarkaAdi = "Nissan", Modeller =
@@ -283,6 +294,7 @@ namespace AcikArtirmaPazaryeri.Data
             {
                 new AracModeli { ModelAdi = "MT-07" },
                 new AracModeli { ModelAdi = "NMAX 155" },
+                new AracModeli { ModelAdi = "Raptor 700" },
                 new AracModeli { ModelAdi = "Tracer 9 GT" }
             }}
         };

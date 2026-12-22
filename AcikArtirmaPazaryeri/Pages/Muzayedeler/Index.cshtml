@@ -222,7 +222,7 @@
                     {
                         <input type="hidden" name="@f.Key" value="@f.Value" />
                     }
-                    <span class="sonuc-sayi">@Model.ToplamIlan MÜZAYEDE</span>
+                    <span class="sonuc-sayi" id="sonuc-sayi" data-canli-bolum>@Model.ToplamIlan MÜZAYEDE</span>
                     <label class="gizli" for="siralama">Sırala</label>
                     <select id="siralama" name="Siralama" class="girdi siralama-secim" data-otomatik-gonder>
                         <option value="" selected="@(string.IsNullOrEmpty(Model.Siralama))">Bitişi yakın olan</option>
@@ -233,64 +233,66 @@
                 </form>
             </div>
 
-            @if (Model.Ilanlar.Count == 0)
-            {
-                <div class="liste-bos">
-                    <h2 class="bos-ilan-baslik">İlan bulunamadı</h2>
-                    <p>Filtreleri değiştirip tekrar deneyin.</p>
-                    <a class="metin-link" asp-page="/Muzayedeler/Index">Filtreleri temizle</a>
-                </div>
-            }
-            else
-            {
-                <div class="ilan-kartlari @(Model.KatalogMu ? "katalog-yedek" : "")">
-                    @foreach (var kart in Model.Ilanlar)
-                    {
-                        <partial name="_IlanKart" model="kart" />
-                    }
-                </div>
-
-                @if (Model.KatalogMu)
+            <div class="liste-ilanlar" id="liste-ilanlar" data-canli-bolum>
+                @if (Model.Ilanlar.Count == 0)
                 {
-                    <div class="katalog" role="table" aria-label="Müzayede kataloğu">
-                        @foreach (var kart in Model.Ilanlar)
-                        {
-                            var ilan = kart.Ilan;
-                            <div class="katalog-satir" role="row" data-sayac-kart>
-                                <span class="katalog-lot" role="cell">@kart.Lot</span>
-                                <span class="katalog-baslik" role="cell">
-                                    <a asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
-                                    <span class="katalog-arac">@kart.AltSatir</span>
-                                </span>
-                                <span class="katalog-sehir" role="cell">@ilan.Sehir</span>
-                                <span class="katalog-fiyat" role="cell">
-                                    <strong>@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
-                                    <span>@kart.TeklifSayisi teklif</span>
-                                </span>
-                                <span class="katalog-sure" role="cell">
-                                    <span class="geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
-                                </span>
-                            </div>
-                        }
+                    <div class="liste-bos">
+                        <h2 class="bos-ilan-baslik">İlan bulunamadı</h2>
+                        <p>Filtreleri değiştirip tekrar deneyin.</p>
+                        <a class="metin-link" asp-page="/Muzayedeler/Index">Filtreleri temizle</a>
                     </div>
                 }
-
-                @if (Model.ToplamSayfa > 1)
+                else
                 {
-                    <nav class="sayfalama" aria-label="Sayfalar">
-                        @for (var i = 0; i < sayfalar.Count; i++)
+                    <div class="ilan-kartlari @(Model.KatalogMu ? "katalog-yedek" : "")">
+                        @foreach (var kart in Model.Ilanlar)
                         {
-                            var s = sayfalar[i];
-                            if (i > 0 && s - sayfalar[i - 1] > 1)
-                            {
-                                <span class="sayfa-bosluk" aria-hidden="true">…</span>
-                            }
-                            <a class="sayfa-link @(s == Model.Sayfa ? "aktif" : "")" asp-page="/Muzayedeler/Index" asp-all-route-data="filtreler" asp-route-Sayfa="@s"
-                               aria-current="@(s == Model.Sayfa ? "page" : null)" aria-label="Sayfa @s">@s</a>
+                            <partial name="_IlanKart" model="kart" />
                         }
-                    </nav>
+                    </div>
+
+                    @if (Model.KatalogMu)
+                    {
+                        <div class="katalog" role="table" aria-label="Müzayede kataloğu">
+                            @foreach (var kart in Model.Ilanlar)
+                            {
+                                var ilan = kart.Ilan;
+                                <div class="katalog-satir" role="row" data-sayac-kart data-ilan="@ilan.MuzayedeId">
+                                    <span class="katalog-lot" role="cell">@kart.Lot</span>
+                                    <span class="katalog-baslik" role="cell">
+                                        <a asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
+                                        <span class="katalog-arac">@kart.AltSatir</span>
+                                    </span>
+                                    <span class="katalog-sehir" role="cell">@ilan.Sehir</span>
+                                    <span class="katalog-fiyat" role="cell">
+                                        <strong data-ilan-fiyat>@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
+                                        <span data-ilan-teklif>@kart.TeklifSayisi teklif</span>
+                                    </span>
+                                    <span class="katalog-sure" role="cell">
+                                        <span class="geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>
+                                    </span>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (Model.ToplamSayfa > 1)
+                    {
+                        <nav class="sayfalama" aria-label="Sayfalar">
+                            @for (var i = 0; i < sayfalar.Count; i++)
+                            {
+                                var s = sayfalar[i];
+                                if (i > 0 && s - sayfalar[i - 1] > 1)
+                                {
+                                    <span class="sayfa-bosluk" aria-hidden="true">…</span>
+                                }
+                                <a class="sayfa-link @(s == Model.Sayfa ? "aktif" : "")" asp-page="/Muzayedeler/Index" asp-all-route-data="filtreler" asp-route-Sayfa="@s"
+                                   aria-current="@(s == Model.Sayfa ? "page" : null)" aria-label="Sayfa @s">@s</a>
+                            }
+                        </nav>
+                    }
                 }
-            }
+            </div>
         </div>
     </div>
 </div>

@@ -100,7 +100,7 @@ namespace AcikArtirmaPazaryeri.Servisler
                 _logger.LogInformation("Müzayede {Id} kapandı: {Durum}", muzayede.MuzayedeId, durum);
 
                 // Sayfayı açık tutan herkes sonucu yenilemeden görsün.
-                await _hub.Clients.Group(MuzayedeHub.GrupAdi(muzayede.MuzayedeId)).SendAsync("MuzayedeKapandi", new
+                await _hub.Clients.Groups(MuzayedeHub.GrupAdi(muzayede.MuzayedeId), MuzayedeHub.GenelGrup).SendAsync("MuzayedeKapandi", new
                 {
                     muzayedeId = muzayede.MuzayedeId,
                     durum = durum.ToString()
