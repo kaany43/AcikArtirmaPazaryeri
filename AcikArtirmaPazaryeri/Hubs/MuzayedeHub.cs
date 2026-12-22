@@ -3,10 +3,18 @@
 namespace AcikArtirmaPazaryeri.Hubs
 {
     // Detay sayfası açılınca tarayıcı bu hub'a bağlanır ve o müzayedenin grubuna katılır.
-    // Yeni teklif, süre uzatması gibi olaylar TeklifServisi'nden sadece o gruba gönderilir.
+    // Yeni teklif, süre uzatması gibi olaylar TeklifServisi'nden o gruba gönderilir; fiyat özeti genel gruba da gider.
     public class MuzayedeHub : Hub
     {
         public static string GrupAdi(int muzayedeId) => $"muzayede-{muzayedeId}";
+
+        // Ana sayfa ve liste bütün ilanların tekliflerini tek gruptan dinler.
+        public const string GenelGrup = "genel";
+
+        public Task GeneleKatil()
+        {
+            return Groups.AddToGroupAsync(Context.ConnectionId, GenelGrup);
+        }
 
         public Task MuzayedeyeKatil(int muzayedeId)
         {

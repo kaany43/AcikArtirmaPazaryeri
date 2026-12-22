@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@inject AcikArtirmaPazaryeri.Servisler.OrnekHareketAyarlari OrnekHareket
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="utf-8" />
@@ -84,6 +85,10 @@
             </div>
             <div class="footer-alt">
                 <span>&copy; 2026 Kaan Yorgun</span>
+                @if (OrnekHareket.Acik)
+                {
+                    <span>Örnek ilanlar ve teklifler gösterim amaçlıdır.</span>
+                }
                 <a class="footer-link" href="https://github.com/kaany43/AcikArtirmaPazaryeri">GitHub</a>
             </div>
         </div>

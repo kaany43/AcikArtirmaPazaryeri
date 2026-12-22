@@ -79,6 +79,14 @@ builder.Services.AddScoped<TeklifServisi>();
 builder.Services.AddScoped<OnayServisi>();
 // Süresi dolan müzayedeleri arka planda kapatır (Satildi / Satilmadi, kazanan).
 builder.Services.AddHostedService<MuzayedeKapatmaServisi>();
+// Örnek alıcıların canlı teklifleri: yalnızca Development'ta ve ayar açıksa.
+var ornekHareket = builder.Configuration.GetSection("OrnekHareket").Get<OrnekHareketAyarlari>() ?? new OrnekHareketAyarlari();
+ornekHareket.Acik = ornekHareket.Acik && builder.Environment.IsDevelopment();
+builder.Services.AddSingleton(ornekHareket);
+if (ornekHareket.Acik)
+{
+    builder.Services.AddHostedService<OrnekHareketServisi>();
+}
 
 // SignalR: teklifler sayfa yenilenmeden detay sayfasını izleyen herkese iletilir.
 builder.Services.AddSignalR();
@@ -216,7 +224,7 @@ foreach (var k in context.Kategoriler.ToList())
         }
     }
 
-    // Sunum için örnek satıcılar ve ilanlar (Data/OrnekIlanlar.json)
+    // Sunum için örnek satıcılar, alıcılar, ilanlar ve teklifler (Data/OrnekIlanlar.json)
     await OrnekIlanSeed.HazirlaAsync(context, userManager, app.Environment.ContentRootPath, app.Environment.WebRootPath);
 }
 

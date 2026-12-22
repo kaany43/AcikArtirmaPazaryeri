@@ -105,6 +105,108 @@
    "guvenilirMi": false
   }
  ],
+ "alicilar": [
+  {
+   "eposta": "emre.aydin@ornek.acikartirma.local",
+   "ad": "Emre",
+   "soyad": "Aydın"
+  },
+  {
+   "eposta": "merve.yildiz@ornek.acikartirma.local",
+   "ad": "Merve",
+   "soyad": "Yıldız"
+  },
+  {
+   "eposta": "oguzhan.polat@ornek.acikartirma.local",
+   "ad": "Oğuzhan",
+   "soyad": "Polat"
+  },
+  {
+   "eposta": "deniz.aksoy@ornek.acikartirma.local",
+   "ad": "Deniz",
+   "soyad": "Aksoy"
+  },
+  {
+   "eposta": "busra.kurt@ornek.acikartirma.local",
+   "ad": "Büşra",
+   "soyad": "Kurt"
+  },
+  {
+   "eposta": "tolga.simsek@ornek.acikartirma.local",
+   "ad": "Tolga",
+   "soyad": "Şimşek"
+  },
+  {
+   "eposta": "ceren.dogan@ornek.acikartirma.local",
+   "ad": "Ceren",
+   "soyad": "Doğan"
+  },
+  {
+   "eposta": "murat.ozkan@ornek.acikartirma.local",
+   "ad": "Murat",
+   "soyad": "Özkan"
+  },
+  {
+   "eposta": "gizem.tas@ornek.acikartirma.local",
+   "ad": "Gizem",
+   "soyad": "Taş"
+  },
+  {
+   "eposta": "serdar.bulut@ornek.acikartirma.local",
+   "ad": "Serdar",
+   "soyad": "Bulut"
+  },
+  {
+   "eposta": "irem.guler@ornek.acikartirma.local",
+   "ad": "İrem",
+   "soyad": "Güler"
+  },
+  {
+   "eposta": "volkan.acar@ornek.acikartirma.local",
+   "ad": "Volkan",
+   "soyad": "Acar"
+  },
+  {
+   "eposta": "ebru.kaplan@ornek.acikartirma.local",
+   "ad": "Ebru",
+   "soyad": "Kaplan"
+  },
+  {
+   "eposta": "kerem.yavuz@ornek.acikartirma.local",
+   "ad": "Kerem",
+   "soyad": "Yavuz"
+  },
+  {
+   "eposta": "nazli.ergin@ornek.acikartirma.local",
+   "ad": "Nazlı",
+   "soyad": "Ergin"
+  },
+  {
+   "eposta": "baris.tekin@ornek.acikartirma.local",
+   "ad": "Barış",
+   "soyad": "Tekin"
+  },
+  {
+   "eposta": "pinar.ucar@ornek.acikartirma.local",
+   "ad": "Pınar",
+   "soyad": "Uçar"
+  },
+  {
+   "eposta": "onur.karaca@ornek.acikartirma.local",
+   "ad": "Onur",
+   "soyad": "Karaca"
+  },
+  {
+   "eposta": "seda.bozkurt@ornek.acikartirma.local",
+   "ad": "Seda",
+   "soyad": "Bozkurt"
+  },
+  {
+   "eposta": "umut.cetin@ornek.acikartirma.local",
+   "ad": "Umut",
+   "soyad": "Çetin"
+  }
+ ],
  "ilanlar": [
   {
    "satici": "mehmet",

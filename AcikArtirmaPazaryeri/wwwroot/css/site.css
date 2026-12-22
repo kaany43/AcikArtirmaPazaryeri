@@ -3062,7 +3062,11 @@ a:hover { color: var(--yazi); }
 html[data-tema="gece"] .lot-fisi-dugme { background: var(--vurgu); color: var(--siyah); }
 
 /* Sıradakiler */
-.sirada-baslik { margin: 36px 0 4px; font-size: 20px; font-weight: 600; }
+.sirada-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 24px; margin: 36px 0 4px; }
+.sirada-baslik { margin: 0; font-size: 20px; font-weight: 600; }
+.son-teklif { display: flex; min-width: 0; margin: 0; font-size: 15px; color: var(--ikincil); white-space: nowrap; }
+.son-teklif[hidden] { display: none; }
+.son-teklif-ilan { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .sirada-satir {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr) 140px 160px 130px;
@@ -3105,8 +3109,10 @@ html[data-tema="gece"] .lot-fisi-dugme { background: var(--vurgu); color: var(--
   vertical-align: 2px;
 }
 
-/* Ana sayfadaki kartlarda şehir ve teklif sayısı satırı yok */
-.sayfa-ana .ilan-kart-sehir { display: none; }
+/* Canlı teklif gelince fiyatın arkası kısa süre sarı olur (canli.js) */
+@keyframes fiyat-degisti { from { background: rgba(255, 196, 0, .45); } to { background: transparent; } }
+.fiyat-degisti { border-radius: 4px; animation: fiyat-degisti 1.6s ease-out; }
+
 html[data-tema="gece"] :is(.lot-fisi-resim, .sirada-resim, .ilan-kart-resim) img { filter: brightness(.9); }
 
 /* Dar ekranda fiş dikey: üstte fotoğraf, altta koçan */

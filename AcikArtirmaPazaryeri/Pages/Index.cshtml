@@ -44,7 +44,7 @@
         </div>
     }
 
-    <section aria-labelledby="kapanan-baslik">
+    <section id="kapananlar" data-canli-bolum aria-labelledby="kapanan-baslik">
         <div class="ana-bolum-ust">
             <h1 class="ana-baslik" id="kapanan-baslik">Şimdi kapananlar</h1>
             <a class="ana-bolum-link" asp-page="/Muzayedeler/Index">Tüm müzayedeler</a>
@@ -57,7 +57,7 @@
         else
         {
             var ilan = ilk.Ilan;
-            <a class="lot-fisi" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
+            <a class="lot-fisi" data-ilan="@ilan.MuzayedeId" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
                 <span class="lot-fisi-resim">
                     <partial name="_IlanResmi" model="ilk.Kapak" />
                 </span>
@@ -84,11 +84,13 @@
                         }
                         <dt>Şehir</dt>
                         <dd>@ilan.Sehir</dd>
+                        <dt>Teklif</dt>
+                        <dd data-ilan-teklif>@(ilk.TeklifSayisi > 0 ? $"{ilk.TeklifSayisi} teklif" : "Henüz yok")</dd>
                     </dl>
                     <dl class="lot-fisi-alt">
                         <div>
-                            <dt>@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</dt>
-                            <dd class="lot-fisi-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</dd>
+                            <dt data-ilan-etiket>@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</dt>
+                            <dd class="lot-fisi-fiyat" data-ilan-fiyat>@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</dd>
                         </div>
                         <div>
                             <dt>Kalan süre</dt>
@@ -102,17 +104,24 @@
 
         @if (Model.Kapananlar.Count > 1)
         {
-            <h2 class="sirada-baslik">Sıradakiler</h2>
+            <div class="sirada-ust">
+                <h2 class="sirada-baslik">Sıradakiler</h2>
+                <p class="son-teklif" id="son-teklif" data-zaman="@Model.SonTeklif?.Zaman.ToString("o")" hidden="@(Model.SonTeklif == null)">
+                    <span>Son teklif:&nbsp;</span>
+                    <span class="son-teklif-ilan" id="son-teklif-ilan">@Model.SonTeklif?.Muzayede.Baslik</span>
+                    <span>, <span id="son-teklif-tutar">@Model.SonTeklif?.Tutar.ToString("N0", tr) ₺</span>, <span id="son-teklif-zaman"></span></span>
+                </p>
+            </div>
             @foreach (var kart in Model.Kapananlar.Skip(1))
             {
                 var ilan = kart.Ilan;
-                <a class="sirada-satir" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
+                <a class="sirada-satir" data-ilan="@ilan.MuzayedeId" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
                     <span class="sirada-resim">
                         <partial name="_IlanResmi" model="kart.Kapak" />
                     </span>
                     <span class="sirada-ad"><span>@ilan.Baslik</span><small>@kart.AltSatir</small></span>
                     <span class="sirada-sehir">@ilan.Sehir</span>
-                    <span class="sirada-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
+                    <span class="sirada-fiyat" data-ilan-fiyat>@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
                     <span class="sirada-sure geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")"></span>
                 </a>
             }
@@ -121,7 +130,7 @@
 
     @if (Model.OneCikanlar.Any())
     {
-        <section aria-labelledby="one-cikan-baslik">
+        <section id="cok-teklif-alanlar" data-canli-bolum aria-labelledby="one-cikan-baslik">
             <div class="ana-bolum-ust">
                 <h2 class="ana-alt-baslik" id="one-cikan-baslik">Çok teklif alan araçlar</h2>
                 <a class="ana-bolum-link" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@Model.UstKategoriler.FirstOrDefault(k => k.AracKategorisiMi)?.KategoriId">Tüm araçlar</a>

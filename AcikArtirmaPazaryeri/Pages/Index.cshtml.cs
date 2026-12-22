@@ -21,6 +21,9 @@ namespace AcikArtirmaPazaryeri.Pages
         // Bitişi en yakın 6 açık müzayede: ilki lot fişi, kalanı "Sıradakiler"
         public List<IlanKarti> Kapananlar { get; set; } = new();
 
+        // "Sıradakiler" başlığının yanındaki satır
+        public Teklif? SonTeklif { get; set; }
+
         // Çok teklif alan araçlar: en çok teklif alan 4 açık araç ilanı (Kapananlar'dakiler hariç)
         public List<IlanKarti> OneCikanlar { get; set; } = new();
 
@@ -47,6 +50,12 @@ namespace AcikArtirmaPazaryeri.Pages
                 .AsSplitQuery()
                 .ToListAsync();
             var kapananIdler = Kapananlar.Select(k => k.Ilan.MuzayedeId).ToList();
+
+            SonTeklif = await _context.Teklifler
+                .Include(t => t.Muzayede)
+                .Where(t => t.Muzayede.Durum == MuzayedeDurumu.Aktif)
+                .OrderByDescending(t => t.Zaman).ThenByDescending(t => t.TeklifId)
+                .FirstOrDefaultAsync();
 
             // Araç ilanları, teklif sayısına göre
             var oneCikanIdler = await aciklar

@@ -256,7 +256,7 @@
                         @foreach (var kart in Model.Ilanlar)
                         {
                             var ilan = kart.Ilan;
-                            <div class="katalog-satir" role="row" data-sayac-kart>
+                            <div class="katalog-satir" role="row" data-sayac-kart data-ilan="@ilan.MuzayedeId">
                                 <span class="katalog-lot" role="cell">@kart.Lot</span>
                                 <span class="katalog-baslik" role="cell">
                                     <a asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">@ilan.Baslik</a>
@@ -264,8 +264,8 @@
                                 </span>
                                 <span class="katalog-sehir" role="cell">@ilan.Sehir</span>
                                 <span class="katalog-fiyat" role="cell">
-                                    <strong>@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
-                                    <span>@kart.TeklifSayisi teklif</span>
+                                    <strong data-ilan-fiyat>@Para(ilan.GuncelFiyat ?? ilan.BaslangicFiyati) ₺</strong>
+                                    <span data-ilan-teklif>@kart.TeklifSayisi teklif</span>
                                 </span>
                                 <span class="katalog-sure" role="cell">
                                     <span class="geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")">—</span>

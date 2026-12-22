@@ -336,6 +336,17 @@ namespace AcikArtirmaPazaryeri.Servisler
                 rezervKarsilandi = muzayede.RezervFiyati == null ? (bool?)null : MuzayedeKapatmaServisi.RezervKarsilandi(muzayede)
             });
 
+            // Ana sayfa ve liste için kısa özet
+            await _hub.Clients.Group(MuzayedeHub.GenelGrup).SendAsync("GenelTeklif", new
+            {
+                muzayedeId = muzayede.MuzayedeId,
+                baslik = muzayede.Baslik,
+                tutar = teklif.Tutar,
+                teklifSayisi,
+                zaman = teklif.Zaman,
+                bitisZamani = muzayede.BitisZamani
+            });
+
             if (oncekiEnYuksek != null && oncekiEnYuksek != teklif.KullaniciId)
             {
                 await _hub.Clients.User(oncekiEnYuksek).SendAsync("TeklifinizGecildi", new
