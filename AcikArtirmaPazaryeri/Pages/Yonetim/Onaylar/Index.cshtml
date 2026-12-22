@@ -2,7 +2,7 @@
 @model AcikArtirmaPazaryeri.Pages.Yonetim.Onaylar.IndexModel
 @using System.Globalization
 @using AcikArtirmaPazaryeri.Models
-@using static AcikArtirmaPazaryeri.Pages.Yonetim.Onaylar.IndexModel
+@using AcikArtirmaPazaryeri.Servisler
 @{
     ViewData["Title"] = "Onay Masası";
     var tr = CultureInfo.GetCultureInfo("tr-TR");
@@ -155,7 +155,7 @@
     <section class="son-kararlar">
         <div class="son-kararlar-ust">
             <h2 class="detay-bolum-baslik">Son kararlar</h2>
-            <span class="son-kararlar-not">Hepsi ✓ ve satıcı güvenilirse otomatik onaylanır.</span>
+            <span class="son-kararlar-not">Kontrollerin hepsi ✓ olan ilanlar otomatik onaylanır.</span>
         </div>
         @if (Model.SonKararlar.Count == 0)
         {

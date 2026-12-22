@@ -76,6 +76,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddHttpClient<VinServisi>();
 builder.Services.AddScoped<TeklifServisi>();
+builder.Services.AddScoped<OnayServisi>();
 // Süresi dolan müzayedeleri arka planda kapatır (Satildi / Satilmadi, kazanan).
 builder.Services.AddHostedService<MuzayedeKapatmaServisi>();
 
