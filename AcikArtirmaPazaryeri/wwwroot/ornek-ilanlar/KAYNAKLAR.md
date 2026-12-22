@@ -1,6 +1,6 @@
 # Örnek ilan fotoğrafları — kaynaklar
 
-Fotoğraflar Wikimedia Commons ve Openverse (Flickr vb.) üzerinden, yalnızca CC0 / kamu malı / CC BY / CC BY-SA lisanslı olanlardan alındı. Genişlikleri en fazla 1200 px olacak şekilde küçültüldü.
+Fotoğraflar Wikimedia Commons ve Openverse (Flickr vb.) üzerinden, yalnızca CC0 / kamu malı / CC BY / CC BY-SA lisanslı olanlardan alındı. Pexels'ten alınanlar [Pexels lisansı](https://www.pexels.com/license/) ile kullanılıyor (ücretsiz, kaynak gösterme zorunluluğu yok; yazarlar yine de aşağıda). Genişlikleri en fazla 1200 px olacak şekilde küçültüldü.
 
 | dosya | kaynak sayfası URL | yazar | lisans |
 |---|---|---|---|
@@ -94,3 +94,108 @@ Fotoğraflar Wikimedia Commons ve Openverse (Flickr vb.) üzerinden, yalnızca C
 | dvd-1.jpg | https://www.flickr.com/photos/92461652@N07/40723930454 | AntMan3001 | CC BY-SA 2.0 |
 | strat-1.jpg | https://www.flickr.com/photos/41894185093@N01/3397238567 | Jon_Aquino | CC BY 2.0 |
 | bianchi-1.jpg | https://www.flickr.com/photos/96073201@N02/35085134243 | Ziggy_62 | Public domain |
+| 3008-2.jpg | https://www.pexels.com/photo/29036739/ | mlkbnl | Pexels lisansı |
+| doblo-1.jpg | https://www.pexels.com/photo/11911875/ | matreding | Pexels lisansı |
+| jetski-1.jpg | https://www.pexels.com/photo/11481548/ | Matias Mango | Pexels lisansı |
+| cekme-1.jpg | https://www.pexels.com/photo/3927311/ | Engin Akyurt | Pexels lisansı |
+| cforce-1.jpg | https://www.pexels.com/photo/19378292/ | sedendurmaz | Pexels lisansı |
+| sportsman-1.jpg | https://www.pexels.com/photo/19133792/ | Amar | Pexels lisansı |
+| maverick-1.jpg | https://www.pexels.com/photo/29548902/ | Nikita Volodko | Pexels lisansı |
+| zenbook-1.jpg | https://www.pexels.com/photo/39481201/ | cicosvk | Pexels lisansı |
+| s23-1.jpg | https://www.pexels.com/photo/16149966/ | Rubaitul Azad | Pexels lisansı |
+| iphone15-1.jpg | https://www.pexels.com/photo/18525574/ | Zana Latif | Pexels lisansı |
+| x100v-1.jpg | https://www.pexels.com/photo/32203082/ | irfansimsar | Pexels lisansı |
+| lgoled-1.jpg | https://www.pexels.com/photo/6020432/ | yair-elgazar | Pexels lisansı |
+| samsungtv-1.jpg | https://www.pexels.com/photo/12285888/ | dada_design | Pexels lisansı |
+| supurge-1.jpg | https://www.pexels.com/photo/12167653/ | Vedat Oncelik | Pexels lisansı |
+| supurge-2.jpg | https://www.pexels.com/photo/12167649/ | Vedat Oncelik | Pexels lisansı |
+| delonghi-1.jpg | https://www.pexels.com/photo/14764710/ | Dogu Tuncer | Pexels lisansı |
+| multimetre-1.jpg | https://www.pexels.com/photo/4398314/ | willquezada | Pexels lisansı |
+| omega-1.jpg | https://www.pexels.com/photo/13002023/ | nata | Pexels lisansı |
+| tissot-1.jpg | https://www.pexels.com/photo/39640289/ | Alan Krantas | Pexels lisansı |
+| gramofon-1.jpg | https://www.pexels.com/photo/12236822/ | Diana ✨ | Pexels lisansı |
+| sahan-1.jpg | https://www.pexels.com/photo/34638100/ | mk-photos | Pexels lisansı |
+| paralar-1.jpg | https://www.pexels.com/photo/28171523/ | Yaşar Başkurt | Pexels lisansı |
+| berjer-1.jpg | https://www.pexels.com/photo/6274241/ | Vasiliy Skuratov | Pexels lisansı |
+| lambader-1.jpg | https://www.pexels.com/photo/12543225/ | Petra G | Pexels lisansı |
+| matkap-1.jpg | https://www.pexels.com/photo/30413428/ | christina99999 | Pexels lisansı |
+| rattan-1.jpg | https://www.pexels.com/photo/6430742/ | Skylar Kang | Pexels lisansı |
+| ofiskoltuk-1.jpg | https://www.pexels.com/photo/31236089/ | AEN Studio | Pexels lisansı |
+| yazici-1.jpg | https://www.pexels.com/photo/11833899/ | Engin Akyurt | Pexels lisansı |
+| bebekarabasi-1.jpg | https://www.pexels.com/photo/11066654/ | Daria Andrievskaya | Pexels lisansı |
+| besik-1.jpg | https://www.pexels.com/photo/3958952/ | Curtis Adams | Pexels lisansı |
+| otokoltugu-1.jpg | https://www.pexels.com/photo/36552331/ | charlotteblackcarservice | Pexels lisansı |
+| palto-1.jpg | https://www.pexels.com/photo/36180263/ | Eliezer Muller | Pexels lisansı |
+| dericeket-1.jpg | https://www.pexels.com/photo/37595197/ | bertoli | Pexels lisansı |
+| kolye-1.jpg | https://www.pexels.com/photo/12194264/ | Melike B | Pexels lisansı |
+| telkari-1.jpg | https://www.pexels.com/photo/5409533/ | visk-clicks | Pexels lisansı |
+| tren-1.jpg | https://www.pexels.com/photo/15250000/ | Vladimir Srajber | Pexels lisansı |
+| harrypotter-1.jpg | https://www.pexels.com/photo/19905623/ | Book Hut | Pexels lisansı |
+| hayat-1.jpg | https://www.pexels.com/photo/11669849/ | Fatma Çekmez | Pexels lisansı |
+| piyano-1.jpg | https://www.pexels.com/photo/6671604/ | Tima Miroshnichenko | Pexels lisansı |
+| baglama-1.jpg | https://www.pexels.com/photo/39635247/ | pembegull | Pexels lisansı |
+| kosubandi-1.jpg | https://www.pexels.com/photo/4716814/ | Denys Gromov | Pexels lisansı |
+| dambil-1.jpg | https://www.pexels.com/photo/40750083/ | artmondday _ | Pexels lisansı |
+| berber-1.jpg | https://www.pexels.com/photo/13138476/ | Marvin Sacdalan | Pexels lisansı |
+| akvaryum-1.jpg | https://www.pexels.com/photo/40935355/ | DigitalPixel Plus | Pexels lisansı |
+| 3dyazici-1.jpg | https://www.pexels.com/photo/12698667/ | introspectivedsgn | Pexels lisansı |
+| passat-1.jpg | https://www.pexels.com/photo/11490451/ | Kadir Akman | Pexels lisansı |
+| passat-2.jpg | https://www.pexels.com/photo/11490480/ | Kadir Akman | Pexels lisansı |
+| bmw320d-1.jpg | https://www.pexels.com/photo/14776717/ | framesbyambro | Pexels lisansı |
+| bmw320i-1.jpg | https://www.pexels.com/photo/28522339/ | hrk-gallery | Pexels lisansı |
+| audia4-1.jpg | https://www.pexels.com/photo/30164532/ | vladtsankov | Pexels lisansı |
+| octavia-1.jpg | https://www.pexels.com/photo/19244016/ | kunal-jpeg | Pexels lisansı |
+| sportage-1.jpg | https://www.pexels.com/photo/27286179/ | mikebird | Pexels lisansı |
+| sportage-2.jpg | https://www.pexels.com/photo/27284257/ | mikebird | Pexels lisansı |
+| xc60-1.jpg | https://www.pexels.com/photo/37029507/ | chipi1189 | Pexels lisansı |
+| modely-1.jpg | https://www.pexels.com/photo/15089585/ | alliefeeley | Pexels lisansı |
+| pcxgri-1.jpg | https://www.pexels.com/photo/19013349/ | Kamer Değirmenci | Pexels lisansı |
+| vespakirmizi-1.jpg | https://www.pexels.com/photo/11189801/ | louisartsstudio | Pexels lisansı |
+| raptor-1.jpg | https://www.pexels.com/photo/20340288/ | Joaquin Delgado | Pexels lisansı |
+| beneteau-1.jpg | https://www.pexels.com/photo/28725241/ | Neslihan | Pexels lisansı |
+| sandal-1.jpg | https://www.pexels.com/photo/32449635/ | Hasan Utku Sala | Pexels lisansı |
+| sismebot-1.jpg | https://www.pexels.com/photo/11569198/ | polknec | Pexels lisansı |
+| karavaneski-1.jpg | https://www.pexels.com/photo/4666673/ | Shane Aldendorff | Pexels lisansı |
+| t2-1.jpg | https://www.pexels.com/photo/19213422/ | Masood Aslami | Pexels lisansı |
+| mini-1.jpg | https://www.pexels.com/photo/38424278/ | oleksiy | Pexels lisansı |
+| mustang-1.jpg | https://www.pexels.com/photo/32957941/ | Jean-Marc Bonnel | Pexels lisansı |
+| e30-1.jpg | https://www.pexels.com/photo/23523351/ | louis_ftn_ | Pexels lisansı |
+| mxmaster-1.jpg | https://www.pexels.com/photo/7006951/ | Jonathan Borba | Pexels lisansı |
+| applewatch-1.jpg | https://www.pexels.com/photo/31406903/ | Deise Elen | Pexels lisansı |
+| ae1-1.jpg | https://www.pexels.com/photo/39078962/ | Leyva | Pexels lisansı |
+| djimini-1.jpg | https://www.pexels.com/photo/13456575/ | Wassim Ahmed | Pexels lisansı |
+| projeksiyon-1.jpg | https://www.pexels.com/photo/31261076/ | Nick Dimitrov | Pexels lisansı |
+| pikap-1.jpg | https://www.pexels.com/photo/12302447/ | Irina P | Pexels lisansı |
+| mikser-1.jpg | https://www.pexels.com/photo/6996340/ | Pavel Danilyuk | Pexels lisansı |
+| mikser-2.jpg | https://www.pexels.com/photo/6996330/ | Pavel Danilyuk | Pexels lisansı |
+| robot-1.jpg | https://www.pexels.com/photo/8566426/ | Kindel Media | Pexels lisansı |
+| icona-1.jpg | https://www.pexels.com/photo/32206208/ | Seljan Salim | Pexels lisansı |
+| dedica-1.jpg | https://www.pexels.com/photo/10078423/ | mlkbnl | Pexels lisansı |
+| gameboy-1.jpg | https://www.pexels.com/photo/19658253/ | William Warby | Pexels lisansı |
+| gbcolor-1.jpg | https://www.pexels.com/photo/2263815/ | jibarofoto | Pexels lisansı |
+| lehim-1.jpg | https://www.pexels.com/photo/6755060/ | Tima Miroshnichenko | Pexels lisansı |
+| rpi-1.jpg | https://www.pexels.com/photo/10635975/ | Mathias Wouters | Pexels lisansı |
+| datejust-1.jpg | https://www.pexels.com/photo/4276458/ | Lehel | Pexels lisansı |
+| speedmaster-1.jpg | https://www.pexels.com/photo/35163502/ | Ian Gabaraev | Pexels lisansı |
+| cepsaati-1.jpg | https://www.pexels.com/photo/10976862/ | menesanlamaz | Pexels lisansı |
+| singer-1.jpg | https://www.pexels.com/photo/33952439/ | Zulfugar Karimov | Pexels lisansı |
+| semaver-1.jpg | https://www.pexels.com/photo/40010836/ | irrabagon | Pexels lisansı |
+| royal-1.jpg | https://www.pexels.com/photo/40021199/ | Soc Nang Dong | Pexels lisansı |
+| daktiloyesil-1.jpg | https://www.pexels.com/photo/5993641/ | Karola G | Pexels lisansı |
+| chesterfield-1.jpg | https://www.pexels.com/photo/17709301/ | Sıla Yılmaz | Pexels lisansı |
+| ayaklisaat-1.jpg | https://www.pexels.com/photo/34880907/ | strannik-sk | Pexels lisansı |
+| masalambasi-1.jpg | https://www.pexels.com/photo/38933767/ | Muhtelifane | Pexels lisansı |
+| testere-1.jpg | https://www.pexels.com/photo/7255503/ | Ezequiel Guerrero | Pexels lisansı |
+| parker-1.jpg | https://www.pexels.com/photo/1090680/ | Sahil Kharbanda | Pexels lisansı |
+| retroaraba-1.jpg | https://www.pexels.com/photo/9405999/ | Volker Thimm | Pexels lisansı |
+| canta-1.jpg | https://www.pexels.com/photo/1152077/ | geyonk | Pexels lisansı |
+| inci-1.jpg | https://www.pexels.com/photo/36854160/ | tinypearl-xoxo | Pexels lisansı |
+| oyuncakaraba-1.jpg | https://www.pexels.com/photo/41254542/ | Zarni Thu | Pexels lisansı |
+| satranc-1.jpg | https://www.pexels.com/photo/37303752/ | Jueon Kim | Pexels lisansı |
+| marvel-1.jpg | https://www.pexels.com/photo/7524996/ | introspectivedsgn | Pexels lisansı |
+| ciltli-1.jpg | https://www.pexels.com/photo/33352856/ | Antonio Mena | Pexels lisansı |
+| davul-1.jpg | https://www.pexels.com/photo/7802303/ | Pavel Danilyuk | Pexels lisansı |
+| dagbisikleti-1.jpg | https://www.pexels.com/photo/13719340/ | Allan Carvalho | Pexels lisansı |
+| cadir-1.jpg | https://www.pexels.com/photo/10762666/ | lureofadventure | Pexels lisansı |
+| altigen-1.jpg | https://www.pexels.com/photo/7187878/ | RDNE Stock project | Pexels lisansı |
+| teleskop-1.jpg | https://www.pexels.com/photo/3915455/ | yatz-terix | Pexels lisansı |

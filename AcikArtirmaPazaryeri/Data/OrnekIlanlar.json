@@ -353,8 +353,7 @@
    "kalanSaat": 96,
    "baslayaliSaat": 20,
    "fotograflar": [
-    "megane-1.jpg",
-    "megane-2.jpg"
+    "megane-1.jpg"
    ],
    "arac": {
     "marka": "Renault",
@@ -596,7 +595,7 @@
     "yakit": "Dizel",
     "vites": "Otomatik",
     "kasa": "SUV",
-    "renk": "Gri",
+    "renk": "Kırmızı",
     "ekspertiz": {},
     "ekspertizYok": false,
     "sasiNo": "VF3R9879L7GJ3K74F"
@@ -708,8 +707,7 @@
    "kalanSaat": 52,
    "baslayaliSaat": 20,
    "fotograflar": [
-    "pcx-1.jpg",
-    "pcx-2.jpg"
+    "pcx-1.jpg"
    ],
    "arac": {
     "marka": "Honda",
@@ -763,14 +761,13 @@
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
    "baslik": "2020 Vespa Primavera 150",
-   "aciklama": "Pastel mavi Vespa'm yeni sahibini arıyor 💙 Ön sepet ve windshield var. Sadece Moda–Kadıköy arası kullanıldı. Her yıl servis bakımlı. Çok fotojenik, Instagram'da ne kadar sevildiğini anlatamam 😄",
+   "aciklama": "Krem rengi Vespa'm yeni sahibini arıyor 💛 Arka çantası var. Sadece Moda–Kadıköy arası kullanıldı. Her yıl servis bakımlı. Çok fotojenik, Instagram'da ne kadar sevildiğini anlatamam 😄",
    "baslangicFiyati": 165000,
    "minimumArtis": 1000,
    "rezervFiyati": 185000,
    "kalanSaat": 96,
    "baslayaliSaat": 10,
    "fotograflar": [
-    "vespa-1.jpg",
     "vespa-2.jpg"
    ],
    "arac": {
@@ -782,7 +779,7 @@
     "yakit": "Benzin",
     "vites": "Otomatik",
     "kasa": "Motosiklet",
-    "renk": "Mavi",
+    "renk": "Bej",
     "ekspertiz": {},
     "ekspertizYok": true,
     "sasiNo": "ZAPYT2RLVA5THL1VG"
@@ -801,8 +798,7 @@
    "kalanSaat": 192,
    "baslayaliSaat": 40,
    "fotograflar": [
-    "africa-1.jpg",
-    "africa-2.jpg"
+    "africa-1.jpg"
    ],
    "arac": {
     "marka": "Honda",
@@ -929,7 +925,6 @@
    "kalanSaat": 168,
    "baslayaliSaat": 30,
    "fotograflar": [
-    "transit-1.jpg",
     "transit-2.jpg"
    ],
    "arac": {
@@ -955,23 +950,22 @@
    "kategori": "Ticari Araçlar",
    "sehir": "Antalya",
    "urunDurumu": "IkinciEl",
-   "baslik": "2016 Fiat Fiorino 1.3 Multijet Panelvan",
-   "aciklama": "Dükkan aracı. Her gün çalıştı ama bakımı aksatmadım. Kasa içi kaplamalı. 2 parça boya. Motor sağlam. Pazarlık yok.",
-   "baslangicFiyati": 395000,
+   "baslik": "2009 Fiat Doblo Cargo 1.3 Multijet",
+   "aciklama": "Dükkan aracı. Her gün çalıştı ama bakımı aksatmadım. Kasa içi kaplamalı, tavanda merdiven taşıyıcı var. 2 parça boya. Motor sağlam. Pazarlık yok.",
+   "baslangicFiyati": 285000,
    "minimumArtis": 2500,
-   "rezervFiyati": 440000,
+   "rezervFiyati": 320000,
    "kalanSaat": 26,
    "baslayaliSaat": 30,
    "fotograflar": [
-    "fiorino-1.jpg",
-    "fiorino-2.jpg"
+    "doblo-1.jpg"
    ],
    "arac": {
     "marka": "Fiat",
-    "model": "Fiorino",
-    "paket": "1.3 Multijet Panelvan",
-    "yil": 2016,
-    "km": 256000,
+    "model": "Doblo",
+    "paket": "Cargo 1.3 Multijet",
+    "yil": 2009,
+    "km": 318000,
     "yakit": "Dizel",
     "vites": "Manuel",
     "kasa": "Minivan",
@@ -1031,7 +1025,6 @@
    "kalanSaat": 264,
    "baslayaliSaat": 60,
    "fotograflar": [
-    "yelkenli-1.jpg",
     "yelkenli-2.jpg"
    ],
    "arac": null
@@ -1041,16 +1034,15 @@
    "kategori": "Deniz Araçları",
    "sehir": "Antalya",
    "urunDurumu": "IkinciEl",
-   "baslik": "5,5 m Fiber Balıkçı Teknesi + Yamaha 40 HP",
-   "aciklama": "Kaş'ta bağlı. Motor 2019 model 40 beygir. Ruhsatlı. Römork dahil değil. Gelen görsün.",
+   "baslik": "8 m Ahşap Balıkçı Teknesi (Kamaralı)",
+   "aciklama": "Kaş'ta bağlı. Dizel motoru var, çalışıyor. Ruhsatlı. Kamarası kuru. Boya ister. Gelen görsün.",
    "baslangicFiyati": 385000,
    "minimumArtis": 2500,
    "rezervFiyati": null,
    "kalanSaat": 80,
    "baslayaliSaat": 20,
    "fotograflar": [
-    "balikci-1.jpg",
-    "balikci-2.jpg"
+    "balikci-1.jpg"
    ],
    "arac": null
   },
@@ -1059,11 +1051,11 @@
    "kategori": "Deniz Araçları",
    "sehir": "İzmir",
    "urunDurumu": "IkinciEl",
-   "baslik": "2021 Sea-Doo Spark Trixx Jet Ski",
-   "aciklama": "2 kişilik spark trixx, 90 hp. sadece 45 saatte, 3 yaz kullandık. römorku ve brandası var. çeşme'de görülebilir. kış geldi bakmaya vakit yok, satıyorum",
-   "baslangicFiyati": 420000,
+   "baslik": "2008 Yamaha WaveRunner Jet Ski",
+   "aciklama": "3 kişilik yamaha waverunner. eski ama motoru sağlam, her yaz başı bakımı yapıldı. römorku ve brandası var. çeşme'de görülebilir. kış geldi bakmaya vakit yok, satıyorum",
+   "baslangicFiyati": 185000,
    "minimumArtis": 2500,
-   "rezervFiyati": 470000,
+   "rezervFiyati": 210000,
    "kalanSaat": 48,
    "baslayaliSaat": 10,
    "fotograflar": [
@@ -1352,7 +1344,7 @@
     "yakit": "Benzin",
     "vites": "Otomatik",
     "kasa": "Diger",
-    "renk": "Yeşil",
+    "renk": "Turuncu",
     "ekspertiz": {},
     "ekspertizYok": true,
     "sasiNo": "LCEP4Y55Z0PSZPR51"
@@ -1382,7 +1374,7 @@
     "yakit": "Benzin",
     "vites": "Otomatik",
     "kasa": "Diger",
-    "renk": "Kırmızı",
+    "renk": "Beyaz",
     "ekspertiz": {},
     "ekspertizYok": true,
     "sasiNo": "4XARV8BXKF6FRWVRD"
@@ -1392,30 +1384,30 @@
    "satici": "kuzey",
    "kategori": "UTV",
    "sehir": "İstanbul",
-   "urunDurumu": "Sıfır",
-   "baslik": "2025 CFMoto ZForce 950 Sport",
-   "aciklama": "Sıfır, kutusundan yeni çıkmış.\n- 2 kişilik, 80 HP V-Twin\n- 4x4, elektronik diferansiyel kilidi\n- Bayi garantili, ruhsat işlemleri tarafımızdan yapılır",
-   "baslangicFiyati": 720000,
-   "minimumArtis": 5000,
-   "rezervFiyati": 780000,
+   "urunDurumu": "IkinciEl",
+   "baslik": "2021 Can-Am Maverick X3 X rs Turbo",
+   "aciklama": "Off-road tutkunlarına\n- 2 kişilik, turbo motor, 4x4\n- Fox süspansiyon, tavan ve far takılı\n- 4.300 km, bütün bakımları yapıldı\n- Çamurda gezildi, şasede hasar yok",
+   "baslangicFiyati": 1150000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1290000,
    "kalanSaat": 192,
    "baslayaliSaat": -3,
    "fotograflar": [
-    "zforce-1.jpg"
+    "maverick-1.jpg"
    ],
    "arac": {
-    "marka": "CFMoto",
-    "model": "ZForce 950",
-    "paket": "Sport",
-    "yil": 2025,
-    "km": 0,
+    "marka": "Can-Am",
+    "model": "Maverick X3",
+    "paket": "X rs Turbo",
+    "yil": 2021,
+    "km": 4300,
     "yakit": "Benzin",
     "vites": "Otomatik",
     "kasa": "Diger",
     "renk": "Gri",
     "ekspertiz": {},
     "ekspertizYok": true,
-    "sasiNo": "LCEE9FBZ3YWF6UL7J"
+    "sasiNo": "3JBVVAX45MK7R2D83"
    }
   },
   {
@@ -1602,11 +1594,11 @@
    "kategori": "Cep Telefonu & Aksesuar",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "Samsung Galaxy S23 256 GB Lavanta",
-   "aciklama": "Lavanta renk S23 💜 Sadece 1 yıl kullandım, ekran koruyucu ilk günden beri takılı. Kamerası harika, gece çekimleri şahane. Kutu + orijinal kablo var. iPhone'a geçtiğim için satıyorum.",
-   "baslangicFiyati": 22000,
-   "minimumArtis": 250,
-   "rezervFiyati": 25500,
+   "baslik": "Samsung Galaxy S23 Ultra 256 GB Krem",
+   "aciklama": "Krem renk S23 Ultra 🤍 Sadece 1 yıl kullandım, ekran koruyucu ilk günden beri takılı. Kamerası harika, gece çekimleri şahane. S Pen'i içinde, kutu + orijinal kablo var. iPhone'a geçtiğim için satıyorum.",
+   "baslangicFiyati": 31000,
+   "minimumArtis": 500,
+   "rezervFiyati": 35500,
    "kalanSaat": 50,
    "baslayaliSaat": 12,
    "fotograflar": [
@@ -1678,8 +1670,7 @@
    "kalanSaat": 149,
    "baslayaliSaat": 36,
    "fotograflar": [
-    "a7iii-1.jpg",
-    "a7iii-2.jpg"
+    "a7iii-1.jpg"
    ],
    "arac": null
   },
@@ -1706,7 +1697,7 @@
    "sehir": "Samsun",
    "urunDurumu": "IkinciEl",
    "baslik": "LG OLED55C24 55\" 4K OLED TV",
-   "aciklama": "Evi taşıdık, yeni salonda daha büyük TV aldık. 2 yıllık, yanma (burn-in) yok, ekran kusursuz. Orijinal kumanda ve ayaklarıyla birlikte. Samsun'da elden teslim, kargo riskli olduğu için göndermiyorum.",
+   "aciklama": "Evi taşıdık, yeni salonda daha büyük TV aldık. 2 yıllık, yanma (burn-in) yok, ekran kusursuz. Orijinal kumanda, ayak ve duvar aparatıyla birlikte (soundbar dahil değil). Samsun'da elden teslim, kargo riskli olduğu için göndermiyorum.",
    "baslangicFiyati": 32000,
    "minimumArtis": 500,
    "rezervFiyati": 37000,
@@ -1756,15 +1747,16 @@
    "kategori": "Elektrikli Ev Aletleri",
    "sehir": "Bursa",
    "urunDurumu": "IkinciEl",
-   "baslik": "Dyson V11 Absolute Kablosuz Süpürge",
+   "baslik": "Kablosuz Dikey Süpürge (Bronz)",
    "aciklama": "Çok iyi çeken bir süpürge, bataryası hâlâ 45 dk gidiyor. Bütün başlıkları ve duvar askısı var. Daha büyük bir model aldığımız için satıyorum. Filtresi yıkandı, tertemiz.",
-   "baslangicFiyati": 12500,
-   "minimumArtis": 250,
-   "rezervFiyati": 14500,
+   "baslangicFiyati": 4200,
+   "minimumArtis": 100,
+   "rezervFiyati": 5000,
    "kalanSaat": 78,
    "baslayaliSaat": 15,
    "fotograflar": [
-    "dyson-1.jpg"
+    "supurge-1.jpg",
+    "supurge-2.jpg"
    ],
    "arac": null
   },
@@ -1875,15 +1867,15 @@
    "kategori": "Teknik Elektronik",
    "sehir": "Antalya",
    "urunDurumu": "IkinciEl",
-   "baslik": "Fluke 117 Multimetre",
-   "aciklama": "Elektrikçiyim. Yedek aldım, kullanılmadı sayılır. Çanta ile beraber. Orijinal.",
-   "baslangicFiyati": 6000,
-   "minimumArtis": 250,
+   "baslik": "Dijital Multimetre (Kırmızı Koruma Kılıflı)",
+   "aciklama": "Elektrikçiyim. Yenisini aldım, bu yedekte kaldı. Problar üstünde, pili yeni. Ölçümü doğru.",
+   "baslangicFiyati": 900,
+   "minimumArtis": 25,
    "rezervFiyati": null,
    "kalanSaat": 54,
    "baslayaliSaat": 12,
    "fotograflar": [
-    "fluke-1.jpg"
+    "multimetre-1.jpg"
    ],
    "arac": null
   },
@@ -1909,11 +1901,11 @@
    "kategori": "Saat",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "1964 Omega Seamaster Otomatik (Cal. 552)",
-   "aciklama": "Efendim, dükkânımıza gelen bu Seamaster 1964 imalatıdır. Kalibre 552, 24 taşlı. Kadran orijinaldir, restore edilmemiştir; kasada yaşına uygun ufak izler mevcuttur. Saat ustamız tarafından bakımı yapılmış olup günlük ±8 saniye ile çalışmaktadır. Çukurcuma'daki mağazamızda görebilirsiniz.",
-   "baslangicFiyati": 62000,
-   "minimumArtis": 1000,
-   "rezervFiyati": 72000,
+   "baslik": "Omega Seamaster 300 Master Co-Axial 41 mm",
+   "aciklama": "Efendim, dükkânımıza gelen bu Seamaster 300, 41 mm çelik kasalı, seramik bezellidir. Kahverengi deri kayışı sonradan takılmıştır, çelik bileziği de yanında verilir. Kasada kullanıma uygun ufak izler mevcuttur. Çukurcuma'daki mağazamızda görebilirsiniz.",
+   "baslangicFiyati": 235000,
+   "minimumArtis": 2500,
+   "rezervFiyati": 265000,
    "kalanSaat": 218,
    "baslayaliSaat": 50,
    "fotograflar": [
@@ -1943,7 +1935,7 @@
    "kategori": "Saat",
    "sehir": "Samsun",
    "urunDurumu": "AzKullanilmis",
-   "baslik": "Tissot PRX Powermatic 80 40 mm Mavi Kadran",
+   "baslik": "Tissot PRX Powermatic 80 40 mm Gri Kadran",
    "aciklama": "Düğün hediyesiydi, çok az taktım çünkü iş yerinde akıllı saat kullanıyorum. Garanti belgesi ve kutusu mevcut. Bilezik ayarı yapıldı, sökülen baklalar da veriliyor.",
    "baslangicFiyati": 24000,
    "minimumArtis": 500,
@@ -1977,8 +1969,8 @@
    "kategori": "Antika",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "His Master's Voice Kurmalı Gramofon (1930'lar)",
-   "aciklama": "Efendim, kurmalı portatif gramofon, 1930'lu yıllar İngiliz imalatı. Mekanizması çalışır vaziyettedir, iğne kutusu ve 4 adet taş plak hediyedir. Deri kaplamada yaşına uygun aşınmalar vardır. Koleksiyonunuza nadide bir parça.",
+   "baslik": "Borulu Kurmalı Gramofon (1930'lar)",
+   "aciklama": "Efendim, pirinç borulu, oyma ahşap kasalı kurmalı gramofondur. Mekanizması çalışır vaziyettedir, iğne kutusu ve 4 adet taş plak hediyedir. Ahşabında yaşına uygun aşınmalar vardır. Koleksiyonunuza nadide bir parça.",
    "baslangicFiyati": 18500,
    "minimumArtis": 500,
    "rezervFiyati": 22000,
@@ -1994,8 +1986,8 @@
    "kategori": "Antika",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "Osmanlı Dönemi Kalaylı Bakır Sahan (19. yy)",
-   "aciklama": "Efendim, 19. yüzyıl sonuna tarihlenen, üzerinde kazıma bitki motifleri bulunan bakır sahandır. Çap 34 cm. Dibinde okunaklı olmayan bir mühür vardır. Kalayı yenilenmiştir.",
+   "baslik": "Eski Bakır Kap Takımı (6 Parça)",
+   "aciklama": "Efendim, köyden toplanmış, dövme bakır kap takımıdır. En büyüğünün çapı 34 cm. İkisinin kalayı yenilenmiştir, diğerleri süs için uygundur. Takım bozulmaz.",
    "baslangicFiyati": 7500,
    "minimumArtis": 250,
    "rezervFiyati": 9000,
@@ -2011,8 +2003,8 @@
    "kategori": "Antika",
    "sehir": "Ankara",
    "urunDurumu": "IkinciEl",
-   "baslik": "Eski Türk Madeni Para Koleksiyonu (1934-1980, 120 adet)",
-   "aciklama": "BABAMDAN KALMA paralar... 1934den 1980e kadar kuruşlar liralar var. Bazıları gümüş. Albümle birlikte veriyorum tek tek satmıyorum. Ankara içi elden",
+   "baslik": "Eski Madeni Para Koleksiyonu (Bakır Tepsi Dolusu)",
+   "aciklama": "BABAMDAN KALMA paralar... yerli yabancı karışık, çoğu bakır ve bronz. Saymadım, birkaç yüz tane vardır. Tepsisiyle birlikte veriyorum tek tek satmıyorum. Ankara içi elden",
    "baslangicFiyati": 4500,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2062,8 +2054,8 @@
    "kategori": "Ev Dekorasyon",
    "sehir": "İstanbul",
    "urunDurumu": "AzKullanilmis",
-   "baslik": "Pirinç Ayaklı Lambader (Mid-Century)",
-   "aciklama": "Mid-century pirinç ayaklı lambader ✨ Ev konseptimi değiştirdim, buna yer kalmadı. Kumaş abajurlu, ampulü dahil. Çok şık durur.",
+   "baslik": "Pirinç Okuma Lambaderi (Mid-Century)",
+   "aciklama": "Mid-century pirinç okuma lambaderi ✨ Ev konseptimi değiştirdim, buna yer kalmadı. Kolu hareketli, ampulü dahil. Çok şık durur.",
    "baslangicFiyati": 4200,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2079,10 +2071,10 @@
    "kategori": "Bahçe & Yapı Market",
    "sehir": "Antalya",
    "urunDurumu": "IkinciEl",
-   "baslik": "Bosch Professional GSB 18V-55 Akülü Darbeli Matkap",
-   "aciklama": "2 akü 1 şarj. Çantalı. 1 yıllık. Sorunsuz.",
-   "baslangicFiyati": 4800,
-   "minimumArtis": 100,
+   "baslik": "Bosch Akülü Vidalama Matkap",
+   "aciklama": "2 akü 1 şarj. Tozlu görünür, işte kullandım. Sorunsuz.",
+   "baslangicFiyati": 1800,
+   "minimumArtis": 50,
    "rezervFiyati": null,
    "kalanSaat": 96,
    "baslayaliSaat": 18,
@@ -2113,10 +2105,10 @@
    "kategori": "Bahçe & Yapı Market",
    "sehir": "Samsun",
    "urunDurumu": "IkinciEl",
-   "baslik": "Rattan Bahçe Oturma Grubu (4 Kişilik + Sehpa)",
-   "aciklama": "Balkon için almıştık, yazın kullandık kışın içeri aldık. Minderler yıkanabilir, kılıfları çıkıyor. Cam sehpa dahil. Samsun Atakum'da elden teslim.",
-   "baslangicFiyati": 9000,
-   "minimumArtis": 250,
+   "baslik": "Rattan Bahçe Kanepesi (Minderli)",
+   "aciklama": "Balkon için almıştık, yazın kullandık kışın içeri aldık. Minderler yıkanabilir, kılıfları çıkıyor. 2 kişi rahat oturuyor. Samsun Atakum'da elden teslim.",
+   "baslangicFiyati": 5500,
+   "minimumArtis": 100,
    "rezervFiyati": null,
    "kalanSaat": 120,
    "baslayaliSaat": 26,
@@ -2147,10 +2139,10 @@
    "kategori": "Ofis & Kırtasiye",
    "sehir": "Ankara",
    "urunDurumu": "IkinciEl",
-   "baslik": "HP LaserJet Pro M404dn Lazer Yazıcı",
-   "aciklama": "Dükkânda kullandım kapattım. ÇİFT TARAFLI baskı yapıyor. Toneri yarı dolu. Kablosu var",
-   "baslangicFiyati": 4200,
-   "minimumArtis": 100,
+   "baslik": "Çok Fonksiyonlu Renkli Lazer Yazıcı",
+   "aciklama": "Dükkânda kullandım kapattım. Yazıcı, tarayıcı, fotokopi hepsi var. ÇİFT TARAFLI baskı yapıyor. Tonerler yarı dolu. Kablosu var",
+   "baslangicFiyati": 7500,
+   "minimumArtis": 250,
    "rezervFiyati": null,
    "kalanSaat": 74,
    "baslayaliSaat": 8,
@@ -2164,8 +2156,8 @@
    "kategori": "Anne & Bebek",
    "sehir": "Bursa",
    "urunDurumu": "IkinciEl",
-   "baslik": "Chicco Trio Travel Sistem Bebek Arabası",
-   "aciklama": "Kızım büyüdü, artık bebek arabasından inmek istiyor 🙂 Ana kucağı, puset ve portbebe takımı. Yağmurluğu ve çantası da var. Kumaşları yıkadım, tekerlekler sağlam. Sigara içilmeyen evden.",
+   "baslik": "Portbebeli Bebek Arabası (Sarı)",
+   "aciklama": "Kızım büyüdü, artık bebek arabasından inmek istiyor 🙂 Portbebesi ve puseti var, büyük tekerlekli, parkta rahat gidiyor. Yağmurluğu ve çantası da var. Kumaşları yıkadım, tekerlekler sağlam. Sigara içilmeyen evden.",
    "baslangicFiyati": 5500,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2181,8 +2173,8 @@
    "kategori": "Anne & Bebek",
    "sehir": "Bursa",
    "urunDurumu": "AzKullanilmis",
-   "baslik": "Ahşap Sallanır Beşik + Ortopedik Yatak",
-   "aciklama": "Doğal ahşap, boyasız beşik. Kilitlenebilir sallanma özelliği var. Ortopedik yatağı sadece 4 ay kullanıldı, alezli kullandık. Söküp verebilirim.",
+   "baslik": "Ahşap Bebek Karyolası + Ortopedik Yatak",
+   "aciklama": "Koyu ceviz renk ahşap karyola. Tabanı üç kademe ayarlanıyor. Ortopedik yatağı sadece 4 ay kullanıldı, alezli kullandık. Söküp verebilirim.",
    "baslangicFiyati": 3800,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2198,11 +2190,11 @@
    "kategori": "Anne & Bebek",
    "sehir": "Samsun",
    "urunDurumu": "IkinciEl",
-   "baslik": "Britax Römer Dualfix i-Size Oto Koltuğu",
-   "aciklama": "360 derece dönebilen, ISOFIX bağlantılı oto koltuğu. 0-4 yaş. Hiç kaza geçirmedi (bunu sormak çok önemli bence). Kılıfı yıkandı.",
-   "baslangicFiyati": 6500,
+   "baslik": "Graco Oto Koltuğu (Siyah Gri)",
+   "aciklama": "Bebeklikten 4 yaşa kadar kullanılabilen oto koltuğu. İki yana da bardaklığı var. Hiç kaza geçirmedi (bunu sormak çok önemli bence). Kılıfı yıkandı.",
+   "baslangicFiyati": 4200,
    "minimumArtis": 100,
-   "rezervFiyati": 7500,
+   "rezervFiyati": null,
    "kalanSaat": 56,
    "baslayaliSaat": 15,
    "fotograflar": [
@@ -2215,8 +2207,8 @@
    "kategori": "Giyim & Aksesuar",
    "sehir": "İstanbul",
    "urunDurumu": "AzKullanilmis",
-   "baslik": "Massimo Dutti Kaşmir Karışımlı Palto (Kadın, 38)",
-   "aciklama": "Bej kaşmir karışımlı palto, 38 beden 🤍 Sadece 3-4 kez giyildi, kuru temizlemeden yeni geldi. Etiketi sakladım. Çok zamansız bir parça.",
+   "baslik": "Kaşmir Karışımlı Camel Palto (Kadın, 38)",
+   "aciklama": "Camel rengi kaşmir karışımlı palto, 38 beden 🤍 Sadece 3-4 kez giyildi, kuru temizlemeden yeni geldi. Yanındaki kareli atkı hediye. Çok zamansız bir parça.",
    "baslangicFiyati": 5200,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2232,8 +2224,8 @@
    "kategori": "Giyim & Aksesuar",
    "sehir": "İzmir",
    "urunDurumu": "IkinciEl",
-   "baslik": "Hakiki Deri Biker Ceket (Erkek, L)",
-   "aciklama": "kuzu derisi biker ceket, L beden. 2 kış giydim, deri yumuşadı tam kıvamında. astarında yırtık yok",
+   "baslik": "Wrangler Deri Ceket (Erkek, L)",
+   "aciklama": "wrangler koyu renk deri ceket, L beden. 2 kış giydim, deri yumuşadı tam kıvamında. astarında yırtık yok",
    "baslangicFiyati": 4000,
    "minimumArtis": 100,
    "rezervFiyati": null,
@@ -2283,8 +2275,8 @@
    "kategori": "Takı & Mücevher",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "Gümüş Telkari Küpe (Midyat İşçiliği)",
-   "aciklama": "Efendim, 925 ayar gümüş Midyat telkari küpedir. Usta işidir, el yapımıdır. Hediye kutusunda gönderilir.",
+   "baslik": "Gümüş Küpe (El Kazıması)",
+   "aciklama": "Efendim, 925 ayar gümüş, el kazıması yaprak motifli küpedir. Usta işidir. Hediye kutusunda gönderilir.",
    "baslangicFiyati": 1800,
    "minimumArtis": 50,
    "rezervFiyati": null,
@@ -2368,10 +2360,10 @@
    "kategori": "Kitap, Dergi & Film",
    "sehir": "Eskişehir",
    "urunDurumu": "IkinciEl",
-   "baslik": "Harry Potter Serisi 7 Kitap (YKY, Türkçe)",
-   "aciklama": "lise yıllarımın serisi 🥹 7 kitap tam, YKY baskı. sayfaları sararmadı, sadece 4. kitabın kapağında ufak bir kıvrım var.",
-   "baslangicFiyati": 1400,
-   "minimumArtis": 50,
+   "baslik": "Harry Potter İngilizce 2 Kitap (Ciltli)",
+   "aciklama": "lise yıllarımın kitapları 🥹 5. ve 7. kitap, ingilizce, ciltli. şömizleri kayıp ama ciltleri sağlam, sayfaları sararmadı.",
+   "baslangicFiyati": 700,
+   "minimumArtis": 25,
    "rezervFiyati": null,
    "kalanSaat": 72,
    "baslayaliSaat": 15,
@@ -2385,10 +2377,10 @@
    "kategori": "Kitap, Dergi & Film",
    "sehir": "İstanbul",
    "urunDurumu": "IkinciEl",
-   "baslik": "Hayat Mecmuası 1962-1964 (48 Sayı)",
-   "aciklama": "Efendim, Hayat mecmuasının 1962-1964 yıllarına ait 48 sayısıdır. Kapaklar sağlamdır, bazı sayfalarda yaşına uygun sararma mevcuttur. Dönem reklamları ve fotoğraflarıyla eşsiz bir arşiv.",
-   "baslangicFiyati": 6500,
-   "minimumArtis": 250,
+   "baslik": "Eski Dergi Arşivi (40 Sayı)",
+   "aciklama": "Efendim, eski tarihli 40 sayılık dergi arşividir. Kapaklar sağlamdır, bazı sayfalarda yaşına uygun sararma mevcuttur. Dönem reklamları ve fotoğraflarıyla hoş bir arşiv.",
+   "baslangicFiyati": 2200,
+   "minimumArtis": 50,
    "rezervFiyati": null,
    "kalanSaat": 240,
    "baslayaliSaat": 45,
@@ -2436,8 +2428,8 @@
    "kategori": "Müzik",
    "sehir": "İstanbul",
    "urunDurumu": "AzKullanilmis",
-   "baslik": "Yamaha P-45 Dijital Piyano + Stand + Pedal",
-   "aciklama": "Merhaba, 88 tuşlu, ağırlıklı tuşlu Yamaha P-45. Ahşap X stand, sustain pedalı ve kulaklık hediyedir. Piyano dersine ara verdiğim için satıyorum. Çalışmayan tuş yoktur.",
+   "baslik": "88 Tuşlu Dijital Piyano + Stand",
+   "aciklama": "Merhaba, 88 tuşlu, ağırlıklı tuşlu dijital piyano. X stand, sustain pedalı ve kulaklık hediyedir. Piyano dersine ara verdiğim için satıyorum. Çalışmayan tuş yoktur.",
    "baslangicFiyati": 14500,
    "minimumArtis": 250,
    "rezervFiyati": 17000,
@@ -2470,7 +2462,7 @@
    "kategori": "Müzik",
    "sehir": "Ankara",
    "urunDurumu": "IkinciEl",
-   "baslik": "Kısa Sap Bağlama (Usta İşi, Dut Gövde)",
+   "baslik": "Bağlama (Usta İşi, Dut Gövde)",
    "aciklama": "USTA İŞİ BAĞLAMA... dut gövde ladin kapak. Sesi çok güzel. Kılıfı var. Torunum için almıştım çalmadı",
    "baslangicFiyati": 4500,
    "minimumArtis": 100,
@@ -2504,10 +2496,10 @@
    "kategori": "Spor",
    "sehir": "Samsun",
    "urunDurumu": "IkinciEl",
-   "baslik": "Katlanabilir Koşu Bandı (2,5 HP, 14 km/s)",
-   "aciklama": "Pandemide almıştık, kullanım az. Eğim ayarı ve nabız ölçer var. Katlanınca yatak altına bile sığıyor. Söküp kurmayı ben yapabilirim.",
-   "baslangicFiyati": 9500,
-   "minimumArtis": 250,
+   "baslik": "Profesyonel Koşu Bandı (Salon Tipi)",
+   "aciklama": "Spor salonumuzu yeniliyoruz, koşu bantlarından biri satılık. Eğim ayarı ve nabız ölçer var, bakımı düzenli yapıldı. Ağırdır, nakliyesi alıcıya ait. Fotoğraftakilerin en öndekidir.",
+   "baslangicFiyati": 38000,
+   "minimumArtis": 500,
    "rezervFiyati": null,
    "kalanSaat": 144,
    "baslayaliSaat": 22,
@@ -2539,7 +2531,7 @@
    "sehir": "Antalya",
    "urunDurumu": "IkinciEl",
    "baslik": "Hidrolik Berber Koltuğu (2 Adet)",
-   "aciklama": "Dükkan kapandı. İki koltuk. Hidrolik çalışıyor. Deri sağlam. Tek tek de olur ama ikisi birden öncelik.",
+   "aciklama": "Dükkan kapandı. Taba renk iki koltuk. Hidrolik çalışıyor. Deri sağlam. Tek tek de olur ama ikisi birden öncelik.",
    "baslangicFiyati": 12000,
    "minimumArtis": 250,
    "rezervFiyati": null,
@@ -2555,10 +2547,10 @@
    "kategori": "Diğer Her Şey",
    "sehir": "Eskişehir",
    "urunDurumu": "IkinciEl",
-   "baslik": "100 Litre Akvaryum Komple (Filtre + Isıtıcı + Işık)",
-   "aciklama": "balıklarımı arkadaşım aldı, akvaryum boşta kaldı. filtre, ısıtıcı, led ışık, dolabı dahil. su kaçağı yok, test ettim.",
-   "baslangicFiyati": 3000,
-   "minimumArtis": 100,
+   "baslik": "30 Litre Cam Akvaryum (Taş ve Bitkileriyle)",
+   "aciklama": "balığımı arkadaşım aldı, akvaryum boşta kaldı. taşları, kumu ve bitkileri dahil. su kaçağı yok, test ettim.",
+   "baslangicFiyati": 900,
+   "minimumArtis": 25,
    "rezervFiyati": null,
    "kalanSaat": 50,
    "baslayaliSaat": 9,
@@ -2572,7 +2564,7 @@
    "kategori": "Diğer Her Şey",
    "sehir": "İzmir",
    "urunDurumu": "IkinciEl",
-   "baslik": "Creality Ender 3 V3 SE 3D Yazıcı + 3 Makara Filament",
+   "baslik": "Creality Ender 3D Yazıcı + 3 Makara Filament",
    "aciklama": "otomatik seviyeleme var, kurulumu 15 dakika. 3 makara pla filament hediye. figür bastım genelde. nozzle yeni değişti",
    "baslangicFiyati": 7000,
    "minimumArtis": 250,
@@ -2581,6 +2573,1190 @@
    "baslayaliSaat": 11,
    "fotograflar": [
     "3dyazici-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "kuzey",
+   "kategori": "Otomobil",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2017 Volkswagen Passat 1.6 TDI Comfortline",
+   "aciklama": "Firmamızdan 2017 Passat.\n- 1.6 TDI, DSG şanzıman\n- Bakımları yetkili serviste, faturalı\n- Sol arka çamurluk boyalı, tramer 8.500 TL\n- Kredi ve takas imkânı vardır",
+   "baslangicFiyati": 1320000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1450000,
+   "kalanSaat": 58,
+   "baslayaliSaat": 53,
+   "fotograflar": [
+    "passat-1.jpg",
+    "passat-2.jpg"
+   ],
+   "arac": {
+    "marka": "Volkswagen",
+    "model": "Passat",
+    "paket": "1.6 TDI Comfortline",
+    "yil": 2017,
+    "km": 142000,
+    "yakit": "Dizel",
+    "vites": "Otomatik",
+    "kasa": "Sedan",
+    "renk": "Beyaz",
+    "ekspertiz": {
+     "Sol arka çamurluk": "Boyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "WVW60UJMAY96FYC1L"
+   }
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Otomobil",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2014 BMW 320d",
+   "aciklama": "Merhaba, 2014 model 320d. Zincir ve debriyaj değişti, faturaları mevcut. Uzun yolda 5 litre yakıyor. İki parça lokal boyası var, hepsi ekspertizde yazıyor. Aile büyüdüğü için SUV'a geçiyorum.",
+   "baslangicFiyati": 1480000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1600000,
+   "kalanSaat": 132,
+   "baslayaliSaat": 51,
+   "fotograflar": [
+    "bmw320d-1.jpg"
+   ],
+   "arac": {
+    "marka": "BMW",
+    "model": "3 Serisi",
+    "paket": "320d",
+    "yil": 2014,
+    "km": 187000,
+    "yakit": "Dizel",
+    "vites": "Otomatik",
+    "kasa": "Sedan",
+    "renk": "Beyaz",
+    "ekspertiz": {
+     "Ön tampon": "LokalBoyali",
+     "Sağ ön çamurluk": "LokalBoyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "WBA54LLSDHJ9E1GVP"
+   }
+  },
+  {
+   "satici": "can",
+   "kategori": "Otomobil",
+   "sehir": "İzmir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2020 BMW 320i Sport Line",
+   "aciklama": "Araç benim adıma, ilk sahibiyim. 320i Sport Line, hayalet gösterge ve geri görüş kamerası var. Boyasız, değişensiz. Lastikler geçen kış yenilendi. Ekspertize birlikte gidebiliriz.",
+   "baslangicFiyati": 2650000,
+   "minimumArtis": 25000,
+   "rezervFiyati": 2850000,
+   "kalanSaat": 206,
+   "baslayaliSaat": 39,
+   "fotograflar": [
+    "bmw320i-1.jpg"
+   ],
+   "arac": {
+    "marka": "BMW",
+    "model": "3 Serisi",
+    "paket": "320i Sport Line",
+    "yil": 2020,
+    "km": 61000,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Sedan",
+    "renk": "Mavi",
+    "ekspertiz": {},
+    "ekspertizYok": false,
+    "sasiNo": "WBAR3FUP2UYCNA3D1"
+   }
+  },
+  {
+   "satici": "selin",
+   "kategori": "Otomobil",
+   "sehir": "Bursa",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2018 Audi A4 40 TFSI",
+   "aciklama": "Kırmızı A4 ❤️ Hep kapalı otoparkta durdu. Matrix far, sanal gösterge var. Kaputta taş izi yüzünden boya var, başka işlem yok. Bebek geliyor, daha büyük araca geçiyoruz.",
+   "baslangicFiyati": 1890000,
+   "minimumArtis": 10000,
+   "rezervFiyati": null,
+   "kalanSaat": 86,
+   "baslayaliSaat": 40,
+   "fotograflar": [
+    "audia4-1.jpg"
+   ],
+   "arac": {
+    "marka": "Audi",
+    "model": "A4",
+    "paket": "40 TFSI",
+    "yil": 2018,
+    "km": 94000,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Sedan",
+    "renk": "Kırmızı",
+    "ekspertiz": {
+     "Kaput": "Boyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "WAUJBS4HAHNNYAFJB"
+   }
+  },
+  {
+   "satici": "emre",
+   "kategori": "Otomobil",
+   "sehir": "Kayseri",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2019 Skoda Octavia 1.5 TSI Style",
+   "aciklama": "gri octavia, bagajı kocaman. bakımları tam, triger seti yapıldı. sağ arka kapı değişen. siyah jantlar orijinal değil, orijinalleri de veriyorum",
+   "baslangicFiyati": 1190000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1290000,
+   "kalanSaat": 34,
+   "baslayaliSaat": 55,
+   "fotograflar": [
+    "octavia-1.jpg"
+   ],
+   "arac": {
+    "marka": "Skoda",
+    "model": "Octavia",
+    "paket": "1.5 TSI Style",
+    "yil": 2019,
+    "km": 118000,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Sedan",
+    "renk": "Gri",
+    "ekspertiz": {
+     "Sağ arka kapı": "Degisen"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "TMBF8N3E2NFKMCDUK"
+   }
+  },
+  {
+   "satici": "kuzey",
+   "kategori": "Arazi, SUV & Pickup",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2018 Kia Sportage 1.6 CRDi Prestige",
+   "aciklama": "Firmamızdan 2018 Sportage.\n- 1.6 CRDi otomatik, panoramik tavan\n- Koltuk ısıtma, geri görüş kamerası\n- Hatasız, boyasız\n- Galeri garantilidir",
+   "baslangicFiyati": 1380000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1500000,
+   "kalanSaat": 156,
+   "baslayaliSaat": 21,
+   "fotograflar": [
+    "sportage-1.jpg",
+    "sportage-2.jpg"
+   ],
+   "arac": {
+    "marka": "Kia",
+    "model": "Sportage",
+    "paket": "1.6 CRDi Prestige",
+    "yil": 2018,
+    "km": 97000,
+    "yakit": "Dizel",
+    "vites": "Otomatik",
+    "kasa": "SUV",
+    "renk": "Gri",
+    "ekspertiz": {},
+    "ekspertizYok": false,
+    "sasiNo": "U5YUCH2SL9C0FZH05"
+   }
+  },
+  {
+   "satici": "zeynep",
+   "kategori": "Arazi, SUV & Pickup",
+   "sehir": "İzmir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2022 Volvo XC60 B5 Inscription",
+   "aciklama": "Bembeyaz XC60 ✨ Tek elden, bütün bakımları Volvo'da yapıldı. Hava süspansiyonu yok, onun dışında dolu paket. Çizik bile yok diyebilirim.",
+   "baslangicFiyati": 3350000,
+   "minimumArtis": 25000,
+   "rezervFiyati": 3600000,
+   "kalanSaat": 230,
+   "baslayaliSaat": 27,
+   "fotograflar": [
+    "xc60-1.jpg"
+   ],
+   "arac": {
+    "marka": "Volvo",
+    "model": "XC60",
+    "paket": "B5 Inscription",
+    "yil": 2022,
+    "km": 48000,
+    "yakit": "Hibrit",
+    "vites": "Otomatik",
+    "kasa": "SUV",
+    "renk": "Beyaz",
+    "ekspertiz": {},
+    "ekspertizYok": false,
+    "sasiNo": "YV12NB1YA4HPR5UXF"
+   }
+  },
+  {
+   "satici": "can",
+   "kategori": "Elektrikli Araçlar",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2023 Tesla Model Y Long Range",
+   "aciklama": "2023 Model Y Long Range, 41.000 km. Batarya sağlığı %95. Evde şarj ettim, hızlı şarj çok az kullanıldı. Kış lastikleri ayrıca veriliyor. Ekspertiz raporu hazır.",
+   "baslangicFiyati": 2050000,
+   "minimumArtis": 25000,
+   "rezervFiyati": 2250000,
+   "kalanSaat": 112,
+   "baslayaliSaat": 40,
+   "fotograflar": [
+    "modely-1.jpg"
+   ],
+   "arac": {
+    "marka": "Tesla",
+    "model": "Model Y",
+    "paket": "Long Range",
+    "yil": 2023,
+    "km": 41000,
+    "yakit": "Elektrik",
+    "vites": "Otomatik",
+    "kasa": "SUV",
+    "renk": "Beyaz",
+    "ekspertiz": {},
+    "ekspertizYok": false,
+    "sasiNo": "XP7VGDB148ZSE4RG2"
+   }
+  },
+  {
+   "satici": "burak",
+   "kategori": "Motosiklet",
+   "sehir": "Antalya",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2023 Honda PCX 125 Gri",
+   "aciklama": "gri pcx, 12 bin km. kurye değil, işe gidip geldim. ön cam ve telefon tutucu var. balatalar yeni",
+   "baslangicFiyati": 112000,
+   "minimumArtis": 1000,
+   "rezervFiyati": null,
+   "kalanSaat": 41,
+   "baslayaliSaat": 11,
+   "fotograflar": [
+    "pcxgri-1.jpg"
+   ],
+   "arac": {
+    "marka": "Honda",
+    "model": "PCX 125",
+    "paket": null,
+    "yil": 2023,
+    "km": 12000,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Motosiklet",
+    "renk": "Gri",
+    "ekspertiz": {},
+    "ekspertizYok": true,
+    "sasiNo": "JHM00JVLTBDMTLHKA"
+   }
+  },
+  {
+   "satici": "elif",
+   "kategori": "Motosiklet",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "2022 Vespa Primavera 150 Kırmızı",
+   "aciklama": "Kırmızı Vespa 🛵 İki yaz kullandım, 4 bin km'de. Hep kapalı garajda. Kaskı da veriyorum, S beden.",
+   "baslangicFiyati": 178000,
+   "minimumArtis": 1000,
+   "rezervFiyati": 195000,
+   "kalanSaat": 175,
+   "baslayaliSaat": 52,
+   "fotograflar": [
+    "vespakirmizi-1.jpg"
+   ],
+   "arac": {
+    "marka": "Vespa",
+    "model": "Primavera 150",
+    "paket": null,
+    "yil": 2022,
+    "km": 4100,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Motosiklet",
+    "renk": "Kırmızı",
+    "ekspertiz": {},
+    "ekspertizYok": true,
+    "sasiNo": "ZAPD5P1VAZVK7UJFV"
+   }
+  },
+  {
+   "satici": "hasan",
+   "kategori": "ATV",
+   "sehir": "Muğla",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2020 Yamaha Raptor 700",
+   "aciklama": "Sahilde kullanıldı. Motor sağlam. Lastikler yeni. Egzoz değişik, orijinali de var. Deneme sürüşü yerinde.",
+   "baslangicFiyati": 465000,
+   "minimumArtis": 5000,
+   "rezervFiyati": null,
+   "kalanSaat": 92,
+   "baslayaliSaat": 19,
+   "fotograflar": [
+    "raptor-1.jpg"
+   ],
+   "arac": {
+    "marka": "Yamaha",
+    "model": "Raptor 700",
+    "paket": null,
+    "yil": 2020,
+    "km": 5200,
+    "yakit": "Benzin",
+    "vites": "Manuel",
+    "kasa": "Diger",
+    "renk": "Mavi",
+    "ekspertiz": {},
+    "ekspertizYok": true,
+    "sasiNo": "JY4HE35K1LU8ZGDUJ"
+   }
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Deniz Araçları",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "2006 Beneteau First 36.7 Yelkenli",
+   "aciklama": "Yarış ve gezi için kullandığımız First 36.7. 3 kabin, yelkenler 2022 model. Marmara'da pek çok yarışa girdi, bakım defteri tutuldu. Kalamış'ta bağlı, hafta sonları deneme seyri yapabiliriz.",
+   "baslangicFiyati": 3650000,
+   "minimumArtis": 25000,
+   "rezervFiyati": 3950000,
+   "kalanSaat": 250,
+   "baslayaliSaat": 59,
+   "fotograflar": [
+    "beneteau-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "hasan",
+   "kategori": "Deniz Araçları",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "4,2 m Fiber Sandal (Kürekleriyle)",
+   "aciklama": "Fiber sandal. Kürek var. Su almaz. Motor takılır. Kendiniz götürürsünüz.",
+   "baslangicFiyati": 34000,
+   "minimumArtis": 500,
+   "rezervFiyati": null,
+   "kalanSaat": 37,
+   "baslayaliSaat": 48,
+   "fotograflar": [
+    "sandal-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "emre",
+   "kategori": "Deniz Araçları",
+   "sehir": "Muğla",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "3,2 m Şişme Bot + Can Yelekleri",
+   "aciklama": "üç yaz kullandım, yamasız. pompası, kürekleri ve can yelekleri var. sönünce bagaja sığıyor. kıçında motor takozu var",
+   "baslangicFiyati": 26500,
+   "minimumArtis": 500,
+   "rezervFiyati": 30000,
+   "kalanSaat": 69,
+   "baslayaliSaat": 60,
+   "fotograflar": [
+    "sismebot-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "mehmet",
+   "kategori": "Karavan",
+   "sehir": "Balıkesir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "1992 Çekme Karavan (Eski Tip, Tek Dingil)",
+   "aciklama": "ESKİ TOPRAK karavan... çatısı akmaz, camları sağlam. Ocak ve lavabo çalışıyor. Yatakları yeniledim. Emekliye göre",
+   "baslangicFiyati": 145000,
+   "minimumArtis": 1000,
+   "rezervFiyati": null,
+   "kalanSaat": 121,
+   "baslayaliSaat": 13,
+   "fotograflar": [
+    "karavaneski-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Klasik Araçlar",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "1976 Volkswagen T2 Transporter Camper",
+   "aciklama": "Efendim, 1976 imalatı T2, kırmızı beyaz, camper donanımlı. Motoru revizyonlu, boyası 2021'de yenilendi. Tavan bagajı kendisinindir. Klasik ruhsatlıdır, muayenesi yenidir.",
+   "baslangicFiyati": 1250000,
+   "minimumArtis": 10000,
+   "rezervFiyati": 1400000,
+   "kalanSaat": 215,
+   "baslayaliSaat": 45,
+   "fotograflar": [
+    "t2-1.jpg"
+   ],
+   "arac": {
+    "marka": "Volkswagen",
+    "model": "Transporter",
+    "paket": "T2 Camper",
+    "yil": 1976,
+    "km": 96000,
+    "yakit": "Benzin",
+    "vites": "Manuel",
+    "kasa": "Minivan",
+    "renk": "Kırmızı",
+    "ekspertiz": {
+     "Kaput": "Boyali",
+     "Bagaj": "Boyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "WV2LRANM761FM7TEB"
+   }
+  },
+  {
+   "satici": "riza",
+   "kategori": "Klasik Araçlar",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "1996 Mini Cooper 1.3 (Yeşil Beyaz Şeritli)",
+   "aciklama": "Efendim, klasik Mini'nin son yıllarından, İngiliz yeşili, beyaz şeritli. Sis farları ve ahşap konsolu orijinaldir. Taban sacları sağlamdır, pas yoktur. Meraklısına.",
+   "baslangicFiyati": 890000,
+   "minimumArtis": 5000,
+   "rezervFiyati": 970000,
+   "kalanSaat": 99,
+   "baslayaliSaat": 51,
+   "fotograflar": [
+    "mini-1.jpg"
+   ],
+   "arac": {
+    "marka": "Mini",
+    "model": "Cooper",
+    "paket": "1.3i",
+    "yil": 1996,
+    "km": 112000,
+    "yakit": "Benzin",
+    "vites": "Manuel",
+    "kasa": "Hatchback",
+    "renk": "Yeşil",
+    "ekspertiz": {},
+    "ekspertizYok": false,
+    "sasiNo": "SAX4WEWERJGG86D8D"
+   }
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Klasik Araçlar",
+   "sehir": "İzmir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "1966 Ford Mustang Coupe",
+   "aciklama": "1966 Mustang Coupe, V8 289 motor. Dört yıl boyunca adım adım toparladım, bütün parça faturaları dosyada. Döşemeler yenilendi. Her pazar çalıştırılır, yolda sorun çıkarmaz.",
+   "baslangicFiyati": 2350000,
+   "minimumArtis": 25000,
+   "rezervFiyati": 2600000,
+   "kalanSaat": 262,
+   "baslayaliSaat": 13,
+   "fotograflar": [
+    "mustang-1.jpg"
+   ],
+   "arac": {
+    "marka": "Ford",
+    "model": "Mustang",
+    "paket": "Coupe 289 V8",
+    "yil": 1966,
+    "km": 84000,
+    "yakit": "Benzin",
+    "vites": "Otomatik",
+    "kasa": "Coupe",
+    "renk": "Beyaz",
+    "ekspertiz": {
+     "Kaput": "Degisen",
+     "Sol ön çamurluk": "Boyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "6F0B0S6R08SCFD33E"
+   }
+  },
+  {
+   "satici": "emre",
+   "kategori": "Klasik Araçlar",
+   "sehir": "Eskişehir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "1989 BMW 316i (E30)",
+   "aciklama": "e30 sevenlere. kırmızı, iki kapı değil dört kapı. motor yağ yakmaz, vites geçişleri tok. sağ ön çamurluk boyalı. kaset çalarlı orijinal teybi duruyor",
+   "baslangicFiyati": 540000,
+   "minimumArtis": 5000,
+   "rezervFiyati": null,
+   "kalanSaat": 63,
+   "baslayaliSaat": 8,
+   "fotograflar": [
+    "e30-1.jpg"
+   ],
+   "arac": {
+    "marka": "BMW",
+    "model": "3 Serisi",
+    "paket": "316i",
+    "yil": 1989,
+    "km": 238000,
+    "yakit": "Benzin",
+    "vites": "Manuel",
+    "kasa": "Sedan",
+    "renk": "Kırmızı",
+    "ekspertiz": {
+     "Sağ ön çamurluk": "Boyali"
+    },
+    "ekspertizYok": false,
+    "sasiNo": "WBANCMFEBZ77BEYFX"
+   }
+  },
+  {
+   "satici": "burak",
+   "kategori": "Bilgisayar",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Logitech MX Master Kablosuz Mouse",
+   "aciklama": "mx master, kutulu. tek şarjla iki ay gidiyor. şirket yenisini verdi bu boşta kaldı",
+   "baslangicFiyati": 1900,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 28,
+   "baslayaliSaat": 37,
+   "fotograflar": [
+    "mxmaster-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "selin",
+   "kategori": "Cep Telefonu & Aksesuar",
+   "sehir": "Bursa",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Apple Watch SE 40 mm Pembe Kordon",
+   "aciklama": "Pembe kordonlu Apple Watch 🌸 Bir yıl kullandım, ekranında çizik yok. Pil sağlığı %94. Şarj kablosu ve yedek beyaz kordonu var.",
+   "baslangicFiyati": 6200,
+   "minimumArtis": 100,
+   "rezervFiyati": 7200,
+   "kalanSaat": 47,
+   "baslayaliSaat": 36,
+   "fotograflar": [
+    "applewatch-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Fotoğraf & Kamera",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Canon AE-1 Analog Fotoğraf Makinesi",
+   "aciklama": "Efendim, Canon AE-1, objektifiyle birliktedir. Pozometresi çalışır, perdesi temizdir, ışık sızdırmaz contaları yenilenmiştir. Film takıp hemen çekime çıkabilirsiniz.",
+   "baslangicFiyati": 8500,
+   "minimumArtis": 250,
+   "rezervFiyati": 9800,
+   "kalanSaat": 106,
+   "baslayaliSaat": 45,
+   "fotograflar": [
+    "ae1-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "can",
+   "kategori": "Fotoğraf & Kamera",
+   "sehir": "Antalya",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "DJI Mini 2 Drone",
+   "aciklama": "DJI Mini 2, 249 gram. 3 batarya, taşıma çantası ve ND filtreleri dahil. Hiç düşmedi, toplam uçuş 6 saat. Deneme uçuşu yapabiliriz.",
+   "baslangicFiyati": 17500,
+   "minimumArtis": 250,
+   "rezervFiyati": 20000,
+   "kalanSaat": 140,
+   "baslayaliSaat": 17,
+   "fotograflar": [
+    "djimini-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Ev Elektroniği",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Epson Taşınabilir Projeksiyon Cihazı",
+   "aciklama": "Epson taşınabilir projeksiyon. Karşı duvara 100 inç görüntü veriyor, kendi hoparlörü var. Lamba yok, lazer ışık kaynaklı, o yüzden ömrü uzun. Kumandası ve çantasıyla birlikte.",
+   "baslangicFiyati": 16500,
+   "minimumArtis": 250,
+   "rezervFiyati": null,
+   "kalanSaat": 83,
+   "baslayaliSaat": 32,
+   "fotograflar": [
+    "projeksiyon-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "emre",
+   "kategori": "Ev Elektroniği",
+   "sehir": "İzmir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Direct Drive Pikap (Siyah)",
+   "aciklama": "direkt tahrikli pikap, devri şaşmıyor. iğnesi 3 ay önce değişti. plak dinlemek isteyen için ideal, plaklar dahil değil",
+   "baslangicFiyati": 9800,
+   "minimumArtis": 250,
+   "rezervFiyati": null,
+   "kalanSaat": 31,
+   "baslayaliSaat": 38,
+   "fotograflar": [
+    "pikap-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "ayse",
+   "kategori": "Elektrikli Ev Aletleri",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "KitchenAid Stand Mikser (Mint Yeşili)",
+   "aciklama": "Mint yeşili mikserim, cam hazneli. Ekmek ve kek için kullandım, motoru çok güçlü. Çırpma teli, hamur kancası ve yaprak ucu var. Mutfağımız küçüldü, yer kaplıyor.",
+   "baslangicFiyati": 15500,
+   "minimumArtis": 250,
+   "rezervFiyati": 17500,
+   "kalanSaat": 160,
+   "baslayaliSaat": 16,
+   "fotograflar": [
+    "mikser-1.jpg",
+    "mikser-2.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "elif",
+   "kategori": "Elektrikli Ev Aletleri",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Robot Süpürge (Haritalı, Wi-Fi)",
+   "aciklama": "evi kendi süpürüyor, siz kahvenizi için ☕ uygulamadan oda seçiliyor. fırçaları yeni, bataryası iyi durumda. kedim korktuğu için satıyorum 🐱",
+   "baslangicFiyati": 6800,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 55,
+   "baslayaliSaat": 14,
+   "fotograflar": [
+    "robot-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "selin",
+   "kategori": "Elektrikli Ev Aletleri",
+   "sehir": "İzmir",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "De'Longhi Icona Vintage Espresso Makinesi (Yeşil)",
+   "aciklama": "Mutfağın en tatlı köşesi bu makineydi 💚 Yeşil Icona Vintage. Kireci düzenli temizlendi. Tek ve çift kişilik filtreleri var.",
+   "baslangicFiyati": 6900,
+   "minimumArtis": 100,
+   "rezervFiyati": 7900,
+   "kalanSaat": 118,
+   "baslayaliSaat": 30,
+   "fotograflar": [
+    "icona-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "burak",
+   "kategori": "Elektrikli Ev Aletleri",
+   "sehir": "Eskişehir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "De'Longhi Dedica Espresso Makinesi (Kırmızı)",
+   "aciklama": "dar yere sığan espresso makinesi, 15 cm eninde. süt köpürtücü çalışıyor. bardak ısıtma rafında ufak çizik var",
+   "baslangicFiyati": 5200,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 38,
+   "baslayaliSaat": 50,
+   "fotograflar": [
+    "dedica-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "emre",
+   "kategori": "Oyunculara Özel",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Nintendo Game Boy (1989, DMG-01)",
+   "aciklama": "ilk game boy, gri olan. ekranında ölü çizgi yok, sesi tam. pil kapağı orijinal. tetris kasetiyle veriyorum",
+   "baslangicFiyati": 5400,
+   "minimumArtis": 100,
+   "rezervFiyati": 6200,
+   "kalanSaat": 90,
+   "baslayaliSaat": 22,
+   "fotograflar": [
+    "gameboy-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "elif",
+   "kategori": "Oyunculara Özel",
+   "sehir": "Bursa",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Game Boy Color (Kırmızı)",
+   "aciklama": "çocukluğum 🥹 kırmızı game boy color, tuşları hâlâ tık tık. kasasında ufak çizikler var. iki kaset hediye",
+   "baslangicFiyati": 3900,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 151,
+   "baslayaliSaat": 36,
+   "fotograflar": [
+    "gbcolor-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Teknik Elektronik",
+   "sehir": "Kocaeli",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Dijital Lehim İstasyonu (Isı Ayarlı)",
+   "aciklama": "Dijital göstergeli, ısı ayarlı lehim istasyonu. Hobi atölyemde kullandım. Üç yedek uç, temizleme teli ve sehpası dahil. Isınması 30 saniye sürmüyor.",
+   "baslangicFiyati": 3400,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 66,
+   "baslayaliSaat": 57,
+   "fotograflar": [
+    "lehim-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "burak",
+   "kategori": "Teknik Elektronik",
+   "sehir": "Ankara",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Raspberry Pi 4 (4 GB) + Soğutucular",
+   "aciklama": "ödev projesi için almıştım, bitti. 4 gb, soğutucuları takılı. adaptörü ve 32 gb sd kartı var",
+   "baslangicFiyati": 2300,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 44,
+   "baslayaliSaat": 16,
+   "fotograflar": [
+    "rpi-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Saat",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Rolex Oyster Perpetual Datejust (Roma Rakamlı)",
+   "aciklama": "Efendim, çelik kasa, tırtıklı bezel, pembeye çalan kadranı Roma rakamlıdır. Belgesi ve kutusu mevcuttur. Bakımı yapılmıştır. Ekspertizi alıcının seçtiği saatçide yapılabilir.",
+   "baslangicFiyati": 365000,
+   "minimumArtis": 5000,
+   "rezervFiyati": 410000,
+   "kalanSaat": 238,
+   "baslayaliSaat": 20,
+   "fotograflar": [
+    "datejust-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "can",
+   "kategori": "Saat",
+   "sehir": "İzmir",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Omega Speedmaster Professional Beyaz Kadran",
+   "aciklama": "Beyaz kadranlı Speedmaster Professional, çelik bilezikli. Kutu ve garanti kartı tam. Birkaç kez takıldı, camında çizik yok. Yalnızca elden teslim.",
+   "baslangicFiyati": 285000,
+   "minimumArtis": 5000,
+   "rezervFiyati": 315000,
+   "kalanSaat": 181,
+   "baslayaliSaat": 22,
+   "fotograflar": [
+    "speedmaster-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "mehmet",
+   "kategori": "Saat",
+   "sehir": "Konya",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Kapaklı Cep Saati (Zincirli)",
+   "aciklama": "DEDE YADİGARI cep saati... kapağı kapanır, zinciri üstünde. Kurunca çalışıyor günde bir iki dakika geri kalır",
+   "baslangicFiyati": 1700,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 52,
+   "baslayaliSaat": 14,
+   "fotograflar": [
+    "cepsaati-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Antika",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Singer Dikiş Makinesi (Masalı, Yaldızlı)",
+   "aciklama": "Efendim, siyah gövdeli, yaldızları okunaklı Singer dikiş makinesidir. Masası ve çekmecesi kendisinindir. İşler vaziyettedir, dileyene dikiş göstererek teslim ederiz.",
+   "baslangicFiyati": 9500,
+   "minimumArtis": 250,
+   "rezervFiyati": 11000,
+   "kalanSaat": 164,
+   "baslayaliSaat": 15,
+   "fotograflar": [
+    "singer-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Antika",
+   "sehir": "Erzurum",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Pirinç Semaver (Rus İşi)",
+   "aciklama": "Efendim, pirinç gövdeli Rus işi semaverdir. Üzerinde damgaları mevcuttur. Musluğu çalışır, su kaçırmaz. Patinası bilhassa korunmuştur, parlatılmamıştır.",
+   "baslangicFiyati": 7800,
+   "minimumArtis": 250,
+   "rezervFiyati": null,
+   "kalanSaat": 109,
+   "baslayaliSaat": 11,
+   "fotograflar": [
+    "semaver-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Antika",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Royal Daktilo (1950'ler)",
+   "aciklama": "Efendim, masa tipi Royal daktilodur. Bütün tuşları basar, şeridi yenilenmiştir. Klavyesi İngilizcedir. Kasada yaşına uygun aşınma vardır.",
+   "baslangicFiyati": 5200,
+   "minimumArtis": 100,
+   "rezervFiyati": 6000,
+   "kalanSaat": 59,
+   "baslayaliSaat": 15,
+   "fotograflar": [
+    "royal-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "ayse",
+   "kategori": "Antika",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Taşınabilir Daktilo (Su Yeşili)",
+   "aciklama": "Su yeşili taşınabilir daktilo. Evde vitrin süsü olarak durdu ama çalışıyor, şeridi yeni. Çantası da var.",
+   "baslangicFiyati": 4300,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 77,
+   "baslayaliSaat": 12,
+   "fotograflar": [
+    "daktiloyesil-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "ayse",
+   "kategori": "Ev Dekorasyon",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Chesterfield Deri Kanepe (Taba)",
+   "aciklama": "Taba rengi deri Chesterfield. Dört yıllık, deride yırtık yok, kapitoneleri sağlam. Ev küçüldüğü için satıyoruz. Üçüncü kat, asansör var, nakliyesi alıcıya ait.",
+   "baslangicFiyati": 27500,
+   "minimumArtis": 500,
+   "rezervFiyati": 31000,
+   "kalanSaat": 127,
+   "baslayaliSaat": 49,
+   "fotograflar": [
+    "chesterfield-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Ev Dekorasyon",
+   "sehir": "Bursa",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Ayaklı Sarkaçlı Saat (Meşe)",
+   "aciklama": "Efendim, meşe kasalı, üç ağırlıklı ayaklı saattir. Çeyrek başı çalar, istenirse sesi kapatılır. Boyu iki metreyi bulur. Kurulumunu biz yaparız.",
+   "baslangicFiyati": 21000,
+   "minimumArtis": 500,
+   "rezervFiyati": 24000,
+   "kalanSaat": 188,
+   "baslayaliSaat": 13,
+   "fotograflar": [
+    "ayaklisaat-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "selin",
+   "kategori": "Ev Dekorasyon",
+   "sehir": "İzmir",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Pirinç Mantar Masa Lambası",
+   "aciklama": "Mantar formlu pirinç masa lambası 🍄 Dokunmatik, üç kademe ışığı var. Fotoğraftaki kitap dahil değil 😄",
+   "baslangicFiyati": 1900,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 33,
+   "baslayaliSaat": 31,
+   "fotograflar": [
+    "masalambasi-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "hasan",
+   "kategori": "Bahçe & Yapı Market",
+   "sehir": "Bolu",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Benzinli Motorlu Testere 50 cm",
+   "aciklama": "Odun için aldım. Çalışır. Zinciri bilendi. Yağ, benzin karışımını gösteririm.",
+   "baslangicFiyati": 4100,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 71,
+   "baslayaliSaat": 14,
+   "fotograflar": [
+    "testere-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "can",
+   "kategori": "Ofis & Kırtasiye",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Parker Dolma Kalem (Altın Kaplama Uç)",
+   "aciklama": "Parker dolma kalem, orta uç. İmza için kullandım. Pompası ve iki kutu kartuşu var, kutusunda teslim ederim.",
+   "baslangicFiyati": 2100,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 96,
+   "baslayaliSaat": 55,
+   "fotograflar": [
+    "parker-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "zeynep",
+   "kategori": "Anne & Bebek",
+   "sehir": "İzmir",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Nostaljik Kahverengi Bebek Arabası",
+   "aciklama": "Retro bebek arabası 🧡 Büyük tel tekerlekli, yaylı. Yenidoğan fotoğraf çekimleri için de çok kullanıldı. Katlanmıyor, bunu bilerek alın lütfen.",
+   "baslangicFiyati": 4800,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 143,
+   "baslayaliSaat": 9,
+   "fotograflar": [
+    "retroaraba-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "elif",
+   "kategori": "Giyim & Aksesuar",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "El Yapımı Deri Omuz Çantası",
+   "aciklama": "el dikimi deri omuz çantası, iki tokalı. laptop sığmıyor ama tablet sığıyor. çok az kullandım, derisi mis gibi",
+   "baslangicFiyati": 2600,
+   "minimumArtis": 50,
+   "rezervFiyati": 3100,
+   "kalanSaat": 61,
+   "baslayaliSaat": 37,
+   "fotograflar": [
+    "canta-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "zeynep",
+   "kategori": "Takı & Mücevher",
+   "sehir": "İstanbul",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Tatlı Su İncisi Kolye (İki Sıra)",
+   "aciklama": "İki sıra tatlı su incisi kolye 🤍 Kilidi gümüş. Bir düğünde taktım, kutusunda duruyor.",
+   "baslangicFiyati": 3400,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 85,
+   "baslayaliSaat": 48,
+   "fotograflar": [
+    "inci-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "mehmet",
+   "kategori": "Hobi & Oyuncak",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Eski Teneke ve Metal Oyuncak Araba Koleksiyonu",
+   "aciklama": "Yıllarca topladım... teneke ve metal arabalar, motorlar. Yaklaşık 40 PARÇA. Bazılarının boyası dökük. Hepsi birlikte satılır",
+   "baslangicFiyati": 5600,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 135,
+   "baslayaliSaat": 41,
+   "fotograflar": [
+    "oyuncakaraba-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Hobi & Oyuncak",
+   "sehir": "İzmir",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "Ahşap Satranç Takımı (Turnuva Boy)",
+   "aciklama": "Turnuva boy ahşap satranç takımı. Taşlar ağırlıklı ve keçeli, eksik yok. Tahtası ceviz ve akçaağaç kaplama. Taşlar için kesesi var.",
+   "baslangicFiyati": 2700,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 49,
+   "baslayaliSaat": 20,
+   "fotograflar": [
+    "satranc-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "emre",
+   "kategori": "Kitap, Dergi & Film",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Marvel Çizgi Roman Seti (60 Sayı, İngilizce)",
+   "aciklama": "deadpool, x-men, iron man karışık. poşetli sakladım, kenarları temiz. koleksiyonu bozmak istemiyorum toplu satıyorum",
+   "baslangicFiyati": 6200,
+   "minimumArtis": 100,
+   "rezervFiyati": 7200,
+   "kalanSaat": 102,
+   "baslayaliSaat": 31,
+   "fotograflar": [
+    "marvel-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "riza",
+   "kategori": "Kitap, Dergi & Film",
+   "sehir": "İstanbul",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Deri Ciltli Eski Kitaplar (8 Cilt)",
+   "aciklama": "Efendim, sırtları yaldızlı, deri ciltli sekiz kitaptır. Yabancı dildedir. Ciltleri sağlam, sayfaları tamdır. Kütüphanede çok hoş durur.",
+   "baslangicFiyati": 4900,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 170,
+   "baslayaliSaat": 48,
+   "fotograflar": [
+    "ciltli-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "can",
+   "kategori": "Müzik",
+   "sehir": "Ankara",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Akustik Davul Seti (5 Parça, Zilleriyle)",
+   "aciklama": "Beş parça akustik davul. Hi-hat, crash ve ride zilleri, sehpaları ve taburesi dahil. Derileri geçen yıl değişti. Apartmanda çalamadığım için satıyorum.",
+   "baslangicFiyati": 19500,
+   "minimumArtis": 250,
+   "rezervFiyati": 22500,
+   "kalanSaat": 114,
+   "baslayaliSaat": 13,
+   "fotograflar": [
+    "davul-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "burak",
+   "kategori": "Spor",
+   "sehir": "Bursa",
+   "urunDurumu": "IkinciEl",
+   "baslik": "29 Jant Dağ Bisikleti (Hidrolik Fren)",
+   "aciklama": "29 jant, L kadro. hidrolik disk fren, ön amortisör kilitli. zincir ve ruble yeni. uludağda çok gezdi ama kadroda çatlak yok",
+   "baslangicFiyati": 18500,
+   "minimumArtis": 250,
+   "rezervFiyati": null,
+   "kalanSaat": 56,
+   "baslayaliSaat": 23,
+   "fotograflar": [
+    "dagbisikleti-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "gokhan",
+   "kategori": "Spor",
+   "sehir": "Antalya",
+   "urunDurumu": "AzKullanilmis",
+   "baslik": "3 Kişilik Dağ Çadırı (4 Mevsim)",
+   "aciklama": "Dört mevsim, tünel tipi çadır. Rüzgârda da karda da denendi. Poller ve kazıklar tam, taban örtüsü hediye. Toplanınca 4 kilo.",
+   "baslangicFiyati": 7400,
+   "minimumArtis": 100,
+   "rezervFiyati": 8500,
+   "kalanSaat": 79,
+   "baslayaliSaat": 8,
+   "fotograflar": [
+    "cadir-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "hasan",
+   "kategori": "Spor",
+   "sehir": "Kocaeli",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Altıgen Dambıl (1 Çift)",
+   "aciklama": "Dökme demir. Bir çift. Paslı değil. Kargo olmaz ağır.",
+   "baslangicFiyati": 2900,
+   "minimumArtis": 50,
+   "rezervFiyati": null,
+   "kalanSaat": 30,
+   "baslayaliSaat": 24,
+   "fotograflar": [
+    "altigen-1.jpg"
+   ],
+   "arac": null
+  },
+  {
+   "satici": "can",
+   "kategori": "Diğer Her Şey",
+   "sehir": "Antalya",
+   "urunDurumu": "IkinciEl",
+   "baslik": "Mercekli Teleskop (Ekvatoryal Kundaklı)",
+   "aciklama": "Mercekli teleskop, ekvatoryal kundak ve üçayağıyla. Ay kraterleri ve Satürn'ün halkası net görülüyor. İki oküler ve ay filtresi dahil.",
+   "baslangicFiyati": 6300,
+   "minimumArtis": 100,
+   "rezervFiyati": null,
+   "kalanSaat": 147,
+   "baslayaliSaat": 56,
+   "fotograflar": [
+    "teleskop-1.jpg"
    ],
    "arac": null
   }
