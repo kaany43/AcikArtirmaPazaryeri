@@ -72,12 +72,14 @@ namespace AcikArtirmaPazaryeri.Servisler
             var arac = ilan.AracDetaylari;
             if (arac != null)
             {
-                if (VinBicimHatasi(VinDuzenle(arac.SasiNo)) == null)
+                var sasiNo = VinDuzenle(arac.SasiNo);
+                if (VinBicimHatasi(sasiNo) == null)
                 {
-                    vin = await VinCozAsync(VinDuzenle(arac.SasiNo));
+                    vin = await VinCozAsync(sasiNo);
                 }
+                // Form küçük harfi de kabul ediyor; iki taraf da büyük harfle karşılaştırılır.
                 ayniVin = await _context.AracDetaylari
-                    .Where(a => a.SasiNo == arac.SasiNo && a.MuzayedeId != ilan.MuzayedeId)
+                    .Where(a => a.SasiNo.ToUpper() == sasiNo && a.MuzayedeId != ilan.MuzayedeId)
                     .Select(a => (int?)a.MuzayedeId)
                     .FirstOrDefaultAsync();
             }
