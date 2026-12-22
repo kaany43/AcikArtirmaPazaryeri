@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 
 using AcikArtirmaPazaryeri.Data;
 using AcikArtirmaPazaryeri.Models;
+using AcikArtirmaPazaryeri.Servisler;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -15,11 +16,13 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
     {
         private readonly AcikArtirmaPazaryeriDbContext _context;
         private readonly UserManager<Kullanici> _userManager;
+        private readonly OnayServisi _onayServisi;
 
-        public IndexModel(AcikArtirmaPazaryeriDbContext context, UserManager<Kullanici> userManager)
+        public IndexModel(AcikArtirmaPazaryeriDbContext context, UserManager<Kullanici> userManager, OnayServisi onayServisi)
         {
             _context = context;
             _userManager = userManager;
+            _onayServisi = onayServisi;
         }
 
         public List<Muzayede> Ilanlar { get; set; } = new();
@@ -46,7 +49,7 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
                 .ToDictionaryAsync(g => g.Key, g => g.Count());
         }
 
-        // Taslak → OnayBekliyor: ilan yöneticinin onay kuyruğuna düşer.
+        // Taslak → Aktif (bütün kontroller geçerse) ya da OnayBekliyor (gerekçesiyle yönetici kuyruğu)
         public async Task<IActionResult> OnPostOnayaGonderAsync(int id)
         {
             var saticiId = _userManager.GetUserId(User);
@@ -62,17 +65,17 @@ namespace AcikArtirmaPazaryeri.Pages.Satici
                 return RedirectToPage();
             }
 
-            muzayede.Durum = MuzayedeDurumu.OnayBekliyor;
-            _context.OnayKayitlari.Add(new OnayKaydi
+            try
             {
-                MuzayedeId = muzayede.MuzayedeId,
-                Sonuc = OnaySonucu.KuyrugaAlindi,
-                Gerekce = "Satıcı ilanı onaya gönderdi.",
-                OtomatikMi = false
-            });
-            await _context.SaveChangesAsync();
-
-            TempData["Mesaj"] = "İlan onaya gönderildi.";
+                TempData["Mesaj"] = await _onayServisi.OnayaGonderAsync(id)
+                    ? "İlan kontrollerden geçti ve yayına alındı."
+                    : "İlan onaya gönderildi.";
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                // Düğmeye iki kez basıldı; ilk istek ilanı zaten gönderdi.
+                TempData["Mesaj"] = "İlan zaten gönderildi.";
+            }
             return RedirectToPage();
         }
     }

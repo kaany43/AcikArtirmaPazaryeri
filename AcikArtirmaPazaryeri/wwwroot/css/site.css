@@ -3341,3 +3341,17 @@ a.tahta-satir:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3
 .sonuc-ozet dd { margin: 4px 0 0; font-family: var(--baslik-font); font-weight: 700; font-size: 32px; line-height: 1; }
 .sonuc-ozet-toplam { background: var(--vurgu); color: var(--siyah); }
 .sonuc-ozet-toplam dt { color: var(--siyah); }
+
+/* ---------- 9. hafta: kategori bazında otomatik onay anahtarı ---------- */
+.onay-anahtar {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0;
+  border: 0; background: none; color: var(--gri-soluk); font: inherit; font-size: 14px; cursor: pointer;
+}
+.onay-anahtar::before {
+  content: ""; width: 34px; height: 18px; border: 2px solid var(--cerceve);
+  background: linear-gradient(var(--cerceve), var(--cerceve)) 2px 50% / 12px 10px no-repeat;
+}
+.onay-anahtar[aria-checked="true"] { color: var(--yazi); font-weight: 600; }
+.onay-anahtar[aria-checked="true"]::before {
+  border-color: #111111; background: linear-gradient(#111111, #111111) calc(100% - 2px) 50% / 12px 10px no-repeat #ffc400;
+}
