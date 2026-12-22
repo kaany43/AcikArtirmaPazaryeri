@@ -25,6 +25,14 @@
         </a>
     </div>
 
+    @if (TempData["Mesaj"] is not null)
+    {
+        <div class="bildirim" role="status">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="2.5" stroke-linecap="square"><path d="M4 12.5l5 5L20 6.5" /></svg>
+            <span>@TempData["Mesaj"]</span>
+        </div>
+    }
+
     <div class="istatistikler">
         <div class="istatistik">
             <span class="istatistik-sayi">@Model.Kategoriler.Count</span>
@@ -55,7 +63,7 @@
     else
     {
         <div class="tablo-kap">
-            <table class="veri-tablosu">
+            <table class="veri-tablosu kategori-tablosu">
                 <thead>
                     <tr>
                         <th class="sutun-no">#</th>
@@ -98,14 +106,10 @@
                                 }
                             </td>
                             <td>
-                                @if (k.OtomatikOnayAcikMi)
-                                {
-                                    <span class="rozet rozet-sari">Açık</span>
-                                }
-                                else
-                                {
-                                    <span class="soluk-yazi">Kapalı</span>
-                                }
+                                <form method="post" asp-page-handler="OtomatikOnay" asp-route-id="@k.KategoriId" class="tablo-form">
+                                    <button type="submit" class="onay-anahtar" role="switch" aria-checked="@(k.OtomatikOnayAcikMi ? "true" : "false")"
+                                            aria-label="@k.KategoriAdi otomatik onay">@(k.OtomatikOnayAcikMi ? "Açık" : "Kapalı")</button>
+                                </form>
                             </td>
                             <td class="sutun-sag">
                                 <span class="tablo-islemler">

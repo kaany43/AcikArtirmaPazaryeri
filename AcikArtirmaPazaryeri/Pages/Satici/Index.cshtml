@@ -7,6 +7,12 @@
     var satilanlar = Model.Ilanlar.Where(m => m.Durum == MuzayedeDurumu.Satildi).ToList();
     var tr = CultureInfo.GetCultureInfo("tr-TR");
     var mesaj = TempData["Mesaj"] as string;
+    var mesajNotu = mesaj switch
+    {
+        "İlan taslak olarak kaydedildi." => "Hazır olunca onaya gönderebilirsin.",
+        "İlan onaya gönderildi." => "Yönetici onaylayınca ilan yayına alınır. Kuyruğa düşme nedenini listede görebilirsin.",
+        _ => null
+    };
 
     // Ret kartı: son 14 günde reddedilmiş ve hâlâ Reddedildi durumundaki en son ilan
     OnayKaydi? RetKaydi(Muzayede m) => m.OnayKayitlari.Where(o => o.Sonuc == OnaySonucu.Reddedildi).OrderByDescending(o => o.Tarih).FirstOrDefault();
@@ -35,7 +41,7 @@
                 <path d="M22 28 q8 -10 16 0" fill="none" stroke="#111111" stroke-width="2.8" stroke-linecap="round" />
                 <path d="M12 38 q6 7 13 0" fill="none" stroke="#111111" stroke-width="2.6" stroke-linecap="round" />
             </svg>
-            <span><strong>@mesaj</strong> <span class="fis-bildirim-not">@(mesaj.StartsWith("İlan taslak") ? "Hazır olunca onaya gönderebilirsin." : "Yönetici onaylayınca ilan yayına alınır.")</span></span>
+            <span><strong>@mesaj</strong> <span class="fis-bildirim-not">@mesajNotu</span></span>
         </div>
     }
 
@@ -83,7 +89,7 @@
     else
     {
         <div class="tablo-kap">
-            <table class="ilan-tablosu">
+            <table class="ilan-tablosu kart-tablo">
                 <thead>
                     <tr>
                         <th>Başlık</th>
@@ -111,6 +117,10 @@
                         var redGerekcesi = ilan.Durum == MuzayedeDurumu.Reddedildi
                             ? ilan.OnayKayitlari.Where(o => o.Sonuc == OnaySonucu.Reddedildi).OrderByDescending(o => o.Tarih).FirstOrDefault()?.Gerekce
                             : null;
+                        // Otomatik onaydan geçemeyen ilanın gerekçesi
+                        var kuyrukGerekcesi = ilan.Durum == MuzayedeDurumu.OnayBekliyor
+                            ? ilan.OnayKayitlari.Where(o => o.Sonuc == OnaySonucu.KuyrugaAlindi && o.OtomatikMi).OrderByDescending(o => o.Tarih).FirstOrDefault()?.Gerekce
+                            : null;
                         var kategori = ilan.Kategori.UstKategori is null
                             ? ilan.Kategori.KategoriAdi
                             : $"{ilan.Kategori.UstKategori.KategoriAdi} › {ilan.Kategori.KategoriAdi}";
@@ -124,11 +134,18 @@
                                         <span class="red-gerekce">@redGerekcesi</span>
                                     </details>
                                 }
+                                @if (kuyrukGerekcesi is not null)
+                                {
+                                    <details class="red-neden">
+                                        <summary class="red-neden-ozet">Neden bekliyor?</summary>
+                                        <span class="red-gerekce">@kuyrukGerekcesi</span>
+                                    </details>
+                                }
                             </td>
-                            <td class="hucre-kategori">@kategori</td>
-                            <td class="sutun-sag hucre-mono">@(ilan.BaslangicFiyati.ToString("N2", tr)) ₺</td>
-                            <td class="hucre-mono">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
-                            <td>
+                            <td data-etiket="Kategori" class="hucre-kategori">@kategori</td>
+                            <td data-etiket="Başlangıç fiyatı" class="sutun-sag hucre-mono">@(ilan.BaslangicFiyati.ToString("N2", tr)) ₺</td>
+                            <td data-etiket="Bitiş" class="hucre-mono">@ilan.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
+                            <td data-etiket="Durum">
                                 @if (ilan.Durum == MuzayedeDurumu.Reddedildi)
                                 {
                                     <span class="ret-rozet">REDDEDİLDİ</span>
@@ -172,7 +189,7 @@
             else
             {
                 <div class="tablo-kap">
-                    <table class="hareket-tablosu">
+                    <table class="hareket-tablosu kart-tablo">
                         <thead><tr><th>İlan</th><th>Sonuç</th><th class="sutun-sag">Son teklif</th><th class="sutun-sag">Teklif</th><th>Alıcı</th><th>Bitiş</th></tr></thead>
                         <tbody>
                             @foreach (var m in Model.Sonuclar)
@@ -181,10 +198,10 @@
                                 var teklifSayisi = Model.TeklifSayilari.GetValueOrDefault(m.MuzayedeId);
                                 <tr>
                                     <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@m.MuzayedeId">@m.Baslik</a></td>
-                                    <td><span class="durum-rozet @(satildi ? "durum-kazandin" : "durum-notr")">@(satildi ? "SATILDI" : "SATILMADI")</span></td>
-                                    <td class="sutun-sag hucre-mono">@(m.GuncelFiyat == null ? "—" : m.GuncelFiyat.Value.ToString("N0", tr) + " ₺")</td>
-                                    <td class="sutun-sag hucre-mono">@teklifSayisi</td>
-                                    <td>
+                                    <td data-etiket="Sonuç"><span class="durum-rozet @(satildi ? "durum-kazandin" : "durum-notr")">@(satildi ? "SATILDI" : "SATILMADI")</span></td>
+                                    <td data-etiket="Son teklif" class="sutun-sag hucre-mono">@(m.GuncelFiyat == null ? "—" : m.GuncelFiyat.Value.ToString("N0", tr) + " ₺")</td>
+                                    <td data-etiket="Teklif" class="sutun-sag hucre-mono">@teklifSayisi</td>
+                                    <td data-etiket="Alıcı">
                                         @if (satildi && m.Kazanan != null)
                                         {
                                             @($"{m.Kazanan.Ad} {m.Kazanan.Soyad}")
@@ -194,7 +211,7 @@
                                             <span class="hucre-not">@(teklifSayisi == 0 ? "Teklif gelmedi" : "Rezerv karşılanmadı")</span>
                                         }
                                     </td>
-                                    <td class="hucre-mono">@m.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
+                                    <td data-etiket="Bitiş" class="hucre-mono">@m.BitisZamani.ToLocalTime().ToString("dd.MM.yyyy HH:mm", tr)</td>
                                 </tr>
                             }
                         </tbody>

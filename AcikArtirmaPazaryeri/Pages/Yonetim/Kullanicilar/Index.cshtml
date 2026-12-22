@@ -47,7 +47,7 @@
     </div>
 
     <div class="tablo-kap">
-        <table class="veri-tablosu kullanici-tablosu">
+        <table class="veri-tablosu kullanici-tablosu kart-tablo">
             <thead>
                 <tr>
                     <th>Kullanıcı</th>
@@ -73,7 +73,7 @@
                                 </span>
                             </span>
                         </td>
-                        <td>
+                        <td data-etiket="Roller">
                             <span class="rozet-grup">
                                 @foreach (var rol in satir.Roller.OrderBy(r => r == "Yonetici" ? 0 : r == "Alici" ? 1 : 2))
                                 {
@@ -82,8 +82,8 @@
                                 }
                             </span>
                         </td>
-                        <td>@(k.FirmaAdi ?? "—")</td>
-                        <td>
+                        <td data-etiket="Firma">@(k.FirmaAdi ?? "—")</td>
+                        <td data-etiket="Güvenilir">
                             @if (!saticiMi)
                             {
                                 <span class="bos-deger" aria-label="Satıcı değil">—</span>

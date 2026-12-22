@@ -3341,3 +3341,62 @@ a.tahta-satir:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 3
 .sonuc-ozet dd { margin: 4px 0 0; font-family: var(--baslik-font); font-weight: 700; font-size: 32px; line-height: 1; }
 .sonuc-ozet-toplam { background: var(--vurgu); color: var(--siyah); }
 .sonuc-ozet-toplam dt { color: var(--siyah); }
+
+/* ---------- 9. hafta: kategori bazında otomatik onay anahtarı ---------- */
+.onay-anahtar {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0;
+  border: 0; background: none; color: var(--gri-soluk); font: inherit; font-size: 14px; cursor: pointer;
+}
+.onay-anahtar::before {
+  content: ""; width: 34px; height: 18px; border: 2px solid var(--cerceve);
+  background: linear-gradient(var(--cerceve), var(--cerceve)) 2px 50% / 12px 10px no-repeat;
+}
+.onay-anahtar[aria-checked="true"] { color: var(--yazi); font-weight: 600; }
+.onay-anahtar[aria-checked="true"]::before {
+  border-color: #111111; background: linear-gradient(#111111, #111111) calc(100% - 2px) 50% / 12px 10px no-repeat #ffc400;
+}
+
+/* ---------- 9. hafta: mobil uyum ---------- */
+@media (max-width: 768px) {
+  /* 16px'ten küçük yazıda iPhone, alana dokununca sayfayı yakınlaştırıyor */
+  input.girdi, select.girdi, textarea.girdi { font-size: 16px !important; }
+  .otomatik-ozet { min-height: 44px; }
+  .onay-anahtar { min-height: 44px; }
+
+  .istatistikler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .istatistik-sayi { font-size: 36px; }
+  .sekmeler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sekme { padding: 0 10px; font-size: 16px; }
+
+  /* Geniş tablolar yana kaymak yerine karta dönüşür: her satır bir kart, sütun adı td'nin data-etiket'inden gelir */
+  .kart-tablo { display: block; min-width: 0; }
+  .kart-tablo thead { display: none; }
+  .kart-tablo tbody, .kart-tablo tr { display: block; }
+  .kart-tablo tr { padding: 14px 0; border-top: 1px solid var(--cizgi); }
+  .kart-tablo tr:first-child { border-top: 2px solid var(--yazi); }
+  .kart-tablo tr td, .kart-tablo tr td.sutun-sag {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px;
+    width: auto !important; height: auto; padding: 4px 0 !important; border: 0; text-align: left;
+  }
+  .kart-tablo tr td:first-child { justify-content: flex-start; padding-bottom: 8px !important; font-size: 17px; }
+  .kart-tablo td:empty { display: none; }
+  .kart-tablo td[data-etiket]::before {
+    content: attr(data-etiket); font-family: var(--mono-font); font-size: 12px; color: var(--ikincil);
+    text-transform: uppercase; letter-spacing: .06em;
+  }
+  .kart-tablo .tablo-form { width: 100%; }
+  .kart-tablo .tablo-form .tablo-dugme { width: 100%; margin-top: 6px; }
+  .kart-tablo details { flex-basis: 100%; }
+  .kart-tablo .red-neden-ozet { display: inline-block; padding: 10px 0; }
+
+  /* Kategoriler: numara, alt kategori sayısı ve araç sütunu telefonda gizli */
+  .kategori-tablosu { min-width: 0; }
+  .kategori-tablosu :is(th, td):is(:nth-child(1), :nth-child(3), :nth-child(4)) { display: none; }
+  .kategori-tablosu :is(th, td) { width: auto !important; padding-right: 10px; }
+  .kategori-tablosu th { white-space: normal; }
+}
+@media (max-width: 420px) {
+  /* Logo, sayaç, arama ve menü tek satıra sığsın */
+  .site-header .header-row { gap: 0 8px; }
+  .site-header .logo-kocan { display: none; }
+}

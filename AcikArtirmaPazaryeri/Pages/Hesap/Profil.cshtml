@@ -109,7 +109,7 @@
     </div>
 
     @* 8. hafta: alıcı olarak hareketlerim *@
-    <section class="hareketler" aria-labelledby="hareketler-baslik">
+    <section id="tekliflerim" class="hareketler" aria-labelledby="hareketler-baslik">
         <h2 class="bolum-baslik" id="hareketler-baslik">Hareketlerim</h2>
         <nav class="sekmeler" aria-label="Hareketlerim">
             @foreach (var (anahtar, ad, sayi) in sekmeler)
@@ -129,7 +129,7 @@
             else
             {
                 <div class="tablo-kap">
-                    <table class="hareket-tablosu">
+                    <table class="hareket-tablosu kart-tablo">
                         <thead><tr><th>İlan</th><th class="sutun-sag">Benim en yüksek</th><th class="sutun-sag">Güncel</th><th>Bitiş</th><th>Durum</th></tr></thead>
                         <tbody>
                             @foreach (var satir in Model.Tekliflerim)
@@ -137,10 +137,10 @@
                                 var (yazi, sinif) = Durumum(satir.Ilan);
                                 <tr>
                                     <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@satir.Ilan.MuzayedeId">@satir.Ilan.Baslik</a> <span class="hucre-not">@satir.TeklifSayim teklif</span></td>
-                                    <td class="sutun-sag hucre-mono">@Para(satir.BenimEnYuksek)</td>
-                                    <td class="sutun-sag hucre-mono">@Para(satir.Ilan.GuncelFiyat ?? satir.Ilan.BaslangicFiyati)</td>
-                                    <td class="hucre-mono">@Tarih(satir.Ilan.BitisZamani)</td>
-                                    <td><span class="durum-rozet @sinif">@yazi</span></td>
+                                    <td data-etiket="Benim en yüksek" class="sutun-sag hucre-mono">@Para(satir.BenimEnYuksek)</td>
+                                    <td data-etiket="Güncel" class="sutun-sag hucre-mono">@Para(satir.Ilan.GuncelFiyat ?? satir.Ilan.BaslangicFiyati)</td>
+                                    <td data-etiket="Bitiş" class="hucre-mono">@Tarih(satir.Ilan.BitisZamani)</td>
+                                    <td data-etiket="Durum"><span class="durum-rozet @sinif">@yazi</span></td>
                                 </tr>
                             }
                         </tbody>
@@ -157,16 +157,16 @@
             else
             {
                 <div class="tablo-kap">
-                    <table class="hareket-tablosu">
+                    <table class="hareket-tablosu kart-tablo">
                         <thead><tr><th>İlan</th><th class="sutun-sag">Kazanılan fiyat</th><th>Bitiş</th><th>Satıcı</th></tr></thead>
                         <tbody>
                             @foreach (var m in Model.Kazandiklarim)
                             {
                                 <tr>
                                     <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@m.MuzayedeId">@m.Baslik</a> <span class="durum-rozet durum-kazandin">KAZANDIN</span></td>
-                                    <td class="sutun-sag hucre-mono">@Para(m.GuncelFiyat ?? 0)</td>
-                                    <td class="hucre-mono">@Tarih(m.BitisZamani)</td>
-                                    <td>@(string.IsNullOrEmpty(m.Satici.FirmaAdi) ? $"{m.Satici.Ad} {m.Satici.Soyad}" : m.Satici.FirmaAdi)</td>
+                                    <td data-etiket="Kazanılan fiyat" class="sutun-sag hucre-mono">@Para(m.GuncelFiyat ?? 0)</td>
+                                    <td data-etiket="Bitiş" class="hucre-mono">@Tarih(m.BitisZamani)</td>
+                                    <td data-etiket="Satıcı">@(string.IsNullOrEmpty(m.Satici.FirmaAdi) ? $"{m.Satici.Ad} {m.Satici.Soyad}" : m.Satici.FirmaAdi)</td>
                                 </tr>
                             }
                         </tbody>
@@ -183,7 +183,7 @@
             else
             {
                 <div class="tablo-kap">
-                    <table class="hareket-tablosu">
+                    <table class="hareket-tablosu kart-tablo">
                         <thead><tr><th>İlan</th><th class="sutun-sag">Üst sınırım</th><th class="sutun-sag">Güncel</th><th>Bitiş</th><th>Durum</th></tr></thead>
                         <tbody>
                             @foreach (var o in Model.OtomatikTekliflerim)
@@ -192,10 +192,10 @@
                                 var guncel = o.Muzayede.GuncelFiyat ?? o.Muzayede.BaslangicFiyati;
                                 <tr>
                                     <td><a class="ilan-link" asp-page="/Muzayedeler/Detay" asp-route-id="@o.MuzayedeId">@o.Muzayede.Baslik</a></td>
-                                    <td class="sutun-sag hucre-mono">@Para(o.UstSinir)</td>
-                                    <td class="sutun-sag hucre-mono">@Para(guncel)</td>
-                                    <td class="hucre-mono">@Tarih(o.Muzayede.BitisZamani)</td>
-                                    <td>
+                                    <td data-etiket="Üst sınırım" class="sutun-sag hucre-mono">@Para(o.UstSinir)</td>
+                                    <td data-etiket="Güncel" class="sutun-sag hucre-mono">@Para(guncel)</td>
+                                    <td data-etiket="Bitiş" class="hucre-mono">@Tarih(o.Muzayede.BitisZamani)</td>
+                                    <td data-etiket="Durum">
                                         <span class="durum-rozet @sinif">@yazi</span>
                                         @if (sinif == "durum-gecildin" && o.Muzayede.Durum == MuzayedeDurumu.Aktif)
                                         {
