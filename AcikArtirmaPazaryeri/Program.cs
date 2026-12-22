@@ -225,7 +225,8 @@ foreach (var k in context.Kategoriler.ToList())
     }
 
     // Sunum için örnek satıcılar, alıcılar, ilanlar ve teklifler (Data/OrnekIlanlar.json)
-    await OrnekIlanSeed.HazirlaAsync(context, userManager, app.Environment.ContentRootPath, app.Environment.WebRootPath);
+    await OrnekIlanSeed.HazirlaAsync(context, userManager, app.Environment.ContentRootPath, app.Environment.WebRootPath,
+        otomatikTeklifKoy: ornekHareket.Acik);
 }
 
 

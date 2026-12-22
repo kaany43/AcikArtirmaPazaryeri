@@ -2730,7 +2730,7 @@ a:hover { color: var(--yazi); }
 .histogram-secim { position: absolute; top: 0; bottom: 0; background: var(--vurgu); box-shadow: inset 0 0 0 1px var(--siyah); }
 .histogram-sayi { font-family: var(--mono-font); font-size: 12px; color: var(--gri-yazi); }
 
-.liste-sonuc { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.liste-sonuc, .liste-ilanlar { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .sonuc-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
 .filtre-fisleri { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .filtre-fisi { display: flex; align-items: stretch; min-height: 30px; }

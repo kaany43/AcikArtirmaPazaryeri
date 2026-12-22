@@ -206,7 +206,7 @@
         }
     });
 
-    // Ana sayfadaki bölümleri sunucudan yeniden alır (kapanan ilanın yerine sıradaki gelsin).
+    // Ana sayfadaki ve listedeki bölümleri sunucudan yeniden alır (kapanan ilanın yerine sıradaki gelsin).
     function bolumleriYenile() {
         var bolumler = document.querySelectorAll('[data-canli-bolum]');
         if (bolumler.length === 0) return;
@@ -221,7 +221,7 @@
             });
             geriSayimGuncelle();
             sonTeklifZamani();
-        }).catch(function (hata) { console.error('Ana sayfa yenilenemedi', hata); });
+        }).catch(function (hata) { console.error('İlanlar yenilenemedi', hata); });
     }
 
     // Süre dolup müzayede kapanınca izleyen herkese gelir: sonuç (Satıldı / Satılmadı) sayfada gösterilsin.

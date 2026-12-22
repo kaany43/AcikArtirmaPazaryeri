@@ -26,7 +26,7 @@ namespace AcikArtirmaPazaryeri.Data
         };
 
         public static async Task HazirlaAsync(AcikArtirmaPazaryeriDbContext context, UserManager<Kullanici> userManager,
-            string icerikKlasoru, string wwwrootKlasoru)
+            string icerikKlasoru, string wwwrootKlasoru, bool otomatikTeklifKoy)
         {
             var veri = await VeriyiOkuAsync(icerikKlasoru);
             if (veri == null)
@@ -53,6 +53,13 @@ namespace AcikArtirmaPazaryeri.Data
             foreach (var a in veri.Alicilar)
             {
                 aliciIdleri.Add((await KullaniciHazirlaAsync(userManager, a.Eposta, a.Ad, a.Soyad, "Alici")).Id);
+            }
+
+            // Örnek otomatik teklif gerçek kullanıcının önüne geçebildiği için yalnızca canlı hareket açıkken durur
+            // (Development ve OrnekHareket:Acik). Kapalıysa önceden kalanlar da silinir.
+            if (!otomatikTeklifKoy)
+            {
+                await context.OtomatikTeklifler.Where(o => aliciIdleri.Contains(o.KullaniciId)).ExecuteDeleteAsync();
             }
 
             // Fotoğrafı klasörde olmayan ilan eklenmez; fotoğraf sonradan gelirse bir sonraki açılışta eklenir.
@@ -131,7 +138,7 @@ namespace AcikArtirmaPazaryeri.Data
                 }
                 context.Muzayedeler.AddRange(yeniler);
                 await context.SaveChangesAsync();
-                await TeklifleriUretAsync(context, yeniler, aliciIdleri, simdi);
+                await TeklifleriUretAsync(context, yeniler, aliciIdleri, simdi, otomatikTeklifKoy);
                 return;
             }
 
@@ -154,7 +161,7 @@ namespace AcikArtirmaPazaryeri.Data
             var mevcutIdler = mevcutlar.Select(m => m.MuzayedeId).ToList();
             var ornekTeklifVar = await context.Teklifler
                 .AnyAsync(t => mevcutIdler.Contains(t.MuzayedeId) && aliciIdleri.Contains(t.KullaniciId));
-            await TeklifleriUretAsync(context, ornekTeklifVar ? yenidenBaslayanlar : mevcutlar, aliciIdleri, simdi);
+            await TeklifleriUretAsync(context, ornekTeklifVar ? yenidenBaslayanlar : mevcutlar, aliciIdleri, simdi, otomatikTeklifKoy);
         }
 
         // Canlı hareket servisi (OrnekHareketServisi) hangi hesapların örnek olduğunu buradan öğrenir.
@@ -222,12 +229,13 @@ namespace AcikArtirmaPazaryeri.Data
         }
 
         // Teklifi olmayan ilanlara geçmiş üretir (bir kısmı bilerek tekliflsiz kalır) ve
-        // bitişi en yakın birkaç ilana, öndeki örnek alıcı adına otomatik teklif koyar.
-        private static async Task TeklifleriUretAsync(AcikArtirmaPazaryeriDbContext context, List<Muzayede> ilanlar, List<string> aliciIdleri, DateTime simdi)
+        // istenirse bitişi en yakın birkaç ilana, öndeki örnek alıcı adına otomatik teklif koyar.
+        private static async Task TeklifleriUretAsync(AcikArtirmaPazaryeriDbContext context, List<Muzayede> ilanlar, List<string> aliciIdleri, DateTime simdi, bool otomatikTeklifKoy)
         {
             var rastgele = Random.Shared;
-            var kalanOtomatik = OtomatikTeklifliIlanSayisi
-                - await context.OtomatikTeklifler.CountAsync(o => aliciIdleri.Contains(o.KullaniciId));
+            var kalanOtomatik = otomatikTeklifKoy
+                ? OtomatikTeklifliIlanSayisi - await context.OtomatikTeklifler.CountAsync(o => aliciIdleri.Contains(o.KullaniciId))
+                : 0;
 
             foreach (var m in ilanlar.Where(m => m.GuncelFiyat == null).OrderBy(m => m.BitisZamani))
             {
