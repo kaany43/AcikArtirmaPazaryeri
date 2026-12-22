@@ -1,8 +1,24 @@
 ﻿@page
+@using AcikArtirmaPazaryeri.Models
 @model IndexModel
 @{
     ViewData["Title"] = "Ana Sayfa";
     var karsilamaAd = TempData["Karsilama"] as string;
+    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var ilk = Model.Kapananlar.FirstOrDefault();
+}
+
+@section AltMenu {
+    <nav class="kategori-seridi" aria-label="Kategoriler">
+        <div class="site-container">
+            <ul>
+                @foreach (var k in Model.UstKategoriler)
+                {
+                    <li><a asp-page="/Muzayedeler/Index" asp-route-KategoriId="@k.KategoriId">@k.KategoriAdi</a></li>
+                }
+            </ul>
+        </div>
+    </nav>
 }
 
 <div class="sayfa sayfa-ana">
@@ -10,8 +26,8 @@
     {
         <div class="karsilama" role="status">
             <svg aria-hidden="true" width="120" height="80" viewBox="-10 -10 270 180">
-                <rect x="78" y="108" width="9" height="24" fill="#ffffff" /><rect x="70" y="128" width="22" height="7" fill="#ffffff" />
-                <rect x="152" y="108" width="9" height="24" fill="#ffffff" /><rect x="144" y="128" width="22" height="7" fill="#ffffff" />
+                <rect x="78" y="108" width="9" height="24" fill="currentColor" /><rect x="70" y="128" width="22" height="7" fill="currentColor" />
+                <rect x="152" y="108" width="9" height="24" fill="currentColor" /><rect x="144" y="128" width="22" height="7" fill="currentColor" />
                 <path d="M34 28H236V112H34L20 98V42Z" fill="#ffc400" />
                 <path d="M204 38V102" stroke="#111111" stroke-width="3" stroke-dasharray="6 5" />
                 <circle cx="204" cy="28" r="7" fill="#111111" /><circle cx="204" cy="112" r="7" fill="#111111" />
@@ -28,58 +44,89 @@
         </div>
     }
 
-    <section class="tahta" aria-labelledby="tahta-baslik">
-        <div class="tahta-ust">
-            <div class="tahta-metin">
-                <span class="tahta-saat mono">SUNUCU SAATİ <span data-sunucu-saat>@DateTime.UtcNow.ToLocalTime().ToString("HH:mm:ss")</span></span>
-                <h1 class="tahta-baslik" id="tahta-baslik">Şimdi kapanıyor</h1>
-                <p class="tahta-not">Her ilan yayına çıkmadan önce kontrol edilir. Teklifler anında görünür, süre sunucu saatiyle işler.</p>
-            </div>
-            <a class="tahta-tumu" asp-page="/Muzayedeler/Index">Tüm müzayedeler <span aria-hidden="true">→</span></a>
+    <section aria-labelledby="kapanan-baslik">
+        <div class="ana-bolum-ust">
+            <h1 class="ana-baslik" id="kapanan-baslik">Şimdi kapananlar</h1>
+            <a class="ana-bolum-link" asp-page="/Muzayedeler/Index">Tüm müzayedeler</a>
         </div>
 
-        @if (Model.Kapananlar.Any())
+        @if (ilk is null)
         {
-            <div class="tahta-tablo" role="table" aria-label="Bitişi en yakın müzayedeler">
-                <div class="tahta-satir tahta-satir-baslik" role="row">
-                    <span role="columnheader">LOT</span>
-                    <span role="columnheader">ÜRÜN</span>
-                    <span role="columnheader" class="tahta-sehir">ŞEHİR</span>
-                    <span role="columnheader" class="tahta-sag">GÜNCEL ₺</span>
-                    <span role="columnheader" class="tahta-sag">KALAN</span>
-                    <span role="columnheader" class="tahta-durum">DURUM</span>
-                </div>
-                @foreach (var m in Model.Kapananlar)
-                {
-                    var tr = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
-                    var durumId = $"tahta-durum-{m.MuzayedeId}";
-                    <a class="tahta-satir" role="row" asp-page="/Muzayedeler/Detay" asp-route-id="@m.MuzayedeId">
-                        <span class="tahta-hucre" role="cell">@m.MuzayedeId.ToString("D4")</span>
-                        <span class="tahta-hucre tahta-urun" role="cell">@m.Baslik.ToUpper(tr)</span>
-                        <span class="tahta-hucre tahta-sehir" role="cell">@m.Sehir.ToUpper(tr)</span>
-                        <span class="tahta-hucre tahta-sag" role="cell">@((m.GuncelFiyat ?? m.BaslangicFiyati).ToString("N0", tr))</span>
-                        <span class="tahta-hucre tahta-sag geri-sayim" role="cell"
-                              data-bitis="@m.BitisZamani.ToString("o")"
-                              data-durum-hedef="@durumId" data-durum-metinleri="AÇIK|SON 2 SAAT|BAŞLAMADI|BİTTİ"></span>
-                        <span class="tahta-hucre tahta-durum" role="cell" id="@durumId">AÇIK</span>
-                    </a>
-                }
-            </div>
+            <p class="ana-bos">Şu an açık müzayede yok.</p>
         }
         else
         {
-            <p class="tahta-bos mono">Şu an açık müzayede yok.</p>
+            var ilan = ilk.Ilan;
+            <a class="lot-fisi" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
+                <span class="lot-fisi-resim">
+                    <partial name="_IlanResmi" model="ilk.Kapak" />
+                </span>
+                <div class="lot-fisi-kocan">
+                    <span class="lot-fisi-no">Lot @ilk.Lot</span>
+                    <h2 class="lot-fisi-baslik">@ilan.Baslik</h2>
+                    <dl class="lot-fisi-bilgi">
+                        @if (ilan.AracDetaylari != null)
+                        {
+                            <dt>Araç</dt>
+                            <dd>@ilk.AltSatir</dd>
+                            @if (ilk.EkspertizOzeti != null)
+                            {
+                                <dt>Ekspertiz</dt>
+                                <dd>@ilk.EkspertizOzeti</dd>
+                            }
+                        }
+                        else
+                        {
+                            <dt>Kategori</dt>
+                            <dd>@ilan.Kategori.KategoriAdi</dd>
+                            <dt>Durum</dt>
+                            <dd>@ilan.UrunDurumu.GorunenAd()</dd>
+                        }
+                        <dt>Şehir</dt>
+                        <dd>@ilan.Sehir</dd>
+                    </dl>
+                    <dl class="lot-fisi-alt">
+                        <div>
+                            <dt>@(ilan.GuncelFiyat == null ? "Başlangıç fiyatı" : "Güncel teklif")</dt>
+                            <dd class="lot-fisi-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</dd>
+                        </div>
+                        <div>
+                            <dt>Kalan süre</dt>
+                            <dd class="lot-fisi-sure geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")"></dd>
+                        </div>
+                    </dl>
+                    <span class="lot-fisi-dugme">Teklif ver</span>
+                </div>
+            </a>
+        }
+
+        @if (Model.Kapananlar.Count > 1)
+        {
+            <h2 class="sirada-baslik">Sıradakiler</h2>
+            @foreach (var kart in Model.Kapananlar.Skip(1))
+            {
+                var ilan = kart.Ilan;
+                <a class="sirada-satir" asp-page="/Muzayedeler/Detay" asp-route-id="@ilan.MuzayedeId">
+                    <span class="sirada-resim">
+                        <partial name="_IlanResmi" model="kart.Kapak" />
+                    </span>
+                    <span class="sirada-ad"><span>@ilan.Baslik</span><small>@kart.AltSatir</small></span>
+                    <span class="sirada-sehir">@ilan.Sehir</span>
+                    <span class="sirada-fiyat">@((ilan.GuncelFiyat ?? ilan.BaslangicFiyati).ToString("N0", tr)) ₺</span>
+                    <span class="sirada-sure geri-sayim" data-bitis="@ilan.BitisZamani.ToString("o")" data-baslangic="@ilan.BaslangicZamani.ToString("o")"></span>
+                </a>
+            }
         }
     </section>
 
     @if (Model.OneCikanlar.Any())
     {
-        <section class="ana-bolum" aria-labelledby="one-cikan-baslik">
+        <section aria-labelledby="one-cikan-baslik">
             <div class="ana-bolum-ust">
-                <h2 class="ana-bolum-baslik" id="one-cikan-baslik">Öne çıkan vasıtalar</h2>
-                <a class="tumu-link" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@Model.UstKategoriler.FirstOrDefault(k => k.AracKategorisiMi)?.KategoriId">Hepsini gör</a>
+                <h2 class="ana-alt-baslik" id="one-cikan-baslik">Çok teklif alan araçlar</h2>
+                <a class="ana-bolum-link" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@Model.UstKategoriler.FirstOrDefault(k => k.AracKategorisiMi)?.KategoriId">Tüm araçlar</a>
             </div>
-            <div class="ilan-kartlari ana-kartlar">
+            <div class="ilan-kartlari">
                 @foreach (var kart in Model.OneCikanlar)
                 {
                     <partial name="_IlanKart" model="kart" />
@@ -87,24 +134,4 @@
             </div>
         </section>
     }
-
-    <section class="ana-bolum" aria-labelledby="kategoriler-baslik">
-        <div class="ana-bolum-ust">
-            <h2 class="ana-bolum-baslik" id="kategoriler-baslik">Kategoriler</h2>
-            <span class="mono sayfa-ozet">@Model.UstKategoriler.Count ana kategori</span>
-        </div>
-        <ol class="kategori-listesi">
-            @for (var i = 0; i < Model.UstKategoriler.Count; i++)
-            {
-                var k = Model.UstKategoriler[i];
-                <li>
-                    <a class="kategori-kart" asp-page="/Muzayedeler/Index" asp-route-KategoriId="@k.KategoriId">
-                        <span class="kategori-no mono">@((i + 1).ToString("00"))</span>
-                        <span class="kategori-ad">@k.KategoriAdi</span>
-                        <span class="kategori-sayi mono">@Model.AcikSayilari.GetValueOrDefault(k.KategoriId) açık</span>
-                    </a>
-                </li>
-            }
-        </ol>
-    </section>
 </div>

@@ -1,0 +1,10 @@
+﻿@model AcikArtirmaPazaryeri.Models.MuzayedeResmi?
+@* İlanın kapak fotoğrafı; fotoğraf yoksa araç silüeti *@
+@if (Model != null)
+{
+    <img src="@Model.DosyaYolu" alt="" loading="lazy" />
+}
+else
+{
+    <svg class="ilan-kart-siluet" aria-hidden="true" viewBox="0 0 200 80"><path d="M10 58L14 44Q18 38 30 36L62 32L86 16Q92 12 104 12H140Q150 12 158 20L172 34Q190 36 192 46V58Z" /><circle cx="48" cy="58" r="13" /><circle cx="156" cy="58" r="13" /></svg>
+}

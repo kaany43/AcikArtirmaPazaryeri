@@ -18,14 +18,11 @@ namespace AcikArtirmaPazaryeri.Pages
 
         public List<Kategori> UstKategoriler { get; set; } = new();
 
-        // Kapanış tahtası: bitişi en yakın 6 açık müzayede
-        public List<Muzayede> Kapananlar { get; set; } = new();
+        // Bitişi en yakın 6 açık müzayede: ilki lot fişi, kalanı "Sıradakiler"
+        public List<IlanKarti> Kapananlar { get; set; } = new();
 
-        // Öne çıkan vasıtalar: en çok teklif alan 4 açık araç ilanı
+        // Çok teklif alan araçlar: en çok teklif alan 4 açık araç ilanı (Kapananlar'dakiler hariç)
         public List<IlanKarti> OneCikanlar { get; set; } = new();
-
-        // Ana kategori id -> o kategori ve alt kategorilerindeki açık ilan sayısı
-        public Dictionary<int, int> AcikSayilari { get; set; } = new();
 
         public async Task OnGetAsync()
         {
@@ -40,13 +37,20 @@ namespace AcikArtirmaPazaryeri.Pages
                 .ToListAsync();
 
             Kapananlar = await aciklar
-                .OrderBy(m => m.BitisZamani)
+                .Include(m => m.Kategori)
+                .Include(m => m.MuzayedeResimleri)
+                .Include(m => m.AracDetaylari)
+                    .ThenInclude(a => a!.EkspertizKalemleri)
+                .OrderBy(m => m.BitisZamani).ThenBy(m => m.MuzayedeId)
                 .Take(6)
+                .Select(m => new IlanKarti(m, m.Teklifler.Count))
+                .AsSplitQuery()
                 .ToListAsync();
+            var kapananIdler = Kapananlar.Select(k => k.Ilan.MuzayedeId).ToList();
 
             // Araç ilanları, teklif sayısına göre
             var oneCikanIdler = await aciklar
-                .Where(m => m.AracDetaylari != null)
+                .Where(m => m.AracDetaylari != null && !kapananIdler.Contains(m.MuzayedeId))
                 .Select(m => new { m.MuzayedeId, Sayi = _context.Teklifler.Count(t => t.MuzayedeId == m.MuzayedeId) })
                 .OrderByDescending(x => x.Sayi).ThenBy(x => x.MuzayedeId)
                 .Take(4)
@@ -63,15 +67,6 @@ namespace AcikArtirmaPazaryeri.Pages
             OneCikanlar = oneCikanIdler
                 .Select(x => new IlanKarti(ilanlar.First(m => m.MuzayedeId == x.MuzayedeId), x.Sayi))
                 .ToList();
-
-            // İlanlar alt kategoride durur; sayıyı üst kategoriye topla
-            var kategoriSayilari = await aciklar
-                .GroupBy(m => new { m.KategoriId, m.Kategori.UstKategoriId })
-                .Select(g => new { g.Key.KategoriId, g.Key.UstKategoriId, Sayi = g.Count() })
-                .ToListAsync();
-            AcikSayilari = kategoriSayilari
-                .GroupBy(x => x.UstKategoriId ?? x.KategoriId)
-                .ToDictionary(g => g.Key, g => g.Sum(x => x.Sayi));
         }
     }
 }

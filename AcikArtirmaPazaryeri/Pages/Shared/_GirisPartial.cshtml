@@ -15,7 +15,6 @@
         var tr = CultureInfo.GetCultureInfo("tr-TR");
         var basHarfler = kullanici == null ? "" :
             $"{kullanici.Ad.FirstOrDefault()}{kullanici.Soyad.FirstOrDefault()}".ToUpper(tr);
-        var rol = User.IsInRole("Yonetici") ? "Yönetici" : User.IsInRole("Satici") ? "Satıcı" : "Alıcı";
         var yonetimAktif = sayfa.StartsWith("/Yonetim");
         var saticiAktif = sayfa.StartsWith("/Satici");
         var profilAktif = sayfa == "/Hesap/Profil";
@@ -34,10 +33,7 @@
         <a class="kullanici-link @(profilAktif ? "aktif" : "")" asp-page="/Hesap/Profil" title="Profilim"
            aria-current="@(profilAktif ? "page" : null)">
             <span class="avatar" aria-hidden="true">@basHarfler</span>
-            <span class="kullanici-yazi">
-                <span class="kullanici-ad">@kullanici?.Ad @kullanici?.Soyad</span>
-                <span class="kullanici-rol">@rol</span>
-            </span>
+            <span class="kullanici-ad">@kullanici?.Ad @kullanici?.Soyad</span>
         </a>
         <div class="hesap-dugme-kutu">
             <form method="post" asp-page="/Hesap/Cikis" class="cikis-form">
