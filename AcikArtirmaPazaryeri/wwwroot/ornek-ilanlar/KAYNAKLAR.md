@@ -73,7 +73,7 @@ Fotoğraflar Wikimedia Commons ve Openverse (Flickr vb.) üzerinden, yalnızca C
 | civic-2.jpg | https://commons.wikimedia.org/wiki/File:Honda_CIVIC_SEDAN_(FC)_PROTOTYPE_(5).jpg | Tokumeigakarinoaoshima | CC BY-SA 4.0 |
 | duster-2.jpg | https://commons.wikimedia.org/wiki/File:Dacia_Duster_Mk2_-_Rear_View.jpg | (G)jabz | CC BY 4.0 |
 | ranger-2.jpg | https://commons.wikimedia.org/wiki/File:Ford_Ranger_(T6,_P703)_Wildtrak_IMG_7323.jpg | Alexander-93 | CC BY-SA 4.0 |
-| mont-1.jpg | https://commons.wikimedia.org/wiki/File:Jacket%27s_Field_Long_Barrow_(North_Face_-_03).jpg | Doyle of London | CC BY-SA 4.0 |
+| mont-1.jpg | https://www.pexels.com/photo/16341730/ | Ali Babajahdi | Pexels lisansı |
 | tektas-1.jpg | https://commons.wikimedia.org/wiki/File:Chelsea-solitaire-engagement-ring-oval-3-rows-pave-18k-white-gold.jpg | Orcax2023 | CC BY-SA 4.0 |
 | lego-1.jpg | https://commons.wikimedia.org/wiki/File:LEGO_Technic_John_Deere_6130R.jpg | Lasse Deleuran | Public domain |
 | pcx-1.jpg | https://commons.wikimedia.org/w/index.php?curid=24370017 | Khaosaming | CC BY-SA 3.0 |
